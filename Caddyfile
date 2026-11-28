@@ -1,0 +1,15 @@
+{$DOMAIN} {
+	encode zstd gzip
+
+	@api path /api/* /healthz
+	handle @api {
+		reverse_proxy api:{$SERVER_PORT}
+	}
+
+	# Client-side routes like /athletes/123 have no file, so they fall back to the app's index.html.
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

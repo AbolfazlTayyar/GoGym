@@ -1,0 +1,42 @@
+# Production override for the VPS: only Caddy faces the internet. Enabled through COMPOSE_FILE in the server's .env.
+services:
+  caddy:
+    build: ./web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+      SERVER_PORT: ${SERVER_PORT:-8080}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # Keeps the HTTPS certificates across restarts, so Let's Encrypt isn't asked again (it rate-limits).
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        # Pinned so TRUSTED_PROXIES can name exactly this address.
+        ipv4_address: 172.30.0.10
+    depends_on:
+      - api
+
+  # A published 8080 would let callers skip Caddy, and a published 5432 exposes Postgres.
+  api:
+    restart: unless-stopped
+    ports: !reset []
+
+  db:
+    restart: unless-stopped
+    ports: !reset []
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+
+volumes:
+  caddy_data:
+  caddy_config:
