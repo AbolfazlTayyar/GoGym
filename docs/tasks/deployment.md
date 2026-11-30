@@ -83,7 +83,7 @@ $ ssh vps 'docker compose exec db psql -U gogym -c "SELECT version, dirty FROM s
 
 ### Backup & restore drill **[A4]**
 
-⬜ **Not started**
+✅ **Done** (see [runbook-restore.md](../runbook-restore.md))
 
 **Description:** Not a feature — the point at which losing the database stops being an inconvenience and starts being the end of the business. An untested backup is not a backup.
 

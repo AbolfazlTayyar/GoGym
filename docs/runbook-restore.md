@@ -6,7 +6,7 @@ issued again on their own. Keep a copy of the server's `.env` in a password mana
 
 ## How backups work
 
-- **VPS:** cron runs `scripts/backup.sh` every night at 23:30 UTC. It writes
+- **VPS:** cron runs `scripts/backup.sh` every day at 18:00 Iran time (the server clock is +0330). It writes
   `~/gogym-backups/gogym-<date>.dump` (a `pg_dump -Fc` file) and keeps the newest 14.
 - **Laptop:** a systemd user timer runs `scripts/pull-backups.sh` every hour and copies new
   dumps to `~/GoGym-backups/`, which keeps them all. If the newest dump there is more than
@@ -21,13 +21,13 @@ issued again on their own. Keep a copy of the server's `.env` in a password mana
 
 ```sh
 cd ~/GoGym && git pull
-chmod +x scripts/backup.sh
 scripts/backup.sh                     # one dump by hand, to check it works
+apt install -y cron rsync             # small Debian images leave both out
 crontab -e                            # add the line below
 ```
 
 ```
-30 23 * * * /root/GoGym/scripts/backup.sh >> /root/gogym-backups/backup.log 2>&1
+0 18 * * * /root/GoGym/scripts/backup.sh >> /root/gogym-backups/backup.log 2>&1
 ```
 
 ### Laptop
@@ -41,6 +41,7 @@ Host gogym-vps
 ```
 
 ```sh
+ssh-copy-id gogym-vps    # the timer can't type a password, so it logs in with your key
 mkdir -p ~/.config/systemd/user
 cp ~/GoGym/scripts/systemd/gogym-backup-pull.* ~/.config/systemd/user/
 systemctl --user daemon-reload
@@ -52,6 +53,7 @@ journalctl --user -u gogym-backup-pull.service -n 20
 ## Restore drill (on the laptop)
 
 Run it after any change to the backup scripts, and every few months anyway.
+The first one, on 2026-12-01, restored the production dump in 11 seconds (image already built).
 
 ```sh
 cd ~/GoGym
