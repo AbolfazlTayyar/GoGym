@@ -1,0 +1,37 @@
+# Throwaway stack for the restore drill: an empty Postgres and the api, beside the dev stack.
+# Steps are in docs/runbook-restore.md.
+name: gogym-restore
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: gogym
+      POSTGRES_PASSWORD: restore
+      POSTGRES_DB: gogym
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gogym -d gogym"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      args:
+        GOPROXY: ${GOPROXY:-}
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_USER: gogym
+      DB_PASSWORD: restore
+      DB_NAME: gogym
+      DB_SSLMODE: disable
+      SERVER_PORT: "8080"
+      JWT_SECRET: restore-drill-only
+      JWT_EXPIRY: 1h
+    ports:
+      - "8081:8080"
+    depends_on:
+      db:
+        condition: service_healthy

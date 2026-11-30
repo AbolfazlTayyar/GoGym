@@ -1,0 +1,10 @@
+[Unit]
+Description=Copy GoGym database backups from the VPS every hour
+
+[Timer]
+OnCalendar=hourly
+# Runs at login if the laptop was off at the scheduled time.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

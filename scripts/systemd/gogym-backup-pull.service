@@ -1,0 +1,6 @@
+[Unit]
+Description=Copy GoGym database backups from the VPS
+
+[Service]
+Type=oneshot
+ExecStart=%h/GoGym/scripts/pull-backups.sh
