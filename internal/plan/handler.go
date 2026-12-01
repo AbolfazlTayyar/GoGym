@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/AbolfazlTayyar/gogym/internal/athlete"
+	"github.com/AbolfazlTayyar/gogym/internal/measurement"
 	"github.com/AbolfazlTayyar/gogym/internal/platform/httpx"
 	"github.com/AbolfazlTayyar/gogym/internal/platform/ratelimit"
 	"github.com/AbolfazlTayyar/gogym/internal/platform/tenant"
@@ -125,14 +126,15 @@ type shareResponse struct {
 	ExpiresAt string `json:"expires_at" example:"2026-12-14T10:00:00Z"`
 }
 
-// sharedPlanResponse is all a share link reveals. athlete and plan are null when the link has expired;
-// the coach is always there, so the athlete knows whom to ask for a new link.
+// sharedPlanResponse is all a share link reveals. athlete, plan and latest_measurement are null when the
+// link has expired; the coach is always there, so the athlete knows whom to ask for a new link.
 type sharedPlanResponse struct {
-	Status    string                 `json:"status" enums:"active,expired" example:"active"`
-	ExpiresAt string                 `json:"expires_at" example:"2026-12-14T10:00:00Z"`
-	Coach     sharedCoachResponse    `json:"coach"`
-	Athlete   *sharedAthleteResponse `json:"athlete"`
-	Plan      *sharedPlanDetail      `json:"plan"`
+	Status            string                     `json:"status" enums:"active,expired" example:"active"`
+	ExpiresAt         string                     `json:"expires_at" example:"2026-12-14T10:00:00Z"`
+	Coach             sharedCoachResponse        `json:"coach"`
+	Athlete           *sharedAthleteResponse     `json:"athlete"`
+	Plan              *sharedPlanDetail          `json:"plan"`
+	LatestMeasurement *sharedMeasurementResponse `json:"latest_measurement"`
 }
 
 type sharedCoachResponse struct {
@@ -153,6 +155,36 @@ type sharedPlanDetail struct {
 	Note      *string       `json:"note" example:"Deload every 4th week"`
 	StartDate string        `json:"start_date" example:"2026-11-15"`
 	Days      []dayResponse `json:"days"`
+}
+
+// sharedMeasurementResponse drops the ids and timestamps; a metric the coach didn't record is null.
+type sharedMeasurementResponse struct {
+	Date    string   `json:"date" example:"2026-11-20"`
+	Weight  *float64 `json:"weight" example:"62.5"`
+	Chest   *float64 `json:"chest" example:"92"`
+	Waist   *float64 `json:"waist" example:"70"`
+	Abdomen *float64 `json:"abdomen" example:"78"`
+	Arm     *float64 `json:"arm" example:"28"`
+	Thigh   *float64 `json:"thigh" example:"55"`
+	Hip     *float64 `json:"hip" example:"98"`
+	Calf    *float64 `json:"calf" example:"35"`
+}
+
+func newSharedMeasurementResponse(m *measurement.Measurement) *sharedMeasurementResponse {
+	if m == nil {
+		return nil
+	}
+	return &sharedMeasurementResponse{
+		Date:    m.Date.Format(time.DateOnly),
+		Weight:  m.Weight,
+		Chest:   m.Chest,
+		Waist:   m.Waist,
+		Abdomen: m.Abdomen,
+		Arm:     m.Arm,
+		Thigh:   m.Thigh,
+		Hip:     m.Hip,
+		Calf:    m.Calf,
+	}
 }
 
 func newSharedPlanResponse(sp *SharedPlan) sharedPlanResponse {
@@ -181,6 +213,7 @@ func newSharedPlanResponse(sp *SharedPlan) sharedPlanResponse {
 		StartDate: sp.Plan.StartDate.Format(time.DateOnly),
 		Days:      days,
 	}
+	resp.LatestMeasurement = newSharedMeasurementResponse(sp.LatestMeasurement)
 	return resp
 }
 
@@ -847,7 +880,7 @@ func (h *Handler) MovementHistory(c *gin.Context) {
 // Shared is the athlete's view of a plan through its share link, with no login.
 //
 //	@Summary		Read a shared plan
-//	@Description	Needs no auth: the share token is the access. status is active while the link works: the response carries the coach's name and phone, the athlete's name, and the plan's title, note, start_date and days in the plan detail's shape. Once the link has expired, status is expired, athlete and plan are null, and the coach is still named so the athlete knows whom to ask for a new link. A token that was replaced by a newer share, never existed, or belongs to a deleted plan or athlete is a 404. Rate-limited per IP. Sent with X-Robots-Tag: noindex.
+//	@Description	Needs no auth: the share token is the access. status is active while the link works: the response carries the coach's name and phone, the athlete's name, the plan's title, note, start_date and days in the plan detail's shape, and the athlete's latest measurement as of now (null if they have none). Once the link has expired, status is expired, athlete, plan and latest_measurement are null, and the coach is still named so the athlete knows whom to ask for a new link. A token that was replaced by a newer share, never existed, or belongs to a deleted plan or athlete is a 404. Rate-limited per IP. Sent with X-Robots-Tag: noindex.
 //	@Tags			plans
 //	@Produce		json
 //	@Param			token	path		string	true	"Share token"

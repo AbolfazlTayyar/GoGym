@@ -7,6 +7,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/AbolfazlTayyar/gogym/internal/measurement"
 	"github.com/AbolfazlTayyar/gogym/internal/plan"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
@@ -49,6 +50,11 @@ type sharedPlan struct {
 			} `json:"blocks"`
 		} `json:"days"`
 	} `json:"plan"`
+	LatestMeasurement *struct {
+		Date   string   `json:"date"`
+		Weight *float64 `json:"weight"`
+		Waist  *float64 `json:"waist"`
+	} `json:"latest_measurement"`
 }
 
 func sharePath(planID uuid.UUID) string {
@@ -192,11 +198,49 @@ func TestSharedPlan_ExpiredStillNamesTheCoach(t *testing.T) {
 	assert.Equal(t, shareCoachPhone, got.Coach.Phone)
 	assert.Nil(t, got.Athlete)
 	assert.Nil(t, got.Plan)
+	assert.Nil(t, got.LatestMeasurement)
 
 	raw := string(env.Data)
 	assert.Contains(t, raw, `"athlete":null`)
 	assert.Contains(t, raw, `"plan":null`)
 	assert.False(t, strings.Contains(raw, "برنامه آبان"), "an expired link must not show the plan")
+}
+
+func insertMeasurement(t *testing.T, db *gorm.DB, athleteID, date string, weight float64) {
+	t.Helper()
+	now := time.Now()
+	require.NoError(t, db.Create(&measurement.Measurement{
+		ID: uuid.New(), AthleteID: uuid.MustParse(athleteID), Date: mustDate(t, date), Weight: &weight,
+		CreatedAt: now, UpdatedAt: now,
+	}).Error)
+}
+
+func mustDate(t *testing.T, s string) time.Time {
+	t.Helper()
+	d, err := time.Parse(time.DateOnly, s)
+	require.NoError(t, err)
+	return d
+}
+
+func TestSharedPlan_ShowsTheLatestMeasurement(t *testing.T) {
+	f := newShareFixture(t)
+	link := share(t, f.router, f.token, f.planID)
+
+	got, env := getShared(t, f.router, link.Token, http.StatusOK)
+	assert.Nil(t, got.LatestMeasurement)
+	assert.Contains(t, string(env.Data), `"latest_measurement":null`)
+
+	// Inserted out of date order: the latest is picked by date, not by when it was entered.
+	insertMeasurement(t, f.db, f.athleteID, "2026-11-20", 62.5)
+	insertMeasurement(t, f.db, f.athleteID, "2026-10-01", 65)
+
+	got, env = getShared(t, f.router, link.Token, http.StatusOK)
+	require.NotNil(t, got.LatestMeasurement)
+	assert.Equal(t, "2026-11-20", got.LatestMeasurement.Date)
+	require.NotNil(t, got.LatestMeasurement.Weight)
+	assert.InDelta(t, 62.5, *got.LatestMeasurement.Weight, 0.001)
+	assert.Nil(t, got.LatestMeasurement.Waist)
+	assert.NotContains(t, string(env.Data), "created_at")
 }
 
 func TestSharedPlan_UnknownDeletedPlanOrAthleteIsNotFound(t *testing.T) {

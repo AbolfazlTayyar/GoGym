@@ -13,6 +13,7 @@ import (
 
 	"github.com/AbolfazlTayyar/gogym/internal/athlete"
 	"github.com/AbolfazlTayyar/gogym/internal/coach"
+	"github.com/AbolfazlTayyar/gogym/internal/measurement"
 	"github.com/AbolfazlTayyar/gogym/internal/movement"
 	"github.com/AbolfazlTayyar/gogym/internal/platform/httpx"
 	"github.com/google/uuid"
@@ -145,14 +146,21 @@ type AddMovementInput struct {
 }
 
 type Service struct {
-	repo      *Repository
-	athletes  *athlete.Service
-	movements *movement.Service
-	coaches   *coach.Service
+	repo         *Repository
+	athletes     *athlete.Service
+	movements    *movement.Service
+	coaches      *coach.Service
+	measurements *measurement.Service
 }
 
-func NewService(repo *Repository, athletes *athlete.Service, movements *movement.Service, coaches *coach.Service) *Service {
-	return &Service{repo: repo, athletes: athletes, movements: movements, coaches: coaches}
+func NewService(
+	repo *Repository,
+	athletes *athlete.Service,
+	movements *movement.Service,
+	coaches *coach.Service,
+	measurements *measurement.Service,
+) *Service {
+	return &Service{repo: repo, athletes: athletes, movements: movements, coaches: coaches, measurements: measurements}
 }
 
 // List returns athlete.ErrNotFound rather than an empty list for another coach's athlete.
@@ -296,13 +304,15 @@ func (s *Service) Share(ctx context.Context, coachID, planID uuid.UUID) (*ShareL
 }
 
 // SharedPlan is what a share token opens. An expired link still names the coach, so the athlete knows
-// whom to ask for a new one; Athlete and Plan are then nil.
+// whom to ask for a new one; Athlete, Plan and LatestMeasurement are then nil.
 type SharedPlan struct {
 	Expired   bool
 	ExpiresAt time.Time
 	Coach     *coach.Coach
 	Athlete   *athlete.Athlete
 	Plan      *Plan
+	// LatestMeasurement is read when the link opens, not when it was shared; nil if there is none.
+	LatestMeasurement *measurement.Measurement
 }
 
 // Shared needs no coach: the token is the proof of access (docs/adr/0035). An unknown token and a
@@ -337,8 +347,15 @@ func (s *Service) Shared(ctx context.Context, token string) (*SharedPlan, error)
 		return nil, err
 	}
 	p.Days = days
+
+	latest, err := s.measurements.LatestForSharedPlan(ctx, a.ID)
+	if err != nil {
+		return nil, err
+	}
+
 	shared.Athlete = a
 	shared.Plan = p
+	shared.LatestMeasurement = latest
 	return shared, nil
 }
 

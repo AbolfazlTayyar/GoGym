@@ -12,6 +12,7 @@ import (
 
 	"github.com/AbolfazlTayyar/gogym/internal/athlete"
 	"github.com/AbolfazlTayyar/gogym/internal/coach"
+	"github.com/AbolfazlTayyar/gogym/internal/measurement"
 	"github.com/AbolfazlTayyar/gogym/internal/membership"
 	"github.com/AbolfazlTayyar/gogym/internal/movement"
 	"github.com/AbolfazlTayyar/gogym/internal/plan"
@@ -30,7 +31,8 @@ func newTestRouter(t *testing.T) (*gin.Engine, *gorm.DB) {
 
 	coachSvc := coach.NewService(coach.NewRepository(db), "test-secret", time.Hour)
 	athleteSvc := athlete.NewService(athlete.NewRepository(db))
-	planSvc := plan.NewService(plan.NewRepository(db), athleteSvc, movement.NewService(movement.NewRepository(db)), coachSvc)
+	planSvc := plan.NewService(plan.NewRepository(db), athleteSvc, movement.NewService(movement.NewRepository(db)), coachSvc,
+		measurement.NewService(measurement.NewRepository(db), athleteSvc))
 	membershipSvc := membership.NewService(membership.NewRepository(db), planSvc)
 
 	gin.SetMode(gin.TestMode)

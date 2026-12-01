@@ -78,3 +78,19 @@ func (r *Repository) ListByAthlete(ctx context.Context, athleteID uuid.UUID) ([]
 	}
 	return measurements, nil
 }
+
+// Latest returns nil, not an error, for an athlete with no measurements; ties break like ListByAthlete.
+func (r *Repository) Latest(ctx context.Context, athleteID uuid.UUID) (*Measurement, error) {
+	var found []Measurement
+	if err := r.db.WithContext(ctx).
+		Where("athlete_id = ?", athleteID).
+		Order("date DESC, created_at DESC, id DESC").
+		Limit(1).
+		Find(&found).Error; err != nil {
+		return nil, fmt.Errorf("measurement: failed to find latest: %w", err)
+	}
+	if len(found) == 0 {
+		return nil, nil
+	}
+	return &found[0], nil
+}

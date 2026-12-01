@@ -145,6 +145,8 @@ export type SharedPlan = {
   coach: { first_name: string; last_name: string; phone: string };
   athlete: { first_name: string; last_name: string } | null;
   plan: { title: string; note: string | null; start_date: string; days: Day[] } | null;
+  // As of when the link is opened; null once expired or when the athlete has none.
+  latest_measurement: Omit<Measurement, "id" | "athlete_id" | "created_at" | "updated_at"> | null;
 };
 
 // A plan's session tracking (internal/membership): visits oldest first, sessions is what the payment covers.

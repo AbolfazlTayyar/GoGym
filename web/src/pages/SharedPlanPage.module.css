@@ -87,6 +87,66 @@
   box-shadow: var(--soft);
 }
 
+/* The latest check-in as a grid of tiles, so it reads at a glance in the PDF too. */
+.measure {
+  background: #fff;
+  border-radius: 26px;
+  padding: 14px 16px;
+  box-shadow: var(--soft);
+}
+
+.measureHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.measureHead b {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.measureHead span {
+  font-size: 12.5px;
+  color: var(--dim);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.metrics > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  border-radius: 16px;
+  background: var(--blush);
+}
+
+.metrics dt {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--pinkText);
+}
+
+.metrics dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.metrics small {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dim);
+}
+
 .note {
   padding: 24px 0;
   text-align: center;

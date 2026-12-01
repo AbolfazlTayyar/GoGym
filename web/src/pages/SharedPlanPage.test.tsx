@@ -74,6 +74,17 @@ describe("shared plan page", () => {
             { id: "b", label: "B", order_index: 1, blocks: [line("ددلیفت")] },
           ],
         },
+        latest_measurement: {
+          date: "2026-11-20",
+          weight: 62.5,
+          chest: null,
+          waist: 70,
+          abdomen: null,
+          arm: null,
+          thigh: null,
+          hip: null,
+          calf: null,
+        },
       },
     });
     renderPage();
@@ -83,6 +94,11 @@ describe("shared plan page", () => {
     expect(screen.getByRole("heading", { name: "سارا محمدی" })).toBeTruthy();
     expect(screen.getByText("اسکات")).toBeTruthy();
     expect(screen.getByText("ددلیفت")).toBeTruthy();
+    expect(screen.getByText("آخرین اندازه‌گیری")).toBeTruthy();
+    expect(screen.getByText("وزن")).toBeTruthy();
+    expect(screen.getByText("۶۲٫۵")).toBeTruthy();
+    expect(screen.getByText("کمر")).toBeTruthy();
+    expect(screen.queryByText("ساق"), "an unrecorded metric is left out").toBeNull();
     expect(screen.getByRole("button", { name: "دریافت PDF" })).toBeTruthy();
     expect(screen.getByText("ساخته‌شده با gogymapp")).toBeTruthy();
     expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
@@ -98,6 +114,7 @@ describe("shared plan page", () => {
         coach,
         athlete: null,
         plan: null,
+        latest_measurement: null,
       },
     });
     renderPage();

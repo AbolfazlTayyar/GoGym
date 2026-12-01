@@ -14,6 +14,7 @@ import { Screen, ScreenContent } from "../components/Screen";
 import { useToast } from "../components/Toast";
 import { formatPhone } from "../lib/digits";
 import { formatJalali } from "../lib/jalali";
+import { formatValue, metrics } from "../lib/measurements";
 import { downloadPlanPdf, planPdfFileName } from "../lib/planPdf";
 import s from "./SharedPlanPage.module.css";
 
@@ -55,7 +56,7 @@ export function SharedPlanPage() {
     );
   }
 
-  const { coach, athlete, plan } = shared.data;
+  const { coach, athlete, plan, latest_measurement } = shared.data;
   if (!athlete || !plan) {
     return (
       <Screen>
@@ -72,16 +73,19 @@ export function SharedPlanPage() {
     );
   }
 
-  return <ActivePlan coach={coach} athlete={athlete} plan={plan} />;
+  return (
+    <ActivePlan coach={coach} athlete={athlete} plan={plan} measurement={latest_measurement} />
+  );
 }
 
 type ActivePlanProps = {
   coach: SharedPlan["coach"];
   athlete: NonNullable<SharedPlan["athlete"]>;
   plan: NonNullable<SharedPlan["plan"]>;
+  measurement: SharedPlan["latest_measurement"];
 };
 
-function ActivePlan({ coach, athlete, plan }: ActivePlanProps) {
+function ActivePlan({ coach, athlete, plan, measurement }: ActivePlanProps) {
   const content = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
   const { toast, show } = useToast();
@@ -116,6 +120,7 @@ function ActivePlan({ coach, athlete, plan }: ActivePlanProps) {
             </span>
           </div>
           {plan.note && <p className={s.planNote}>{plan.note}</p>}
+          {measurement && <LatestMeasurement measurement={measurement} />}
           {plan.days.length === 0 && <p className={s.note}>این برنامه هنوز روزی ندارد.</p>}
           {plan.days.map((day) => (
             <section key={day.id} className={s.sheet}>
@@ -135,6 +140,33 @@ function ActivePlan({ coach, athlete, plan }: ActivePlanProps) {
       </BottomBar>
       {toast}
     </Screen>
+  );
+}
+
+function LatestMeasurement({
+  measurement,
+}: {
+  measurement: NonNullable<SharedPlan["latest_measurement"]>;
+}) {
+  return (
+    <section className={s.measure}>
+      <div className={s.measureHead}>
+        <b>آخرین اندازه‌گیری</b>
+        <span>{formatJalali(measurement.date)}</span>
+      </div>
+      <dl className={s.metrics}>
+        {metrics
+          .filter(({ key }) => measurement[key] !== null)
+          .map(({ key, label, unit }) => (
+            <div key={key}>
+              <dt>{label}</dt>
+              <dd>
+                {formatValue(measurement[key]!)} <small>{unit}</small>
+              </dd>
+            </div>
+          ))}
+      </dl>
+    </section>
   );
 }
 

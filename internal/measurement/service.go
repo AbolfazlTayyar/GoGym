@@ -96,6 +96,12 @@ func (s *Service) List(ctx context.Context, coachID, athleteID uuid.UUID) ([]Mea
 	return s.repo.ListByAthlete(ctx, athleteID)
 }
 
+// LatestForSharedPlan has no coach to scope by; plan calls it only after a valid share token found the athlete.
+// It returns nil when the athlete has no measurements.
+func (s *Service) LatestForSharedPlan(ctx context.Context, athleteID uuid.UUID) (*Measurement, error) {
+	return s.repo.Latest(ctx, athleteID)
+}
+
 // Update checks the measurement's athlete before validating, so another coach's measurement is a 404
 // whatever the body holds.
 func (s *Service) Update(ctx context.Context, coachID, id uuid.UUID, input Input) (*Measurement, error) {

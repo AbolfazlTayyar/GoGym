@@ -699,6 +699,36 @@ definitions:
         example: "09121234567"
         type: string
     type: object
+  internal_plan.sharedMeasurementResponse:
+    properties:
+      abdomen:
+        example: 78
+        type: number
+      arm:
+        example: 28
+        type: number
+      calf:
+        example: 35
+        type: number
+      chest:
+        example: 92
+        type: number
+      date:
+        example: "2026-11-20"
+        type: string
+      hip:
+        example: 98
+        type: number
+      thigh:
+        example: 55
+        type: number
+      waist:
+        example: 70
+        type: number
+      weight:
+        example: 62.5
+        type: number
+    type: object
   internal_plan.sharedPlanDetail:
     properties:
       days:
@@ -724,6 +754,8 @@ definitions:
       expires_at:
         example: "2026-12-14T10:00:00Z"
         type: string
+      latest_measurement:
+        $ref: '#/definitions/internal_plan.sharedMeasurementResponse'
       plan:
         $ref: '#/definitions/internal_plan.sharedPlanDetail'
       status:
@@ -2475,12 +2507,13 @@ paths:
     get:
       description: 'Needs no auth: the share token is the access. status is active
         while the link works: the response carries the coach''s name and phone, the
-        athlete''s name, and the plan''s title, note, start_date and days in the plan
-        detail''s shape. Once the link has expired, status is expired, athlete and
-        plan are null, and the coach is still named so the athlete knows whom to ask
-        for a new link. A token that was replaced by a newer share, never existed,
-        or belongs to a deleted plan or athlete is a 404. Rate-limited per IP. Sent
-        with X-Robots-Tag: noindex.'
+        athlete''s name, the plan''s title, note, start_date and days in the plan
+        detail''s shape, and the athlete''s latest measurement as of now (null if
+        they have none). Once the link has expired, status is expired, athlete, plan
+        and latest_measurement are null, and the coach is still named so the athlete
+        knows whom to ask for a new link. A token that was replaced by a newer share,
+        never existed, or belongs to a deleted plan or athlete is a 404. Rate-limited
+        per IP. Sent with X-Robots-Tag: noindex.'
       parameters:
       - description: Share token
         in: path

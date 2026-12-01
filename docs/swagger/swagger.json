@@ -2541,7 +2541,7 @@
         },
         "/api/v1/public/plans/{token}": {
             "get": {
-                "description": "Needs no auth: the share token is the access. status is active while the link works: the response carries the coach's name and phone, the athlete's name, and the plan's title, note, start_date and days in the plan detail's shape. Once the link has expired, status is expired, athlete and plan are null, and the coach is still named so the athlete knows whom to ask for a new link. A token that was replaced by a newer share, never existed, or belongs to a deleted plan or athlete is a 404. Rate-limited per IP. Sent with X-Robots-Tag: noindex.",
+                "description": "Needs no auth: the share token is the access. status is active while the link works: the response carries the coach's name and phone, the athlete's name, the plan's title, note, start_date and days in the plan detail's shape, and the athlete's latest measurement as of now (null if they have none). Once the link has expired, status is expired, athlete, plan and latest_measurement are null, and the coach is still named so the athlete knows whom to ask for a new link. A token that was replaced by a newer share, never existed, or belongs to a deleted plan or athlete is a 404. Rate-limited per IP. Sent with X-Robots-Tag: noindex.",
                 "produces": [
                     "application/json"
                 ],
@@ -3612,6 +3612,47 @@
                 }
             }
         },
+        "internal_plan.sharedMeasurementResponse": {
+            "type": "object",
+            "properties": {
+                "abdomen": {
+                    "type": "number",
+                    "example": 78
+                },
+                "arm": {
+                    "type": "number",
+                    "example": 28
+                },
+                "calf": {
+                    "type": "number",
+                    "example": 35
+                },
+                "chest": {
+                    "type": "number",
+                    "example": 92
+                },
+                "date": {
+                    "type": "string",
+                    "example": "2026-11-20"
+                },
+                "hip": {
+                    "type": "number",
+                    "example": 98
+                },
+                "thigh": {
+                    "type": "number",
+                    "example": 55
+                },
+                "waist": {
+                    "type": "number",
+                    "example": 70
+                },
+                "weight": {
+                    "type": "number",
+                    "example": 62.5
+                }
+            }
+        },
         "internal_plan.sharedPlanDetail": {
             "type": "object",
             "properties": {
@@ -3647,6 +3688,9 @@
                 "expires_at": {
                     "type": "string",
                     "example": "2026-12-14T10:00:00Z"
+                },
+                "latest_measurement": {
+                    "$ref": "#/definitions/internal_plan.sharedMeasurementResponse"
                 },
                 "plan": {
                     "$ref": "#/definitions/internal_plan.sharedPlanDetail"

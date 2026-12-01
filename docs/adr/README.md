@@ -44,3 +44,4 @@ One file per decision, [MADR](https://adr.github.io/madr/)-style. Process rules 
 | [0037](0037-movement-category-stays-text.md) | A movement category stays a normalised name, not a table | 2026-11-16 | accepted |
 | [0038](0038-session-attendance-opt-in-table.md) | Session attendance lives in its own opt-in tables, not on `plan` | 2026-11-16 | accepted |
 | [0039](0039-backups-pulled-to-laptop.md) | Database backups are pulled to the owner's laptop, not pushed to a bucket | 2026-11-30 | accepted |
+| [0040](0040-shared-plan-shows-latest-measurement.md) | The shared plan shows the athlete's latest measurement | 2026-12-01 | accepted |

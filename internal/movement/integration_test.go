@@ -16,6 +16,7 @@ import (
 
 	"github.com/AbolfazlTayyar/gogym/internal/athlete"
 	"github.com/AbolfazlTayyar/gogym/internal/coach"
+	"github.com/AbolfazlTayyar/gogym/internal/measurement"
 	"github.com/AbolfazlTayyar/gogym/internal/movement"
 	"github.com/AbolfazlTayyar/gogym/internal/plan"
 	"github.com/AbolfazlTayyar/gogym/internal/platform/httpx"
@@ -58,7 +59,7 @@ func newTestRouter(t *testing.T) (*gin.Engine, *gorm.DB) {
 	movementSvc := movement.NewService(movement.NewRepository(db))
 
 	movement.RegisterRoutes(protected, movement.NewHandler(movementSvc))
-	plan.RegisterRoutes(v1, protected, plan.NewHandler(plan.NewService(plan.NewRepository(db), athleteSvc, movementSvc, coachSvc)))
+	plan.RegisterRoutes(v1, protected, plan.NewHandler(plan.NewService(plan.NewRepository(db), athleteSvc, movementSvc, coachSvc, measurement.NewService(measurement.NewRepository(db), athleteSvc))))
 
 	return router, db
 }

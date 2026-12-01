@@ -71,7 +71,7 @@ func New(cfg config.Config, gormDB *gorm.DB, log zerolog.Logger) (*gin.Engine, e
 	movement.RegisterRoutes(protected, movement.NewHandler(movementSvc))
 
 	planRepo := plan.NewRepository(gormDB)
-	planSvc := plan.NewService(planRepo, athleteSvc, movementSvc, coachSvc)
+	planSvc := plan.NewService(planRepo, athleteSvc, movementSvc, coachSvc, measurementSvc)
 	plan.RegisterRoutes(v1, protected, plan.NewHandler(planSvc))
 
 	membershipSvc := membership.NewService(membership.NewRepository(gormDB), planSvc)
