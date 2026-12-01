@@ -38,9 +38,11 @@ export type Measurement = {
   weight: number | null;
   chest: number | null;
   waist: number | null;
+  abdomen: number | null;
   arm: number | null;
   thigh: number | null;
   hip: number | null;
+  calf: number | null;
   created_at: string;
   updated_at: string;
 };

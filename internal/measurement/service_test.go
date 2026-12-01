@@ -128,7 +128,7 @@ func TestApplyInput_RequiresAtLeastOneValue(t *testing.T) {
 	err := apply(Input{Date: "2026-09-24"})
 
 	fields := requireValidationFields(t, err)
-	for _, name := range []string{"weight", "chest", "waist", "arm", "thigh", "hip"} {
+	for _, name := range []string{"weight", "chest", "waist", "abdomen", "arm", "thigh", "hip", "calf"} {
 		assert.Equal(t, msgNoValues, fields[name], name)
 	}
 }
@@ -145,6 +145,8 @@ func TestApplyInput_Bounds(t *testing.T) {
 		"chest too large":    {input: Input{Chest: fltptr(maxCircumferenceCM + 1)}, wantField: "chest"},
 		"thigh in metres":    {input: Input{Thigh: fltptr(0.56)}, wantField: "thigh"},
 		"hip in millimetres": {input: Input{Hip: fltptr(990)}, wantField: "hip"},
+		"abdomen too small":  {input: Input{Abdomen: fltptr(5)}, wantField: "abdomen"},
+		"calf in metres":     {input: Input{Calf: fltptr(0.37)}, wantField: "calf"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			tc.input.Date = "2026-09-24"

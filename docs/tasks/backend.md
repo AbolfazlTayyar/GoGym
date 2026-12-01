@@ -1536,7 +1536,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/api/v1/plans/$PLAN_ID
 
 ### Measurements: abdomen girth
 
-⏸ **Deferred** — start before the coach records real check-ins with an abdomen value.
+✅ **Done** — together with calf (ساق), which the same sheet records
 
 **Description:** The coach's sheet has both شکم (abdomen, the girth at the navel) and کمر (waist, the narrowest point). `athlete_measurement` has only `waist`, so a coach who tracks both has to drop one or put the abdomen figure in `waist`. Either way the waist history gets mixed up, and that can't be fixed later because nobody will know which number each row was. Adding the column is additive. The reason to do it early is to keep `waist` clean.
 

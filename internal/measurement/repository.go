@@ -45,7 +45,7 @@ func (r *Repository) FindByID(ctx context.Context, id uuid.UUID) (*Measurement, 
 func (r *Repository) Update(ctx context.Context, m *Measurement) error {
 	result := r.db.WithContext(ctx).
 		Model(m).
-		Select("date", "weight", "chest", "waist", "arm", "thigh", "hip").
+		Select("date", "weight", "chest", "waist", "abdomen", "arm", "thigh", "hip", "calf").
 		Updates(m)
 	if result.Error != nil {
 		return fmt.Errorf("measurement: failed to update: %w", result.Error)

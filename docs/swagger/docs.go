@@ -2995,9 +2995,17 @@ const docTemplate = `{
         "internal_measurement.measurementRequest": {
             "type": "object",
             "properties": {
+                "abdomen": {
+                    "type": "number",
+                    "example": 88
+                },
                 "arm": {
                     "type": "number",
                     "example": 34
+                },
+                "calf": {
+                    "type": "number",
+                    "example": 37
                 },
                 "chest": {
                     "type": "number",
@@ -3028,6 +3036,10 @@ const docTemplate = `{
         "internal_measurement.measurementResponse": {
             "type": "object",
             "properties": {
+                "abdomen": {
+                    "type": "number",
+                    "example": 88
+                },
                 "arm": {
                     "type": "number",
                     "example": 34
@@ -3035,6 +3047,10 @@ const docTemplate = `{
                 "athlete_id": {
                     "type": "string",
                     "example": "3f0b1c6e-2a1d-4f7b-9c3e-6d5a4b3c2d1e"
+                },
+                "calf": {
+                    "type": "number",
+                    "example": 37
                 },
                 "chest": {
                     "type": "number",

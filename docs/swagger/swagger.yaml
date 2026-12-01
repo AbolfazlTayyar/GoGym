@@ -248,8 +248,14 @@ definitions:
     type: object
   internal_measurement.measurementRequest:
     properties:
+      abdomen:
+        example: 88
+        type: number
       arm:
         example: 34
+        type: number
+      calf:
+        example: 37
         type: number
       chest:
         example: 98
@@ -272,12 +278,18 @@ definitions:
     type: object
   internal_measurement.measurementResponse:
     properties:
+      abdomen:
+        example: 88
+        type: number
       arm:
         example: 34
         type: number
       athlete_id:
         example: 3f0b1c6e-2a1d-4f7b-9c3e-6d5a4b3c2d1e
         type: string
+      calf:
+        example: 37
+        type: number
       chest:
         example: 98
         type: number

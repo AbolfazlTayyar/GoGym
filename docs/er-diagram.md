@@ -54,9 +54,11 @@ erDiagram
         numeric weight
         numeric chest
         numeric waist
+        numeric abdomen "girth at the navel; waist is the narrowest point"
         numeric arm
         numeric thigh
         numeric hip
+        numeric calf
         timestamptz created_at
         timestamptz updated_at
     }

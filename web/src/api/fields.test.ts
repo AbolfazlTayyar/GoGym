@@ -9,7 +9,7 @@ describe("translateFieldMessage", () => {
     ["must be between 20 and 300 kg", "باید بین ۲۰ و ۳۰۰ باشد."],
     ["must be between 2000-01-01 and 2026-10-20", "این تاریخ مجاز نیست."],
     [
-      "at least one of weight, chest, waist, arm, thigh or hip is required",
+      "at least one of weight, chest, waist, abdomen, arm, thigh, hip or calf is required",
       "دست‌کم یکی را پر کنید.",
     ],
     ["at least one movement is required", "دست‌کم یک حرکت لازم است."],

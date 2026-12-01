@@ -35,7 +35,7 @@ const (
 	unitCentimetres = "centimetres"
 )
 
-const msgNoValues = "at least one of weight, chest, waist, arm, thigh or hip is required"
+const msgNoValues = "at least one of weight, chest, waist, abdomen, arm, thigh, hip or calf is required"
 
 // ValidationError's Fields are keyed by the json names the client sent.
 type ValidationError struct {
@@ -49,13 +49,15 @@ func (e *ValidationError) Error() string {
 // Input is a new measurement or an update's full replacement. It has no AthleteID: create takes it from
 // the path once the athlete is checked, and an update can't move a measurement to another athlete.
 type Input struct {
-	Date   string
-	Weight *float64
-	Chest  *float64
-	Waist  *float64
-	Arm    *float64
-	Thigh  *float64
-	Hip    *float64
+	Date    string
+	Weight  *float64
+	Chest   *float64
+	Waist   *float64
+	Abdomen *float64
+	Arm     *float64
+	Thigh   *float64
+	Hip     *float64
+	Calf    *float64
 }
 
 type Service struct {
@@ -169,9 +171,11 @@ func applyInput(m *Measurement, input Input, now time.Time) error {
 		{name: "weight", value: input.Weight, min: minWeightKG, max: maxWeightKG, unit: unitKilograms},
 		{name: "chest", value: input.Chest, min: minCircumferenceCM, max: maxCircumferenceCM, unit: unitCentimetres},
 		{name: "waist", value: input.Waist, min: minCircumferenceCM, max: maxCircumferenceCM, unit: unitCentimetres},
+		{name: "abdomen", value: input.Abdomen, min: minCircumferenceCM, max: maxCircumferenceCM, unit: unitCentimetres},
 		{name: "arm", value: input.Arm, min: minCircumferenceCM, max: maxCircumferenceCM, unit: unitCentimetres},
 		{name: "thigh", value: input.Thigh, min: minCircumferenceCM, max: maxCircumferenceCM, unit: unitCentimetres},
 		{name: "hip", value: input.Hip, min: minCircumferenceCM, max: maxCircumferenceCM, unit: unitCentimetres},
+		{name: "calf", value: input.Calf, min: minCircumferenceCM, max: maxCircumferenceCM, unit: unitCentimetres},
 	}
 
 	anyValue := false
@@ -200,9 +204,11 @@ func applyInput(m *Measurement, input Input, now time.Time) error {
 	m.Weight = input.Weight
 	m.Chest = input.Chest
 	m.Waist = input.Waist
+	m.Abdomen = input.Abdomen
 	m.Arm = input.Arm
 	m.Thigh = input.Thigh
 	m.Hip = input.Hip
+	m.Calf = input.Calf
 
 	return nil
 }

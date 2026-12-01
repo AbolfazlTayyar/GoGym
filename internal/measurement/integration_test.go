@@ -53,9 +53,11 @@ type measurementResponse struct {
 	Weight    *float64 `json:"weight"`
 	Chest     *float64 `json:"chest"`
 	Waist     *float64 `json:"waist"`
+	Abdomen   *float64 `json:"abdomen"`
 	Arm       *float64 `json:"arm"`
 	Thigh     *float64 `json:"thigh"`
 	Hip       *float64 `json:"hip"`
+	Calf      *float64 `json:"calf"`
 }
 
 type envelope struct {
@@ -205,6 +207,31 @@ func TestMeasurements_ListedInDateOrder(t *testing.T) {
 	last := got[2]
 	require.NotNil(t, last.Waist)
 	assert.InDelta(t, 80, *last.Waist, 0, "decimal values survive the numeric column")
+}
+
+func TestMeasurements_AbdomenAndCalfRoundTrip(t *testing.T) {
+	router, db := newTestRouter(t)
+	token := createCoach(t, router, db, "09121110110")
+	athleteID := createAthlete(t, router, token, "09121230110")
+
+	created := addMeasurement(t, router, token, athleteID, `{"date":"2026-10-17","abdomen":74}`)
+	require.NotNil(t, created.Abdomen, "abdomen alone is enough for a check-in")
+	assert.InDelta(t, 74, *created.Abdomen, 0)
+	assert.Nil(t, created.Waist, "abdomen is not stored as waist")
+	assert.Nil(t, created.Calf)
+
+	env := decodeEnvelope(t, do(t, router, http.MethodPut, measurementByIDPath(created.ID), token,
+		`{"date":"2026-10-17","waist":68,"calf":36.5}`), http.StatusOK)
+	var updated measurementResponse
+	require.NoError(t, json.Unmarshal(env.Data, &updated))
+	require.NotNil(t, updated.Calf)
+	assert.InDelta(t, 36.5, *updated.Calf, 0)
+	assert.Nil(t, updated.Abdomen, "a metric left out is cleared")
+
+	stored := findMeasurement(t, db, created.ID)
+	assert.Nil(t, stored.Abdomen)
+	require.NotNil(t, stored.Calf)
+	assert.InDelta(t, 36.5, *stored.Calf, 0)
 }
 
 func TestMeasurements_EmptyHistoryIsAnEmptyArray(t *testing.T) {

@@ -1,16 +1,18 @@
 import type { Measurement } from "../api/types";
 import { toPersianDigits } from "./digits";
 
-export type Metric = "weight" | "chest" | "waist" | "arm" | "thigh" | "hip";
+export type Metric = "weight" | "chest" | "waist" | "abdomen" | "arm" | "thigh" | "hip" | "calf";
 
 // In the order the chips and the sheet show them; weight first.
 export const metrics: { key: Metric; label: string; unit: string }[] = [
   { key: "weight", label: "وزن", unit: "کیلو" },
   { key: "chest", label: "سینه", unit: "سانت" },
   { key: "waist", label: "کمر", unit: "سانت" },
+  { key: "abdomen", label: "شکم", unit: "سانت" },
   { key: "arm", label: "بازو", unit: "سانت" },
   { key: "thigh", label: "ران", unit: "سانت" },
   { key: "hip", label: "باسن", unit: "سانت" },
+  { key: "calf", label: "ساق", unit: "سانت" },
 ];
 
 // 69.6 → ۶۹٫۶, 92 → ۹۲: at most one decimal, as she measures.

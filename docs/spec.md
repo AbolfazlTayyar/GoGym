@@ -13,7 +13,7 @@ Audience: a personal trainer (coach) managing their own athletes. Not athlete-fa
 
 - `Coach` — id, first_name, last_name, phone, password_hash *(added for auth; not in the original data model but needed to log in)*
 - `Athlete` — id, coach_id, first_name, last_name, phone, experience_level (beginner/intermediate/advanced), injuries, goal, height, athlete_type (private/public — private athletes pay more and are managed ongoing on the coach's home screen; public athletes pay less and just get a plan link, no further coach work)
-- `AthleteMeasurement` — id, athlete_id, date, weight, chest, waist, arm, thigh, hip — one row per check-in, drives the progress chart
+- `AthleteMeasurement` — id, athlete_id, date, weight, chest, waist, abdomen, arm, thigh, hip, calf — one row per check-in, drives the progress chart
 - `Plan` — id, athlete_id, start_date, title/note — an athlete can have several plans over time
 - `Day` — id, plan_id, label (A/B/C/D/E/F/G or day1/day2/day3/day4/day5/day6/day7), order_index  — a plan is made of up to 7 days (one training week)
 - `Block` — id, day_id, order_index, sets, rest_seconds, notes — a day is made of several blocks

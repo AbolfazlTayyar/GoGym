@@ -15,9 +15,12 @@ type Measurement struct {
 	Weight    *float64  `gorm:"column:weight;type:numeric"`
 	Chest     *float64  `gorm:"column:chest;type:numeric"`
 	Waist     *float64  `gorm:"column:waist;type:numeric"`
+	// Abdomen is the girth at the navel and Waist the narrowest point: not duplicates, never merge them.
+	Abdomen   *float64  `gorm:"column:abdomen;type:numeric"`
 	Arm       *float64  `gorm:"column:arm;type:numeric"`
 	Thigh     *float64  `gorm:"column:thigh;type:numeric"`
 	Hip       *float64  `gorm:"column:hip;type:numeric"`
+	Calf      *float64  `gorm:"column:calf;type:numeric"`
 	CreatedAt time.Time `gorm:"column:created_at;type:timestamptz;not null"`
 	UpdatedAt time.Time `gorm:"column:updated_at;type:timestamptz;not null"`
 }

@@ -11,9 +11,11 @@ export type MeasurementInput = {
   weight: number | null;
   chest: number | null;
   waist: number | null;
+  abdomen: number | null;
   arm: number | null;
   thigh: number | null;
   hip: number | null;
+  calf: number | null;
 };
 
 export const createMeasurement = (athleteId: string, input: MeasurementInput) =>

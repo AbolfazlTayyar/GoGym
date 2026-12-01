@@ -24,9 +24,11 @@ type measurementResponse struct {
 	Weight    *float64 `json:"weight" example:"72.5"`
 	Chest     *float64 `json:"chest" example:"98"`
 	Waist     *float64 `json:"waist" example:"81.5"`
+	Abdomen   *float64 `json:"abdomen" example:"88"`
 	Arm       *float64 `json:"arm" example:"34"`
 	Thigh     *float64 `json:"thigh" example:"56"`
 	Hip       *float64 `json:"hip" example:"99"`
+	Calf      *float64 `json:"calf" example:"37"`
 	CreatedAt string   `json:"created_at" example:"2026-09-24T09:30:00Z"`
 	UpdatedAt string   `json:"updated_at" example:"2026-09-24T09:30:00Z"`
 }
@@ -39,9 +41,11 @@ func newMeasurementResponse(m *Measurement) measurementResponse {
 		Weight:    m.Weight,
 		Chest:     m.Chest,
 		Waist:     m.Waist,
+		Abdomen:   m.Abdomen,
 		Arm:       m.Arm,
 		Thigh:     m.Thigh,
 		Hip:       m.Hip,
+		Calf:      m.Calf,
 		CreatedAt: m.CreatedAt.Format(time.RFC3339),
 		UpdatedAt: m.UpdatedAt.Format(time.RFC3339),
 	}
@@ -50,13 +54,15 @@ func newMeasurementResponse(m *Measurement) measurementResponse {
 // measurementRequest serves both create and update. It has no binding tags on purpose: the service owns
 // every rule, presence included.
 type measurementRequest struct {
-	Date   string   `json:"date" example:"2026-09-24"`
-	Weight *float64 `json:"weight" example:"72.5"`
-	Chest  *float64 `json:"chest" example:"98"`
-	Waist  *float64 `json:"waist" example:"81.5"`
-	Arm    *float64 `json:"arm" example:"34"`
-	Thigh  *float64 `json:"thigh" example:"56"`
-	Hip    *float64 `json:"hip" example:"99"`
+	Date    string   `json:"date" example:"2026-09-24"`
+	Weight  *float64 `json:"weight" example:"72.5"`
+	Chest   *float64 `json:"chest" example:"98"`
+	Waist   *float64 `json:"waist" example:"81.5"`
+	Abdomen *float64 `json:"abdomen" example:"88"`
+	Arm     *float64 `json:"arm" example:"34"`
+	Thigh   *float64 `json:"thigh" example:"56"`
+	Hip     *float64 `json:"hip" example:"99"`
+	Calf    *float64 `json:"calf" example:"37"`
 }
 
 type Handler struct {
