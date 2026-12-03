@@ -1,6 +1,8 @@
 #!/bin/bash
 # Nightly database dump on the VPS; the laptop copies the files off with pull-backups.sh.
 set -euo pipefail
+# Dumps hold every athlete's data, so keep them readable by root only.
+umask 077
 
 BACKUP_DIR="$HOME/gogym-backups"
 # Two weeks, so a laptop that stays off that long still finds every night waiting here.

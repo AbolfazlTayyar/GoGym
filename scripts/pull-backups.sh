@@ -1,6 +1,8 @@
 #!/bin/bash
 # Copies the VPS's nightly dumps to this laptop and warns on the desktop when the newest is too old.
 set -uo pipefail
+# Dumps hold every athlete's data, so keep them readable by this user only.
+umask 077
 
 LOCAL_DIR="$HOME/GoGym-backups"
 # "gogym-backup" is a Host entry in ~/.ssh/config with its own key, which the server's rrsync -ro
