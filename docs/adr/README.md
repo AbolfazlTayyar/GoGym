@@ -45,3 +45,4 @@ One file per decision, [MADR](https://adr.github.io/madr/)-style. Process rules 
 | [0038](0038-session-attendance-opt-in-table.md) | Session attendance lives in its own opt-in tables, not on `plan` | 2026-11-16 | accepted |
 | [0039](0039-backups-pulled-to-laptop.md) | Database backups are pulled to the owner's laptop, not pushed to a bucket | 2026-11-30 | accepted |
 | [0040](0040-shared-plan-shows-latest-measurement.md) | The shared plan shows the athlete's latest measurement | 2026-12-01 | accepted |
+| [0041](0041-backup-pull-uses-read-only-key.md) | The backup pull uses its own read-only SSH key | 2026-12-03 | accepted |

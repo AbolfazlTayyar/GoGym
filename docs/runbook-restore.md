@@ -32,16 +32,27 @@ crontab -e                            # add the line below
 
 ### Laptop
 
+The timer can't type a passphrase, so it gets its own key without one. The server limits
+that key to reading the backup folder, so a stolen laptop can't use it for anything else.
+
 Add to `~/.ssh/config`:
 
 ```
 Host gogym-vps
     HostName <the VPS IP>
     User root
+
+Host gogym-backup
+    HostName <the VPS IP>
+    User root
+    IdentityFile ~/.ssh/gogym_backup
+    IdentitiesOnly yes
 ```
 
 ```sh
-ssh-copy-id gogym-vps    # the timer can't type a password, so it logs in with your key
+ssh-keygen -t ed25519 -N "" -C gogym-backup-pull -f ~/.ssh/gogym_backup
+# Add the key on the VPS, read-only and limited to the backup folder:
+ssh gogym-vps "echo 'restrict,command=\"/usr/bin/rrsync -ro /root/gogym-backups\" $(cat ~/.ssh/gogym_backup.pub)' >> ~/.ssh/authorized_keys"
 mkdir -p ~/.config/systemd/user
 cp ~/GoGym/scripts/systemd/gogym-backup-pull.* ~/.config/systemd/user/
 systemctl --user daemon-reload

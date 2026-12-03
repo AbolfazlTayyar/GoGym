@@ -3,8 +3,9 @@
 set -uo pipefail
 
 LOCAL_DIR="$HOME/GoGym-backups"
-# "gogym-vps" is a Host entry in ~/.ssh/config, so the server's address stays out of the repo.
-REMOTE="gogym-vps:gogym-backups/"
+# "gogym-backup" is a Host entry in ~/.ssh/config with its own key, which the server's rrsync -ro
+# limits to reading the backup folder, so paths here are relative to that folder.
+REMOTE="gogym-backup:"
 STALE_MINUTES=$((48 * 60))
 
 mkdir -p "$LOCAL_DIR"
