@@ -14,7 +14,8 @@ export async function copyPendingText(text: Promise<string>): Promise<void> {
   copyWithTextarea(await text);
 }
 
-// The pre-clipboard-API way, which works over http on iOS and Android: select a hidden textarea and copy.
+// The pre-clipboard-API way, which works over http, but on iOS only while the tap is still running:
+// select a hidden textarea and copy.
 export function copyWithTextarea(text: string) {
   const area = document.createElement("textarea");
   area.value = text;

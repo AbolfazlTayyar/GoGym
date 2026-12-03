@@ -17,7 +17,7 @@ import { Screen } from "../components/Screen";
 import { useToast } from "../components/Toast";
 import { useSheet } from "../components/useSheet";
 import { msgSessionsDone, sessionsUsed, visitCountText } from "../lib/attendance";
-import { copyPendingText } from "../lib/clipboard";
+import { copyPendingText, copyWithTextarea } from "../lib/clipboard";
 import { formatJalali } from "../lib/jalali";
 import { paths } from "../lib/paths";
 import { linkCopiedMessage, msgCopyFailed, sharedPlanURL } from "../lib/shareLink";
@@ -56,10 +56,23 @@ export function DayViewPage() {
     const link = sharePlan(planId);
     const copied = copyPendingText(link.then((l) => sharedPlanURL(l.token)));
     try {
-      const { expires_at } = await link;
+      const { token, expires_at } = await link;
       await copied.then(
         () => show(linkCopiedMessage(expires_at)),
-        () => show(msgCopyFailed),
+        // Over plain http the copy can only run once the tap is over, which iOS refuses; a second
+        // tap copies the link that was already made.
+        () =>
+          show(msgCopyFailed, {
+            label: "کپی",
+            onClick: () => {
+              try {
+                copyWithTextarea(sharedPlanURL(token));
+                show(linkCopiedMessage(expires_at));
+              } catch {
+                show(msgCopyFailed);
+              }
+            },
+          }),
       );
     } catch (err) {
       // The request failed, so the copy failed with it; its message is the one that matters.
