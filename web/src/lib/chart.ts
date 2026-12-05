@@ -11,20 +11,27 @@ const valuePadding = 0.6;
 
 export type Point = { x: number; y: number };
 
-// points maps values, oldest first, onto the chart. A single check-in sits in the middle.
-export function points(values: number[]): Point[] {
-  const { width, height, padX, top, bottom } = chart;
-  if (values.length === 0) return [];
+// yScale maps a value onto the chart's height for this set of values; values must not be empty.
+export function yScale(values: number[]): (v: number) => number {
+  const { height, top, bottom } = chart;
   const lo = Math.min(...values) - valuePadding;
   const hi = Math.max(...values) + valuePadding;
   const plotHeight = height - top - bottom;
+  return (v) => top + ((hi - v) / (hi - lo)) * plotHeight;
+}
+
+// points maps values, oldest first, onto the chart. A single check-in sits in the middle.
+export function points(values: number[]): Point[] {
+  const { width, padX } = chart;
+  if (values.length === 0) return [];
+  const y = yScale(values);
   const step = values.length > 1 ? (width - 2 * padX) / (values.length - 1) : 0;
 
   return values.map((v, i) => {
     const offset = values.length > 1 ? padX + i * step : width / 2;
     return {
       x: timeRunsRightToLeft ? width - offset : offset,
-      y: top + ((hi - v) / (hi - lo)) * plotHeight,
+      y: y(v),
     };
   });
 }

@@ -14,6 +14,17 @@
   --dim: #8c7980;
   --faint: #bfaeb4;
   --line: #f7e8ec;
+  /* BMI ranges (docs/design/src/bmi.css): soft, and the top one a clay that can't pass for the brand pink. */
+  --ok: #1f7a4d;
+  --okBg: #e3f4ea;
+  --okBar: #8ed0aa;
+  --okBand: #e8f6ee;
+  --warnBar: #f1cf6b;
+  --warnBand: #fff6d6;
+  --high: #a2482f;
+  --highBg: #fbe6de;
+  --highBar: #e39c83;
+  --highBand: #fcebe4;
   --glow: 0 8px 20px rgba(255, 0, 87, 0.28);
   --soft: 0 6px 18px rgba(214, 0, 74, 0.07);
 

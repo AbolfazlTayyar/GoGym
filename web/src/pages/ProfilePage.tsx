@@ -18,6 +18,7 @@ import { DeletePlanSheet, PlanSheet } from "../components/PlanSheet";
 import { Screen, ScreenContent } from "../components/Screen";
 import { SwipeRow } from "../components/SwipeRow";
 import { useSheet } from "../components/useSheet";
+import { ageOn } from "../lib/bmi";
 import { msgSessionsDone, sessionsUsed, visitCountText } from "../lib/attendance";
 import { formatPhone, toPersianDigits } from "../lib/digits";
 import { formatJalali, todayISO } from "../lib/jalali";
@@ -117,6 +118,7 @@ export function ProfilePage() {
             <PlansTab plans={plans.data} />
           ) : (
             <MeasurementsTab
+              athlete={a}
               measurements={measurements.data ?? []}
               onOpen={openMeasurement}
               onDelete={(m) => {
@@ -137,7 +139,7 @@ export function ProfilePage() {
       <MeasurementSheet
         open={measurementSheet.open}
         onClose={measurementSheet.close}
-        athleteId={a.id}
+        athlete={a}
         measurements={measurements.data ?? []}
         editing={editing}
       />
@@ -154,14 +156,28 @@ export function ProfilePage() {
   );
 }
 
-// What the coach checks before writing a plan: type, level, height, goal, and injuries in yellow.
+// What the coach checks before writing a plan: type, level, height, age, goal, and injuries in yellow.
+// A missing height or birth date is a dashed chip to the form, since BMI needs both.
 function InfoCard({ athlete }: { athlete: Athlete }) {
   return (
     <div className={s.info}>
       <div className={s.chips}>
         <span className={s.pk}>{athleteTypeLabels[athlete.athlete_type]}</span>
         {athlete.experience_level && <span>{experienceLabels[athlete.experience_level]}</span>}
-        {athlete.height !== null && <span>قد {toPersianDigits(athlete.height)}</span>}
+        {athlete.height === null ? (
+          <Link to={paths.editAthlete(athlete.id)} className={s.miss}>
+            + قد
+          </Link>
+        ) : (
+          <span>قد {toPersianDigits(athlete.height)}</span>
+        )}
+        {athlete.birth_date === null ? (
+          <Link to={paths.editAthlete(athlete.id)} className={s.miss}>
+            + تاریخ تولد
+          </Link>
+        ) : (
+          <span>{toPersianDigits(ageOn(athlete.birth_date, todayISO()))} سال</span>
+        )}
         {athlete.goal && <span>هدف: {athlete.goal}</span>}
       </div>
       {athlete.injuries && (

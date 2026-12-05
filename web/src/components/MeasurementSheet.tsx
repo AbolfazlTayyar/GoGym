@@ -10,13 +10,15 @@ import {
   updateMeasurement,
   type MeasurementInput,
 } from "../api/measurements";
-import type { Measurement } from "../api/types";
+import type { Athlete, Measurement } from "../api/types";
+import { bmiReading } from "../lib/bmi";
 import { parseNumber, toPersianDigits } from "../lib/digits";
 import { focusNextOnEnter } from "../lib/focusNext";
 import { msgNotANumber } from "../lib/formMessages";
 import { todayISO } from "../lib/jalali";
 import { formatValue, lastValue, metrics, type Metric } from "../lib/measurements";
 import { BigButton } from "./BigButton";
+import { BmiPill } from "./BmiCard";
 import { BottomSheet } from "./BottomSheet";
 import { ConfirmSheet } from "./ConfirmSheet";
 import { TrashIcon } from "./icons";
@@ -27,7 +29,7 @@ import { useSheet } from "./useSheet";
 type MeasurementSheetProps = {
   open: boolean;
   onClose: () => void;
-  athleteId: string;
+  athlete: Athlete;
   // Oldest first, for each field's last value.
   measurements: Measurement[];
   // The check-in to edit; none for a new one.
@@ -44,7 +46,7 @@ export function MeasurementSheet(props: MeasurementSheetProps) {
   );
 }
 
-function MeasurementForm({ onClose, athleteId, measurements, editing }: MeasurementSheetProps) {
+function MeasurementForm({ onClose, athlete, measurements, editing }: MeasurementSheetProps) {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const confirm = useSheet("delete-measurement");
@@ -67,7 +69,7 @@ function MeasurementForm({ onClose, athleteId, measurements, editing }: Measurem
   // Only the fields she filled are sent; the others go as null.
   const save = useMutation({
     mutationFn: (input: MeasurementInput) =>
-      editing ? updateMeasurement(editing.id, input) : createMeasurement(athleteId, input),
+      editing ? updateMeasurement(editing.id, input) : createMeasurement(athlete.id, input),
     onSuccess: done,
   });
 
@@ -89,6 +91,7 @@ function MeasurementForm({ onClose, athleteId, measurements, editing }: Measurem
   return (
     <>
       <JalaliDateField label="تاریخ" value={date} onChange={setDate} error={errors.date} />
+      <LiveBmi athlete={athlete} weight={parseNumber(values.weight)} date={date} />
       <div className={s.mgrid} onKeyDown={focusNextOnEnter}>
         {metrics.map(({ key, label, unit }) => {
           const prev = lastValue(measurements, key, editing ?? undefined);
@@ -150,6 +153,28 @@ function MeasurementForm({ onClose, athleteId, measurements, editing }: Measurem
         />
       )}
     </>
+  );
+}
+
+// Read-only and worked out as she types the weight; it never shows without a height and a weight.
+function LiveBmi({
+  athlete,
+  weight,
+  date,
+}: {
+  athlete: Athlete;
+  weight: number | null;
+  date: string;
+}) {
+  if (athlete.height === null || weight === null || weight <= 0) return null;
+  const reading = bmiReading(weight, athlete.height, athlete.birth_date, date);
+  return (
+    <div className={s.calc}>
+      <span className={s.calcKey}>BMI</span>
+      <b>{formatValue(reading.value)}</b>
+      {reading.range && <BmiPill range={reading.range} />}
+      <span className={s.auto}>خودکار از وزن و قد</span>
+    </div>
   );
 }
 

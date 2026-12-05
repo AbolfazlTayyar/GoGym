@@ -1,4 +1,4 @@
-import { chart, labelledIndexes, points } from "../lib/chart";
+import { chart, labelledIndexes, points, yScale } from "../lib/chart";
 import { formatJalaliShort } from "../lib/jalali";
 import { formatValue } from "../lib/measurements";
 import s from "./TrendChart.module.css";
@@ -7,10 +7,12 @@ type TrendChartProps = {
   // Oldest first; only the check-ins that have this measurement.
   data: { date: string; value: number }[];
   unit: string;
+  // Ranges tinted behind the line, such as BMI's, each with its lower boundary dashed and labelled.
+  bands?: { from: number; to: number; fill: string }[];
 };
 
 // A hand-written SVG (docs/adr/0030): the line, its points, a soft fill under it and Jalali dates.
-export function TrendChart({ data, unit }: TrendChartProps) {
+export function TrendChart({ data, unit, bands }: TrendChartProps) {
   if (data.length === 0) {
     return (
       <div className={s.chart}>
@@ -25,7 +27,9 @@ export function TrendChart({ data, unit }: TrendChartProps) {
   const line = ps.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
   const base = chart.height - chart.bottom;
   const labelled = new Set(labelledIndexes(data.length));
-  const grid = [0, 1, 2].map((k) => chart.top + (k * (base - chart.top)) / 2);
+  const grid = bands ? [] : [0, 1, 2].map((k) => chart.top + (k * (base - chart.top)) / 2);
+  const y = yScale(data.map((d) => d.value));
+  const clampY = (v: number) => Math.min(Math.max(y(v), chart.top), base);
 
   return (
     <div className={s.chart}>
@@ -47,8 +51,35 @@ export function TrendChart({ data, unit }: TrendChartProps) {
             <stop offset="1" stopColor="#FF0057" stopOpacity="0" />
           </linearGradient>
         </defs>
-        {grid.map((y) => (
-          <line key={y} x1="0" x2={chart.width} y1={y} y2={y} stroke="#F7E8EC" />
+        {bands?.map((b) => {
+          const top = clampY(b.to);
+          const bottom = clampY(b.from);
+          const edge = y(b.from);
+          return (
+            <g key={b.from}>
+              {bottom > top && (
+                <rect x="0" y={top} width={chart.width} height={bottom - top} fill={b.fill} />
+              )}
+              {edge > chart.top && edge < base && (
+                <>
+                  <line
+                    x1="0"
+                    x2={chart.width}
+                    y1={edge}
+                    y2={edge}
+                    stroke="#D9CBB8"
+                    strokeDasharray="3 3"
+                  />
+                  <text className={s.band} x="4" y={edge - 3} direction="ltr">
+                    {formatValue(b.from)}
+                  </text>
+                </>
+              )}
+            </g>
+          );
+        })}
+        {grid.map((gy) => (
+          <line key={gy} x1="0" x2={chart.width} y1={gy} y2={gy} stroke="#F7E8EC" />
         ))}
         {ps.length > 1 && (
           <>

@@ -52,3 +52,9 @@
   font-size: 13px;
   color: var(--dim);
 }
+
+/* Range labels sit at the chart's left edge, under the dashed boundary. */
+.chart text.band {
+  font-size: 9.5px;
+  font-weight: 700;
+}

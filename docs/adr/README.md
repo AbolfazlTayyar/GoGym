@@ -47,3 +47,4 @@ One file per decision, [MADR](https://adr.github.io/madr/)-style. Process rules 
 | [0040](0040-shared-plan-shows-latest-measurement.md) | The shared plan shows the athlete's latest measurement | 2026-12-01 | accepted |
 | [0041](0041-backup-pull-uses-read-only-key.md) | The backup pull uses its own read-only SSH key | 2026-12-03 | accepted |
 | [0042](0042-plan-share-links-never-expire.md) | A plan's share link never expires and never changes | 2026-12-05 | accepted |
+| [0043](0043-bmi-derived-on-client.md) | BMI is derived on the client, with adult ranges and range-relative words | 2026-12-05 | accepted |

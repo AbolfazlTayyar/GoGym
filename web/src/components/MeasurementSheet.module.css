@@ -92,3 +92,31 @@
   padding: 0 22px;
   border-radius: 999px;
 }
+
+/* The live BMI under the date: a cream line, not a field, so nobody tries to type in it. */
+.calc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 16px;
+  background: var(--cream);
+}
+
+.calcKey {
+  font: 700 12.5px var(--inter);
+  color: var(--dim);
+}
+
+.calc b {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.auto {
+  margin-inline-start: auto;
+  font-size: 11px;
+  color: #8a7666;
+  font-weight: 600;
+}
