@@ -132,20 +132,17 @@ export type MovementHistory = {
   load_kg: number | null;
 };
 
-// POST /plans/:id/share. Each call makes a new token and ends the plan's previous link.
+// POST /plans/:id/share. The plan's one token, made on the first call and the same on every call after.
 export type ShareLink = {
   token: string;
-  expires_at: string;
 };
 
-// GET /public/plans/:token. An expired link still names the coach; athlete and plan are then null.
+// GET /public/plans/:token. The link never expires; a deleted plan or athlete is a 404.
 export type SharedPlan = {
-  status: "active" | "expired";
-  expires_at: string;
   coach: { first_name: string; last_name: string; phone: string };
-  athlete: { first_name: string; last_name: string } | null;
-  plan: { title: string; note: string | null; start_date: string; days: Day[] } | null;
-  // As of when the link is opened; null once expired or when the athlete has none.
+  athlete: { first_name: string; last_name: string };
+  plan: { title: string; note: string | null; start_date: string; days: Day[] };
+  // As of when the link is opened; null when the athlete has none.
   latest_measurement: Omit<Measurement, "id" | "athlete_id" | "created_at" | "updated_at"> | null;
 };
 

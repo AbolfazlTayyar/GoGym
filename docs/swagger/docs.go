@@ -2482,7 +2482,7 @@ const docTemplate = `{
                         "BearerAuth": []
                     }
                 ],
-                "description": "Gives the plan a new share token that works for 30 days, and returns it with its expiry. Every call makes a new token, so the plan's previous link stops working at once: a plan has at most one live link. The client builds the link from its own origin as /p/\u003ctoken\u003e. A plan whose athlete belongs to another coach is reported as not found.",
+                "description": "Returns the plan's share token, making it on the first call. The token never expires and never changes, so every call returns the same one and a link already sent keeps working until the plan is deleted. The client builds the link from its own origin as /p/\u003ctoken\u003e. A plan whose athlete belongs to another coach is reported as not found.",
                 "produces": [
                     "application/json"
                 ],
@@ -2501,8 +2501,8 @@ const docTemplate = `{
                     }
                 ],
                 "responses": {
-                    "201": {
-                        "description": "Created",
+                    "200": {
+                        "description": "OK",
                         "schema": {
                             "allOf": [
                                 {
@@ -2548,7 +2548,7 @@ const docTemplate = `{
         },
         "/api/v1/public/plans/{token}": {
             "get": {
-                "description": "Needs no auth: the share token is the access. status is active while the link works: the response carries the coach's name and phone, the athlete's name, the plan's title, note, start_date and days in the plan detail's shape, and the athlete's latest measurement as of now (null if they have none). Once the link has expired, status is expired, athlete, plan and latest_measurement are null, and the coach is still named so the athlete knows whom to ask for a new link. A token that was replaced by a newer share, never existed, or belongs to a deleted plan or athlete is a 404. Rate-limited per IP. Sent with X-Robots-Tag: noindex.",
+                "description": "Needs no auth: the share token is the access. The link never expires. The response carries the coach's name and phone, the athlete's name, the plan's title, note, start_date and days in the plan detail's shape, and the athlete's latest measurement as of now (null if they have none). A token that never existed, or belongs to a deleted plan or athlete, is a 404. Rate-limited per IP. Sent with X-Robots-Tag: noindex.",
                 "produces": [
                     "application/json"
                 ],
@@ -3579,10 +3579,6 @@ const docTemplate = `{
         "internal_plan.shareResponse": {
             "type": "object",
             "properties": {
-                "expires_at": {
-                    "type": "string",
-                    "example": "2026-12-14T10:00:00Z"
-                },
                 "token": {
                     "type": "string",
                     "example": "q3J9xK2mT0aLwV7nB4cD8e"
@@ -3692,23 +3688,11 @@ const docTemplate = `{
                 "coach": {
                     "$ref": "#/definitions/internal_plan.sharedCoachResponse"
                 },
-                "expires_at": {
-                    "type": "string",
-                    "example": "2026-12-14T10:00:00Z"
-                },
                 "latest_measurement": {
                     "$ref": "#/definitions/internal_plan.sharedMeasurementResponse"
                 },
                 "plan": {
                     "$ref": "#/definitions/internal_plan.sharedPlanDetail"
-                },
-                "status": {
-                    "type": "string",
-                    "enum": [
-                        "active",
-                        "expired"
-                    ],
-                    "example": "active"
                 }
             }
         },

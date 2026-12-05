@@ -3,7 +3,6 @@ package plan_test
 import (
 	"encoding/json"
 	"net/http"
-	"strings"
 	"testing"
 	"time"
 
@@ -22,14 +21,11 @@ const (
 )
 
 type shareLink struct {
-	Token     string `json:"token"`
-	ExpiresAt string `json:"expires_at"`
+	Token string `json:"token"`
 }
 
 type sharedPlan struct {
-	Status    string `json:"status"`
-	ExpiresAt string `json:"expires_at"`
-	Coach     struct {
+	Coach struct {
 		FirstName string `json:"first_name"`
 		LastName  string `json:"last_name"`
 		Phone     string `json:"phone"`
@@ -68,7 +64,7 @@ func sharedPath(token string) string {
 func share(t *testing.T, router *gin.Engine, token string, planID uuid.UUID) shareLink {
 	t.Helper()
 
-	env := decodeEnvelope(t, do(t, router, http.MethodPost, sharePath(planID), token, ""), http.StatusCreated)
+	env := decodeEnvelope(t, do(t, router, http.MethodPost, sharePath(planID), token, ""), http.StatusOK)
 	var link shareLink
 	require.NoError(t, json.Unmarshal(env.Data, &link))
 	return link
@@ -114,13 +110,8 @@ func newShareFixture(t *testing.T) shareFixture {
 func TestSharePlan_OpensThePlanWithoutLogin(t *testing.T) {
 	f := newShareFixture(t)
 
-	before := time.Now()
 	link := share(t, f.router, f.token, f.planID)
 	assert.Len(t, link.Token, 22, "128 bits in unpadded base64url")
-
-	expiresAt, err := time.Parse(time.RFC3339, link.ExpiresAt)
-	require.NoError(t, err)
-	assert.WithinDuration(t, before.Add(30*24*time.Hour), expiresAt, time.Minute)
 
 	rec := do(t, f.router, http.MethodGet, sharedPath(link.Token), "", "")
 	assert.Equal(t, "noindex", rec.Header().Get("X-Robots-Tag"))
@@ -128,8 +119,6 @@ func TestSharePlan_OpensThePlanWithoutLogin(t *testing.T) {
 
 	var got sharedPlan
 	require.NoError(t, json.Unmarshal(env.Data, &got))
-	assert.Equal(t, "active", got.Status)
-	assert.Equal(t, link.ExpiresAt, got.ExpiresAt)
 	assert.Equal(t, "Test", got.Coach.FirstName)
 	assert.Equal(t, "Coach", got.Coach.LastName)
 	assert.Equal(t, shareCoachPhone, got.Coach.Phone)
@@ -162,17 +151,14 @@ func TestSharePlan_DoesNotTouchUpdatedAt(t *testing.T) {
 	assert.True(t, before.UpdatedAt.Equal(after.UpdatedAt))
 }
 
-func TestSharePlan_AgainReplacesTheOldLink(t *testing.T) {
+func TestSharePlan_AgainReturnsTheSameLink(t *testing.T) {
 	f := newShareFixture(t)
 
 	first := share(t, f.router, f.token, f.planID)
 	second := share(t, f.router, f.token, f.planID)
-	require.NotEqual(t, first.Token, second.Token)
+	assert.Equal(t, first.Token, second.Token, "a link already sent must keep working")
 
-	_, env := getShared(t, f.router, first.Token, http.StatusNotFound)
-	assert.Equal(t, "not_found", env.Error.Code)
-	got, _ := getShared(t, f.router, second.Token, http.StatusOK)
-	assert.Equal(t, "active", got.Status)
+	getShared(t, f.router, first.Token, http.StatusOK)
 }
 
 func TestSharePlan_AnotherCoachsPlanIsNotFound(t *testing.T) {
@@ -185,25 +171,6 @@ func TestSharePlan_AnotherCoachsPlanIsNotFound(t *testing.T) {
 	var p plan.Plan
 	require.NoError(t, f.db.First(&p, "id = ?", f.planID).Error)
 	assert.Nil(t, p.ShareToken, "a refused share must not create a link")
-}
-
-func TestSharedPlan_ExpiredStillNamesTheCoach(t *testing.T) {
-	f := newShareFixture(t)
-	link := share(t, f.router, f.token, f.planID)
-	require.NoError(t, f.db.Model(&plan.Plan{}).Where("id = ?", f.planID).
-		Update("share_expires_at", time.Now().Add(-time.Minute)).Error)
-
-	got, env := getShared(t, f.router, link.Token, http.StatusOK)
-	assert.Equal(t, "expired", got.Status)
-	assert.Equal(t, shareCoachPhone, got.Coach.Phone)
-	assert.Nil(t, got.Athlete)
-	assert.Nil(t, got.Plan)
-	assert.Nil(t, got.LatestMeasurement)
-
-	raw := string(env.Data)
-	assert.Contains(t, raw, `"athlete":null`)
-	assert.Contains(t, raw, `"plan":null`)
-	assert.False(t, strings.Contains(raw, "برنامه آبان"), "an expired link must not show the plan")
 }
 
 func insertMeasurement(t *testing.T, db *gorm.DB, athleteID, date string, weight float64) {

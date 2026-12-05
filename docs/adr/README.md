@@ -39,10 +39,11 @@ One file per decision, [MADR](https://adr.github.io/madr/)-style. Process rules 
 | [0032](0032-current-plans-endpoint.md) | Each athlete's current plan comes from its own endpoint, not the athlete list | 2026-10-19 | accepted |
 | [0033](0033-save-day-replaces-blocks.md) | The builder saves a whole day by replacing its blocks | 2026-10-19 | accepted |
 | [0034](0034-load-in-kg.md) | Prescribed load is a weight in kg | 2026-11-10 | accepted |
-| [0035](0035-plan-share-links.md) | A plan is shared through one stored, expiring token | 2026-11-14 | accepted |
+| [0035](0035-plan-share-links.md) | A plan is shared through one stored, expiring token | 2026-11-14 | superseded by [0042](0042-plan-share-links-never-expire.md) |
 | [0036](0036-plan-pdf-rendered-in-browser.md) | The plan PDF is an image of the page, made in the browser | 2026-11-14 | accepted |
 | [0037](0037-movement-category-stays-text.md) | A movement category stays a normalised name, not a table | 2026-11-16 | accepted |
 | [0038](0038-session-attendance-opt-in-table.md) | Session attendance lives in its own opt-in tables, not on `plan` | 2026-11-16 | accepted |
 | [0039](0039-backups-pulled-to-laptop.md) | Database backups are pulled to the owner's laptop, not pushed to a bucket | 2026-11-30 | accepted |
 | [0040](0040-shared-plan-shows-latest-measurement.md) | The shared plan shows the athlete's latest measurement | 2026-12-01 | accepted |
 | [0041](0041-backup-pull-uses-read-only-key.md) | The backup pull uses its own read-only SSH key | 2026-12-03 | accepted |
+| [0042](0042-plan-share-links-never-expire.md) | A plan's share link never expires and never changes | 2026-12-05 | accepted |

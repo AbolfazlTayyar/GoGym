@@ -61,8 +61,6 @@ describe("shared plan page", () => {
       success: true,
       error: null,
       data: {
-        status: "active",
-        expires_at: "2026-12-14T10:00:00Z",
         coach,
         athlete: { first_name: "سارا", last_name: "محمدی" },
         plan: {
@@ -104,27 +102,7 @@ describe("shared plan page", () => {
     expect(document.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
   });
 
-  it("still names the coach on an expired link, with no plan", async () => {
-    answer(200, {
-      success: true,
-      error: null,
-      data: {
-        status: "expired",
-        expires_at: "2026-10-14T10:00:00Z",
-        coach,
-        athlete: null,
-        plan: null,
-        latest_measurement: null,
-      },
-    });
-    renderPage();
-
-    expect(await screen.findByText("این لینک منقضی شده است")).toBeTruthy();
-    expect(screen.getByText("علی رضایی")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "دریافت PDF" })).toBeNull();
-  });
-
-  it("says a replaced or unknown link is no longer valid, with no coach", async () => {
+  it("says a deleted or unknown link is no longer valid, with no coach", async () => {
     answer(404, {
       success: false,
       data: null,

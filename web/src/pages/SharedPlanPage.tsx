@@ -57,22 +57,6 @@ export function SharedPlanPage() {
   }
 
   const { coach, athlete, plan, latest_measurement } = shared.data;
-  if (!athlete || !plan) {
-    return (
-      <Screen>
-        <ScreenContent>
-          <div className={s.page}>
-            <CoachCard coach={coach} />
-            <EmptyState
-              title="این لینک منقضی شده است"
-              text="برای لینک جدید به مربی خود پیام دهید."
-            />
-          </div>
-        </ScreenContent>
-      </Screen>
-    );
-  }
-
   return (
     <ActivePlan coach={coach} athlete={athlete} plan={plan} measurement={latest_measurement} />
   );
@@ -80,8 +64,8 @@ export function SharedPlanPage() {
 
 type ActivePlanProps = {
   coach: SharedPlan["coach"];
-  athlete: NonNullable<SharedPlan["athlete"]>;
-  plan: NonNullable<SharedPlan["plan"]>;
+  athlete: SharedPlan["athlete"];
+  plan: SharedPlan["plan"];
   measurement: SharedPlan["latest_measurement"];
 };
 

@@ -1,6 +1,6 @@
 # 0035 — A plan is shared through one stored, expiring token
 
-- Status: accepted
+- Status: superseded by [0042](0042-plan-share-links-never-expire.md)
 - Date: 2026-11-14
 - Deciders: Abolfazl Tayyar
 

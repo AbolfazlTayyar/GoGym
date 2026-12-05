@@ -20,7 +20,7 @@ import { msgSessionsDone, sessionsUsed, visitCountText } from "../lib/attendance
 import { copyPendingText, copyWithTextarea } from "../lib/clipboard";
 import { formatJalali } from "../lib/jalali";
 import { paths } from "../lib/paths";
-import { linkCopiedMessage, msgCopyFailed, sharedPlanURL } from "../lib/shareLink";
+import { msgCopyFailed, msgLinkCopied, sharedPlanURL } from "../lib/shareLink";
 import { useGoBack } from "../lib/useGoBack";
 import s from "./DayViewPage.module.css";
 
@@ -49,16 +49,16 @@ export function DayViewPage() {
     enabled: athleteId !== "",
   });
 
-  // Every tap makes a new link and ends the previous one (docs/adr/0035). The copy starts inside the tap,
+  // Every tap returns the plan's same link, so one already sent keeps working (docs/adr/0042). The copy starts inside the tap,
   // before the request answers, because iOS refuses a copy once the tap is over.
   async function copyShareLink() {
     setSharing(true);
     const link = sharePlan(planId);
     const copied = copyPendingText(link.then((l) => sharedPlanURL(l.token)));
     try {
-      const { token, expires_at } = await link;
+      const { token } = await link;
       await copied.then(
-        () => show(linkCopiedMessage(expires_at)),
+        () => show(msgLinkCopied),
         // Over plain http the copy can only run once the tap is over, which iOS refuses; a second
         // tap copies the link that was already made.
         () =>
@@ -67,7 +67,7 @@ export function DayViewPage() {
             onClick: () => {
               try {
                 copyWithTextarea(sharedPlanURL(token));
-                show(linkCopiedMessage(expires_at));
+                show(msgLinkCopied);
               } catch {
                 show(msgCopyFailed);
               }

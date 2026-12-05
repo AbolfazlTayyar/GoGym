@@ -271,46 +271,28 @@ func (s *Service) MovementHistory(ctx context.Context, coachID, planID uuid.UUID
 	return s.repo.LastUses(ctx, p.AthleteID, p.ID)
 }
 
-// shareLinkLifetime counts from the coach's latest share, which also replaces the token.
-const shareLinkLifetime = 30 * 24 * time.Hour
-
 // shareTokenBytes is 128 bits of randomness: unguessable, and 22 characters in a URL.
 const shareTokenBytes = 16
 
-type ShareLink struct {
-	Token     string
-	ExpiresAt time.Time
-}
-
-// Share gives the plan a new share link that works for shareLinkLifetime; the link it had stops working.
-func (s *Service) Share(ctx context.Context, coachID, planID uuid.UUID) (*ShareLink, error) {
+// Share returns the plan's share token, making it on the first share. The token never changes
+// afterwards, so every link the coach has sent keeps working (docs/adr/0042).
+func (s *Service) Share(ctx context.Context, coachID, planID uuid.UUID) (string, error) {
 	if _, err := s.ownedPlan(ctx, coachID, planID); err != nil {
-		return nil, err
+		return "", err
 	}
 
 	raw := make([]byte, shareTokenBytes)
 	if _, err := rand.Read(raw); err != nil {
-		return nil, fmt.Errorf("plan: failed to generate share token: %w", err)
+		return "", fmt.Errorf("plan: failed to generate share token: %w", err)
 	}
-	link := &ShareLink{
-		Token:     base64.RawURLEncoding.EncodeToString(raw),
-		ExpiresAt: time.Now().Add(shareLinkLifetime),
-	}
-
-	if err := s.repo.SetShare(ctx, planID, link.Token, link.ExpiresAt); err != nil {
-		return nil, err
-	}
-	return link, nil
+	return s.repo.EnsureShareToken(ctx, planID, base64.RawURLEncoding.EncodeToString(raw))
 }
 
-// SharedPlan is what a share token opens. An expired link still names the coach, so the athlete knows
-// whom to ask for a new one; Athlete, Plan and LatestMeasurement are then nil.
+// SharedPlan is what a share token opens.
 type SharedPlan struct {
-	Expired   bool
-	ExpiresAt time.Time
-	Coach     *coach.Coach
-	Athlete   *athlete.Athlete
-	Plan      *Plan
+	Coach   *coach.Coach
+	Athlete *athlete.Athlete
+	Plan    *Plan
 	// LatestMeasurement is read when the link opens, not when it was shared; nil if there is none.
 	LatestMeasurement *measurement.Measurement
 }
@@ -336,12 +318,6 @@ func (s *Service) Shared(ctx context.Context, token string) (*SharedPlan, error)
 		return nil, err
 	}
 
-	shared := &SharedPlan{ExpiresAt: *p.ShareExpiresAt, Coach: c}
-	if !time.Now().Before(*p.ShareExpiresAt) {
-		shared.Expired = true
-		return shared, nil
-	}
-
 	days, err := s.repo.LoadDays(ctx, p.ID)
 	if err != nil {
 		return nil, err
@@ -353,10 +329,7 @@ func (s *Service) Shared(ctx context.Context, token string) (*SharedPlan, error)
 		return nil, err
 	}
 
-	shared.Athlete = a
-	shared.Plan = p
-	shared.LatestMeasurement = latest
-	return shared, nil
+	return &SharedPlan{Coach: c, Athlete: a, Plan: p, LatestMeasurement: latest}, nil
 }
 
 // Create validates before checking ownership: the athlete id is itself a body field and has to parse first.

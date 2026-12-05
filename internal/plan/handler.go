@@ -30,11 +30,6 @@ const (
 	sharedRateLimitWindow = time.Minute
 )
 
-const (
-	shareStatusActive  = "active"
-	shareStatusExpired = "expired"
-)
-
 // planSummaryResponse is the one summary shape: the athlete's plan list and the current plans list both return it.
 type planSummaryResponse struct {
 	ID         string   `json:"id" example:"9b2d4f1a-6c3e-4a7b-8d5f-1e2c3b4a5d6e"`
@@ -122,18 +117,14 @@ type movementHistoryResponse struct {
 }
 
 type shareResponse struct {
-	Token     string `json:"token" example:"q3J9xK2mT0aLwV7nB4cD8e"`
-	ExpiresAt string `json:"expires_at" example:"2026-12-14T10:00:00Z"`
+	Token string `json:"token" example:"q3J9xK2mT0aLwV7nB4cD8e"`
 }
 
-// sharedPlanResponse is all a share link reveals. athlete, plan and latest_measurement are null when the
-// link has expired; the coach is always there, so the athlete knows whom to ask for a new link.
+// sharedPlanResponse is all a share link reveals.
 type sharedPlanResponse struct {
-	Status            string                     `json:"status" enums:"active,expired" example:"active"`
-	ExpiresAt         string                     `json:"expires_at" example:"2026-12-14T10:00:00Z"`
 	Coach             sharedCoachResponse        `json:"coach"`
-	Athlete           *sharedAthleteResponse     `json:"athlete"`
-	Plan              *sharedPlanDetail          `json:"plan"`
+	Athlete           sharedAthleteResponse      `json:"athlete"`
+	Plan              sharedPlanDetail           `json:"plan"`
 	LatestMeasurement *sharedMeasurementResponse `json:"latest_measurement"`
 }
 
@@ -188,33 +179,25 @@ func newSharedMeasurementResponse(m *measurement.Measurement) *sharedMeasurement
 }
 
 func newSharedPlanResponse(sp *SharedPlan) sharedPlanResponse {
-	resp := sharedPlanResponse{
-		Status:    shareStatusExpired,
-		ExpiresAt: sp.ExpiresAt.UTC().Format(time.RFC3339),
+	days := make([]dayResponse, 0, len(sp.Plan.Days))
+	for i := range sp.Plan.Days {
+		days = append(days, newDayResponse(&sp.Plan.Days[i]))
+	}
+	return sharedPlanResponse{
 		Coach: sharedCoachResponse{
 			FirstName: sp.Coach.FirstName,
 			LastName:  sp.Coach.LastName,
 			Phone:     sp.Coach.Phone,
 		},
+		Athlete: sharedAthleteResponse{FirstName: sp.Athlete.FirstName, LastName: sp.Athlete.LastName},
+		Plan: sharedPlanDetail{
+			Title:     sp.Plan.Title,
+			Note:      sp.Plan.Note,
+			StartDate: sp.Plan.StartDate.Format(time.DateOnly),
+			Days:      days,
+		},
+		LatestMeasurement: newSharedMeasurementResponse(sp.LatestMeasurement),
 	}
-	if sp.Expired {
-		return resp
-	}
-
-	resp.Status = shareStatusActive
-	resp.Athlete = &sharedAthleteResponse{FirstName: sp.Athlete.FirstName, LastName: sp.Athlete.LastName}
-	days := make([]dayResponse, 0, len(sp.Plan.Days))
-	for i := range sp.Plan.Days {
-		days = append(days, newDayResponse(&sp.Plan.Days[i]))
-	}
-	resp.Plan = &sharedPlanDetail{
-		Title:     sp.Plan.Title,
-		Note:      sp.Plan.Note,
-		StartDate: sp.Plan.StartDate.Format(time.DateOnly),
-		Days:      days,
-	}
-	resp.LatestMeasurement = newSharedMeasurementResponse(sp.LatestMeasurement)
-	return resp
 }
 
 // The create requests have no binding tags on purpose: the service owns every rule, presence included.
@@ -793,15 +776,15 @@ func (h *Handler) DeleteDay(c *gin.Context) {
 	httpx.NoContent(c)
 }
 
-// Share replaces the plan's share link with a new one.
+// Share returns the plan's one share link, making it on the first call.
 //
 //	@Summary		Share a plan
-//	@Description	Gives the plan a new share token that works for 30 days, and returns it with its expiry. Every call makes a new token, so the plan's previous link stops working at once: a plan has at most one live link. The client builds the link from its own origin as /p/<token>. A plan whose athlete belongs to another coach is reported as not found.
+//	@Description	Returns the plan's share token, making it on the first call. The token never expires and never changes, so every call returns the same one and a link already sent keeps working until the plan is deleted. The client builds the link from its own origin as /p/<token>. A plan whose athlete belongs to another coach is reported as not found.
 //	@Tags			plans
 //	@Produce		json
 //	@Security		BearerAuth
 //	@Param			id	path		string	true	"Plan ID"	format(uuid)
-//	@Success		201	{object}	httpx.SuccessEnvelope{data=shareResponse}
+//	@Success		200	{object}	httpx.SuccessEnvelope{data=shareResponse}
 //	@Failure		400	{object}	httpx.ValidationErrorEnvelope
 //	@Failure		401	{object}	httpx.UnauthorizedEnvelope
 //	@Failure		404	{object}	httpx.NotFoundEnvelope
@@ -819,13 +802,14 @@ func (h *Handler) Share(c *gin.Context) {
 		return
 	}
 
-	link, err := h.svc.Share(c.Request.Context(), coachID, planID)
+	token, err := h.svc.Share(c.Request.Context(), coachID, planID)
 	if err != nil {
 		writeServiceError(c, err)
 		return
 	}
 
-	httpx.Created(c, shareResponse{Token: link.Token, ExpiresAt: link.ExpiresAt.UTC().Format(time.RFC3339)})
+	// 200, not 201: after the first call this returns a link that already existed.
+	httpx.OK(c, shareResponse{Token: token})
 }
 
 // MovementHistory tells the builder's search what the athlete was last given of each movement elsewhere.
@@ -880,7 +864,7 @@ func (h *Handler) MovementHistory(c *gin.Context) {
 // Shared is the athlete's view of a plan through its share link, with no login.
 //
 //	@Summary		Read a shared plan
-//	@Description	Needs no auth: the share token is the access. status is active while the link works: the response carries the coach's name and phone, the athlete's name, the plan's title, note, start_date and days in the plan detail's shape, and the athlete's latest measurement as of now (null if they have none). Once the link has expired, status is expired, athlete, plan and latest_measurement are null, and the coach is still named so the athlete knows whom to ask for a new link. A token that was replaced by a newer share, never existed, or belongs to a deleted plan or athlete is a 404. Rate-limited per IP. Sent with X-Robots-Tag: noindex.
+//	@Description	Needs no auth: the share token is the access. The link never expires. The response carries the coach's name and phone, the athlete's name, the plan's title, note, start_date and days in the plan detail's shape, and the athlete's latest measurement as of now (null if they have none). A token that never existed, or belongs to a deleted plan or athlete, is a 404. Rate-limited per IP. Sent with X-Robots-Tag: noindex.
 //	@Tags			plans
 //	@Produce		json
 //	@Param			token	path		string	true	"Share token"

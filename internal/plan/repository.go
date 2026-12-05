@@ -124,7 +124,6 @@ func (r *Repository) FindByID(ctx context.Context, id uuid.UUID) (*Plan, error) 
 	return &p, nil
 }
 
-// FindByShareToken returns the plan whatever its expiry; Service decides what an expired link shows.
 func (r *Repository) FindByShareToken(ctx context.Context, token string) (*Plan, error) {
 	var p Plan
 	if err := r.db.WithContext(ctx).First(&p, "share_token = ?", token).Error; err != nil {
@@ -136,20 +135,21 @@ func (r *Repository) FindByShareToken(ctx context.Context, token string) (*Plan,
 	return &p, nil
 }
 
-// SetShare replaces the plan's share link, so the link it had stops working. UpdateColumns leaves
-// updated_at alone: sharing isn't an edit of the plan.
-func (r *Repository) SetShare(ctx context.Context, planID uuid.UUID, token string, expiresAt time.Time) error {
+// EnsureShareToken sets token only if the plan has none yet, and returns the plan's token either way,
+// so two shares racing on a new plan still agree on one link. It leaves updated_at alone: sharing
+// isn't an edit of the plan.
+func (r *Repository) EnsureShareToken(ctx context.Context, planID uuid.UUID, token string) (string, error) {
+	var stored string
 	result := r.db.WithContext(ctx).
-		Model(&Plan{}).
-		Where("id = ?", planID).
-		UpdateColumns(map[string]any{"share_token": token, "share_expires_at": expiresAt})
+		Raw("UPDATE plan SET share_token = COALESCE(share_token, ?) WHERE id = ? RETURNING share_token", token, planID).
+		Scan(&stored)
 	if result.Error != nil {
-		return fmt.Errorf("plan: failed to set share link: %w", result.Error)
+		return "", fmt.Errorf("plan: failed to set share token: %w", result.Error)
 	}
 	if result.RowsAffected == 0 {
-		return ErrNotFound
+		return "", ErrNotFound
 	}
-	return nil
+	return stored, nil
 }
 
 // AthleteIDOfDay only resolves which athlete the day hangs from; it says nothing about that athlete's coach.
