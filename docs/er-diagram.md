@@ -41,6 +41,7 @@ erDiagram
         text injuries
         text goal
         numeric height
+        date birth_date "nullable; age is derived from it"
         text athlete_type "private or public, default private"
         timestamptz created_at
         timestamptz updated_at

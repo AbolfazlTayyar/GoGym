@@ -98,6 +98,7 @@ describe("athlete form", () => {
       first_name: "سارا",
       phone: "09123456789",
       height: 168.5,
+      birth_date: null,
       athlete_type: "private",
       experience_level: null,
       goal: null,

@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"github.com/AbolfazlTayyar/gogym/internal/platform/httpx"
@@ -22,6 +23,9 @@ const (
 	minHeightCM = 50
 	maxHeightCM = 250
 )
+
+// The birth-date window catches a mistyped year; the latest is today in UTC, since nobody is born tomorrow.
+var earliestBirthDate = time.Date(1900, time.January, 1, 0, 0, 0, 0, time.UTC)
 
 const (
 	defaultLimit = 20
@@ -49,6 +53,8 @@ type Input struct {
 	Injuries        *string
 	Goal            *string
 	Height          *float64
+	// BirthDate is YYYY-MM-DD; nil or blank clears it.
+	BirthDate *string
 	// AthleteType empty means TypePrivate on create, and is a field error on update.
 	AthleteType string
 }
@@ -103,6 +109,7 @@ func (s *Service) Update(ctx context.Context, coachID, id uuid.UUID, input Input
 	a.Injuries = edited.Injuries
 	a.Goal = edited.Goal
 	a.Height = edited.Height
+	a.BirthDate = edited.BirthDate
 	a.AthleteType = edited.AthleteType
 
 	if err := s.repo.Update(ctx, coachID, a); err != nil {
@@ -195,6 +202,8 @@ func buildAthlete(coachID uuid.UUID, input Input, typeRequired bool) (*Athlete, 
 		fields["height"] = fmt.Sprintf("must be between %d and %d centimetres", minHeightCM, maxHeightCM)
 	}
 
+	birthDate := birthDate(fields, input.BirthDate, time.Now())
+
 	athleteType := strings.TrimSpace(input.AthleteType)
 	switch athleteType {
 	case "":
@@ -221,6 +230,7 @@ func buildAthlete(coachID uuid.UUID, input Input, typeRequired bool) (*Athlete, 
 		Injuries:        injuries,
 		Goal:            goal,
 		Height:          input.Height,
+		BirthDate:       birthDate,
 		AthleteType:     athleteType,
 	}, nil
 }
@@ -234,6 +244,30 @@ func requiredName(fields map[string]string, name, value string) string {
 		fields[name] = fmt.Sprintf("must be at most %d characters", maxNameLength)
 	}
 	return trimmed
+}
+
+// birthDate takes now as a parameter so tests can pin the window.
+func birthDate(fields map[string]string, value *string, now time.Time) *time.Time {
+	raw := optionalText(value)
+	if raw == nil {
+		return nil
+	}
+
+	date, err := time.Parse(time.DateOnly, *raw)
+	if err != nil {
+		fields["birth_date"] = httpx.MsgDateFormat
+		return nil
+	}
+
+	y, m, d := now.UTC().Date()
+	latest := time.Date(y, m, d, 0, 0, 0, 0, time.UTC)
+	if date.Before(earliestBirthDate) || date.After(latest) {
+		fields["birth_date"] = fmt.Sprintf("must be between %s and %s",
+			earliestBirthDate.Format(time.DateOnly), latest.Format(time.DateOnly))
+		return nil
+	}
+
+	return &date
 }
 
 // optionalText collapses blank input to nil so it is stored as NULL, not "".

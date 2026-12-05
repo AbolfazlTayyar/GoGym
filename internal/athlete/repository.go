@@ -60,7 +60,7 @@ func (r *Repository) FindForSharedPlan(ctx context.Context, id uuid.UUID) (*Athl
 
 // editableColumns are the ones Update writes, nil values included, so a cleared optional field becomes NULL.
 var editableColumns = []string{
-	"first_name", "last_name", "phone", "experience_level", "injuries", "goal", "height", "athlete_type", "updated_at",
+	"first_name", "last_name", "phone", "experience_level", "injuries", "goal", "height", "birth_date", "athlete_type", "updated_at",
 }
 
 func (r *Repository) Update(ctx context.Context, coachID uuid.UUID, a *Athlete) error {

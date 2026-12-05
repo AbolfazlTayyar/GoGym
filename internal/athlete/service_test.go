@@ -3,6 +3,7 @@ package athlete
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/AbolfazlTayyar/gogym/internal/platform/httpx"
 	"github.com/AbolfazlTayyar/gogym/internal/platform/validate"
@@ -129,6 +130,42 @@ func TestBuildAthlete_HeightBounds(t *testing.T) {
 
 			fields := requireValidationFields(t, err)
 			assert.Contains(t, fields, "height")
+		})
+	}
+}
+
+func TestBirthDate(t *testing.T) {
+	now := time.Date(2026, time.December, 5, 22, 0, 0, 0, time.UTC)
+	for name, tc := range map[string]struct {
+		value   *string
+		want    string
+		wantErr bool
+	}{
+		"absent":        {value: nil},
+		"blank":         {value: strptr("  ")},
+		"typical":       {value: strptr("1998-03-02"), want: "1998-03-02"},
+		"today":         {value: strptr("2026-12-05"), want: "2026-12-05"},
+		"tomorrow":      {value: strptr("2026-12-06"), wantErr: true},
+		"before 1900":   {value: strptr("1899-12-31"), wantErr: true},
+		"not a date":    {value: strptr("02/03/1998"), wantErr: true},
+		"a Jalali year": {value: strptr("1376-12-12"), wantErr: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			fields := map[string]string{}
+			got := birthDate(fields, tc.value, now)
+
+			if tc.wantErr {
+				assert.Contains(t, fields, "birth_date")
+				assert.Nil(t, got)
+				return
+			}
+			assert.Empty(t, fields)
+			if tc.want == "" {
+				assert.Nil(t, got)
+				return
+			}
+			require.NotNil(t, got)
+			assert.Equal(t, tc.want, got.Format(time.DateOnly))
 		})
 	}
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toPersianDigits } from "../lib/digits";
+import { toLatinDigits, toPersianDigits } from "../lib/digits";
 import {
   formatJalali,
   isoToJalali,
@@ -8,6 +8,7 @@ import {
   jalaliToISO,
   jalaliWeekdayIndex,
   jalaliWeekdayNames,
+  todayISO,
   type JalaliDate,
 } from "../lib/jalali";
 import { BottomSheet } from "./BottomSheet";
@@ -18,53 +19,95 @@ import { useSheet } from "./useSheet";
 
 type JalaliDateFieldProps = {
   label: string;
-  // ISO date (YYYY-MM-DD); both forms that use this field pre-fill it.
-  value: string;
+  // ISO date (YYYY-MM-DD); null only for an optional field, which then shows a placeholder.
+  value: string | null;
   onChange: (iso: string) => void;
   error?: string;
   // The last ISO date that can be picked; later days are disabled.
   max?: string;
+  // Marks the field optional and adds «پاک کردن» to the picker while it has a value.
+  onClear?: () => void;
+  // Where an empty field's picker opens, such as a likely birth year rather than today.
+  openAt?: string;
 };
 
-export function JalaliDateField({ label, value, onChange, error, max }: JalaliDateFieldProps) {
+export function JalaliDateField({
+  label,
+  value,
+  onChange,
+  error,
+  max,
+  onClear,
+  openAt,
+}: JalaliDateFieldProps) {
   const sheet = useSheet(`date:${label}`);
 
   return (
     <div className={f.fl}>
-      <span className={f.label}>{label}</span>
+      <span className={f.label}>
+        {label} {onClear && <i className={f.optional}>· اختیاری</i>}
+      </span>
       <button type="button" className={error ? `${f.in} ${f.invalid}` : f.in} onClick={sheet.show}>
-        <span>{formatJalali(value)}</span>
+        {value === null ? (
+          <span className={s.placeholder}>انتخاب کنید</span>
+        ) : (
+          <span>{formatJalali(value)}</span>
+        )}
         <CalendarIcon />
       </button>
       {error && <span className={f.error}>{error}</span>}
       <BottomSheet open={sheet.open} onClose={sheet.close} title={label}>
         <Picker
-          initial={isoToJalali(value)}
+          initial={isoToJalali(value ?? openAt ?? todayISO())}
+          picked={value !== null}
           max={max}
           onPick={(iso) => {
             onChange(iso);
             sheet.close();
           }}
         />
+        {onClear && value !== null && (
+          <button
+            type="button"
+            className={s.clear}
+            onClick={() => {
+              onClear();
+              sheet.close();
+            }}
+          >
+            پاک کردن
+          </button>
+        )}
       </BottomSheet>
     </div>
   );
 }
 
+const yearsBack = 120;
+const yearsAhead = 5;
+
 // Year and month change in place; tapping a day picks the date and closes the sheet.
 function Picker({
   initial,
+  picked,
   max,
   onPick,
 }: {
   initial: JalaliDate;
+  // False when initial is only where an empty field opens, not a chosen day.
+  picked: boolean;
   max?: string;
   onPick: (iso: string) => void;
 }) {
   const [jy, setYear] = useState(initial.jy);
   const [jm, setMonth] = useState(initial.jm);
   const length = jalaliMonthLength(jy, jm);
-  const isPicked = (jd: number) => jy === initial.jy && jm === initial.jm && jd === initial.jd;
+  const isPicked = (jd: number) =>
+    picked && jy === initial.jy && jm === initial.jm && jd === initial.jd;
+  // What she's typing in the year, until it's a whole year in range; null shows jy.
+  const [yearText, setYearText] = useState<string | null>(null);
+  const lastYear = max ? isoToJalali(max).jy : Math.max(jy, initial.jy) + yearsAhead;
+  const firstYear = lastYear - yearsBack;
   const firstWeekday = jalaliWeekdayIndex(jalaliToISO({ jy, jm, jd: 1 }));
 
   return (
@@ -74,16 +117,44 @@ function Picker({
           type="button"
           className={s.step}
           aria-label="سال بعد"
-          onClick={() => setYear(jy + 1)}
+          disabled={jy >= lastYear}
+          onClick={() => {
+            setYearText(null);
+            setYear(jy + 1);
+          }}
         >
           +
         </button>
-        <b>{toPersianDigits(jy)}</b>
+        {/* Typed for a year far off, such as a birth year; the steppers are for a year or two. */}
+        <input
+          className={s.yearInput}
+          aria-label="سال"
+          inputMode="numeric"
+          maxLength={4}
+          value={yearText ?? toPersianDigits(jy)}
+          onFocus={(e) => e.target.select()}
+          onChange={(e) => {
+            const text = e.target.value;
+            setYearText(text);
+            const year = Number(toLatinDigits(text));
+            if (/^\d{4}$/.test(toLatinDigits(text)) && year >= firstYear && year <= lastYear) {
+              setYear(year);
+            }
+          }}
+          onBlur={() => setYearText(null)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") e.currentTarget.blur();
+          }}
+        />
         <button
           type="button"
           className={s.step}
           aria-label="سال قبل"
-          onClick={() => setYear(jy - 1)}
+          disabled={jy <= firstYear}
+          onClick={() => {
+            setYearText(null);
+            setYear(jy - 1);
+          }}
         >
           −
         </button>

@@ -16,8 +16,12 @@
   min-width: 0;
 }
 
-.two > .wide {
-  flex: 2;
+/* Pulled up under the height and birth-date pair it explains. */
+.help {
+  margin-top: -5px;
+  padding-inline: 8px;
+  font-size: 11.5px;
+  color: var(--dim);
 }
 
 .del {

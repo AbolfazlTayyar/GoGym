@@ -15,6 +15,7 @@ const athlete: Athlete = {
   injuries: null,
   goal: null,
   height: null,
+  birth_date: null,
   athlete_type: "private",
   created_at: "2026-09-01T00:00:00Z",
   updated_at: "2026-09-01T00:00:00Z",

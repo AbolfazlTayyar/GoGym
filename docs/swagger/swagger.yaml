@@ -149,6 +149,9 @@ definitions:
       athlete_type:
         example: private
         type: string
+      birth_date:
+        example: "1998-03-02"
+        type: string
       experience_level:
         example: beginner
         type: string
@@ -175,6 +178,9 @@ definitions:
     properties:
       athlete_type:
         example: private
+        type: string
+      birth_date:
+        example: "1998-03-02"
         type: string
       created_at:
         example: "2026-09-24T09:30:00Z"

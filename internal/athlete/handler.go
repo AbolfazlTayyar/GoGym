@@ -33,6 +33,7 @@ type athleteResponse struct {
 	Injuries        *string  `json:"injuries" example:"left shoulder impingement"`
 	Goal            *string  `json:"goal" example:"lose 5kg"`
 	Height          *float64 `json:"height" example:"172"`
+	BirthDate       *string  `json:"birth_date" example:"1998-03-02"`
 	AthleteType     string   `json:"athlete_type" example:"private"`
 	CreatedAt       string   `json:"created_at" example:"2026-09-24T09:30:00Z"`
 	UpdatedAt       string   `json:"updated_at" example:"2026-09-24T09:30:00Z"`
@@ -48,10 +49,19 @@ func newAthleteResponse(a *Athlete) athleteResponse {
 		Injuries:        a.Injuries,
 		Goal:            a.Goal,
 		Height:          a.Height,
+		BirthDate:       formatDate(a.BirthDate),
 		AthleteType:     a.AthleteType,
 		CreatedAt:       a.CreatedAt.Format(time.RFC3339),
 		UpdatedAt:       a.UpdatedAt.Format(time.RFC3339),
 	}
+}
+
+func formatDate(t *time.Time) *string {
+	if t == nil {
+		return nil
+	}
+	s := t.Format(time.DateOnly)
+	return &s
 }
 
 // listMeta lives here until a second paginated endpoint needs it; then move it to httpx rather than copy it.
@@ -71,6 +81,7 @@ type athleteRequest struct {
 	Injuries        *string  `json:"injuries" example:"left shoulder impingement"`
 	Goal            *string  `json:"goal" example:"lose 5kg"`
 	Height          *float64 `json:"height" example:"172"`
+	BirthDate       *string  `json:"birth_date" example:"1998-03-02"`
 	AthleteType     *string  `json:"athlete_type" example:"private"`
 }
 
@@ -83,6 +94,7 @@ func (r athleteRequest) toInput() Input {
 		Injuries:        r.Injuries,
 		Goal:            r.Goal,
 		Height:          r.Height,
+		BirthDate:       r.BirthDate,
 	}
 	if r.AthleteType != nil {
 		input.AthleteType = *r.AthleteType

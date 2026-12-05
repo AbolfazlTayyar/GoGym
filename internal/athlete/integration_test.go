@@ -59,6 +59,7 @@ type athleteResponse struct {
 	Goal            *string  `json:"goal"`
 	Injuries        *string  `json:"injuries"`
 	Height          *float64 `json:"height"`
+	BirthDate       *string  `json:"birth_date"`
 	AthleteType     string   `json:"athlete_type"`
 }
 
@@ -351,7 +352,7 @@ func TestGet(t *testing.T) {
 
 	created := createAthlete(t, router, owner, `{
 		"first_name": "Sara", "last_name": "Ahmadi", "phone": "09121230051",
-		"experience_level": "advanced", "injuries": "left knee", "goal": "compete", "height": 165,
+		"experience_level": "advanced", "injuries": "left knee", "goal": "compete", "height": 165, "birth_date": "1998-03-02",
 		"athlete_type": "public"
 	}`)
 
@@ -370,6 +371,7 @@ func TestGet(t *testing.T) {
 		assert.Equal(t, "left knee", got["injuries"])
 		assert.Equal(t, "compete", got["goal"])
 		assert.InDelta(t, 165, got["height"], 0)
+		assert.Equal(t, "1998-03-02", got["birth_date"])
 		assert.Equal(t, athlete.TypePublic, got["athlete_type"])
 		assert.Contains(t, got, "created_at")
 		assert.Contains(t, got, "updated_at")
@@ -424,7 +426,7 @@ func TestUpdate_RoundTripsAndClearsOmittedOptionalFields(t *testing.T) {
 	router, db := newTestRouter(t)
 	token := createCoach(t, router, db, "09121110401")
 	created := createAthlete(t, router, token,
-		`{"first_name":"Sara","last_name":"Ahmadi","phone":"09121230401","goal":"lose 5kg","height":168,"experience_level":"beginner","injuries":"knee"}`)
+		`{"first_name":"Sara","last_name":"Ahmadi","phone":"09121230401","goal":"lose 5kg","height":168,"birth_date":"1998-03-02","experience_level":"beginner","injuries":"knee"}`)
 
 	body := `{"first_name":"Sara","last_name":"Karimi","phone":"09121230499","goal":"tone","athlete_type":"private"}`
 	env := decodeEnvelope(t, do(t, router, http.MethodPut, athletePath(created.ID), token, body), http.StatusOK)
@@ -441,6 +443,7 @@ func TestUpdate_RoundTripsAndClearsOmittedOptionalFields(t *testing.T) {
 		require.NotNil(t, a.Goal)
 		assert.Equal(t, "tone", *a.Goal)
 		assert.Nil(t, a.Height, "an omitted optional field is cleared")
+		assert.Nil(t, a.BirthDate)
 		assert.Nil(t, a.ExperienceLevel)
 		assert.Nil(t, a.Injuries)
 	}

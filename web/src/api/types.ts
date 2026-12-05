@@ -26,6 +26,8 @@ export type Athlete = {
   injuries: string | null;
   goal: string | null;
   height: number | null;
+  // ISO date (YYYY-MM-DD).
+  birth_date: string | null;
   athlete_type: AthleteType;
   created_at: string;
   updated_at: string;

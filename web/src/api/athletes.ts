@@ -21,6 +21,7 @@ export type AthleteInput = {
   experience_level: ExperienceLevel | null;
   goal: string | null;
   height: number | null;
+  birth_date: string | null;
   injuries: string | null;
 };
 

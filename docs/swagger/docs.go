@@ -2858,6 +2858,10 @@ const docTemplate = `{
                     "type": "string",
                     "example": "private"
                 },
+                "birth_date": {
+                    "type": "string",
+                    "example": "1998-03-02"
+                },
                 "experience_level": {
                     "type": "string",
                     "example": "beginner"
@@ -2894,6 +2898,10 @@ const docTemplate = `{
                 "athlete_type": {
                     "type": "string",
                     "example": "private"
+                },
+                "birth_date": {
+                    "type": "string",
+                    "example": "1998-03-02"
                 },
                 "created_at": {
                     "type": "string",

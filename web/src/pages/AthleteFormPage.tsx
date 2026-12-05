@@ -11,6 +11,7 @@ import { DeleteAthleteSheet } from "../components/DeleteAthleteSheet";
 import { EmptyState } from "../components/EmptyState";
 import f from "../components/Field.module.css";
 import { Header, HeaderTitle, PillButton, RoundButton } from "../components/Header";
+import { JalaliDateField } from "../components/JalaliDateField";
 import { TrashIcon, XIcon } from "../components/icons";
 import { Screen, ScreenContent } from "../components/Screen";
 import { Segmented } from "../components/Segmented";
@@ -19,6 +20,7 @@ import { useSheet } from "../components/useSheet";
 import { limitPhoneInput, parseNumber, toPersianDigits, toPhone } from "../lib/digits";
 import { msgNotANumber, msgPhoneEmpty } from "../lib/formMessages";
 import { focusNextOnEnter } from "../lib/focusNext";
+import { todayISO } from "../lib/jalali";
 import { athleteTypeLabels, experienceLabels } from "../lib/labels";
 import { paths } from "../lib/paths";
 import { useGoBack } from "../lib/useGoBack";
@@ -33,6 +35,7 @@ type FormState = {
   level: ExperienceLevel | null;
   goal: string;
   height: string;
+  birthDate: string | null;
   injuries: string;
 };
 
@@ -45,6 +48,7 @@ function emptyForm(type: AthleteType): FormState {
     level: null,
     goal: "",
     height: "",
+    birthDate: null,
     injuries: "",
   };
 }
@@ -58,6 +62,7 @@ function formFrom(a: Athlete): FormState {
     level: a.experience_level,
     goal: a.goal ?? "",
     height: a.height === null ? "" : toPersianDigits(a.height),
+    birthDate: a.birth_date,
     injuries: a.injuries ?? "",
   };
 }
@@ -71,8 +76,14 @@ function toInput(form: FormState): AthleteInput {
     experience_level: form.level,
     goal: form.goal.trim() || null,
     height: parseNumber(form.height),
+    birth_date: form.birthDate,
     injuries: form.injuries.trim() || null,
   };
+}
+
+// An empty birth date opens the picker on Nowruz 25 years back, so most athletes are a few taps away.
+function birthDateOpenAt(): string {
+  return `${Number(todayISO().slice(0, 4)) - 25}-03-21`;
 }
 
 export function NewAthletePage() {
@@ -214,16 +225,14 @@ function AthleteForm({ athlete, initial }: { athlete?: Athlete; initial: FormSta
             />
             {errors.experience_level && <span className={f.error}>{errors.experience_level}</span>}
           </div>
+          <TextField
+            label="هدف"
+            optional
+            value={form.goal}
+            onChange={(e) => set("goal", e.target.value)}
+            error={errors.goal}
+          />
           <div className={s.two}>
-            <div className={s.wide}>
-              <TextField
-                label="هدف"
-                optional
-                value={form.goal}
-                onChange={(e) => set("goal", e.target.value)}
-                error={errors.goal}
-              />
-            </div>
             <TextField
               label="قد"
               optional
@@ -233,7 +242,17 @@ function AthleteForm({ athlete, initial }: { athlete?: Athlete; initial: FormSta
               error={errors.height}
               trailing={<span className={f.unit}>سانتی‌متر</span>}
             />
+            <JalaliDateField
+              label="تاریخ تولد"
+              value={form.birthDate}
+              onChange={(iso) => set("birthDate", iso)}
+              onClear={() => set("birthDate", null)}
+              max={todayISO()}
+              openAt={birthDateOpenAt()}
+              error={errors.birth_date}
+            />
           </div>
+          <p className={s.help}>قد و تاریخ تولد برای وضعیت BMI لازم است. سن خودکار حساب می‌شود.</p>
           <TextAreaField
             label="آسیب‌دیدگی"
             optional
