@@ -18,6 +18,8 @@ Concept 8: concept 6's look, day view, new plan and builder, with concept 2's ho
 | [concept-8-1-home-and-plans.png](concept-8-1-home-and-plans.png) | Home, day view, new plan (copy first), builder |
 | [concept-8-2-athlete.png](concept-8-2-athlete.png) | Profile with plans, profile with measurements, add measurement, new or edit athlete |
 | [concept-8-3-search-movements-sign-in.png](concept-8-3-search-movements-sign-in.png) | Search, movement library, add or edit movement, sign in |
+| [bmi-1-adult.png](bmi-1-adult.png) | BMI on the measurements tab: card, ⓘ sheet, chart with range bands, live line in the measurement sheet |
+| [bmi-2-missing.png](bmi-2-missing.png) | BMI without a birth date, under 18, or without a height; birth date in the athlete form |
 
 How they connect:
 

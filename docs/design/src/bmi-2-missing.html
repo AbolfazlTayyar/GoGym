@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BMI 2 — Missing birth date or height, under 18</title>
+<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="blush.css">
+<link rel="stylesheet" href="bmi.css">
+</head>
+<body>
+<div class="board">
+  <h1>BMI · 2 — Missing birth date or height, under 18</h1>
+  <p class="pitch">A range is shown only when it's known to fit: she has a birth date and is 18 or older. Otherwise the card still gives the number and says plainly what's missing, with a shortcut to the athlete form. Birth date is a new optional field in that form, picked from the Jalali calendar.</p>
+  <div class="tags"><span class="tag">No birth date: number only</span><span class="tag">Under 18: number only</span><span class="tag">No height: no BMI</span><span class="tag">Birth date in the athlete form</span></div>
+
+  <div class="row">
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div data-fill="elhamHead" style="display:contents"></div>
+        <div class="pills2"><div>برنامه‌ها ۴</div><div class="on">اندازه‌ها ۳</div></div>
+        <div class="bmi" data-fill="elhamCard"></div>
+        <div class="chiprow" data-fill="chipsBmi"></div>
+        <div class="chart" data-fill="elhamChart"></div>
+        <div class="lbl">تاریخچه</div>
+        <div class="hist" data-fill="elhamHist"></div>
+      </div></div>
+      <h2>No birth date yet: the number, and a nudge</h2>
+      <ul>
+        <li>Every athlete starts here the day this ships, since no one has a birth date yet. The number shows; the pill, bar and ⓘ wait for it.</li>
+        <li>«افزودن» opens the athlete form with the birth-date picker open. The info chips get a dashed «+ تاریخ تولد» too.</li>
+        <li>The BMI chart draws the line without range bands.</li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div data-fill="haniHead" style="display:contents"></div>
+        <div class="pills2"><div>برنامه‌ها ۲</div><div class="on">اندازه‌ها ۳</div></div>
+        <div class="bmi" data-fill="haniCard"></div>
+        <div class="chiprow" data-fill="chipsBmi"></div>
+        <div class="chart" data-fill="haniChart"></div>
+        <div class="lbl">تاریخچه</div>
+        <div class="hist" data-fill="haniHist"></div>
+      </div></div>
+      <h2>Under 18: the number only</h2>
+      <ul>
+        <li>Adult ranges don't apply to teens, and the age-and-sex tables are left out for now. The bar is gray with no marker, and one line says why.</li>
+        <li>No bands on the chart, and the sheet's line shows just «BMI ۲۰٫۸».</li>
+        <li>Age is worked out from the birth date at each check-in's date, so once she turns 18 the next check-in gets a range, with nothing to update.</li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div data-fill="maryamHead" style="display:contents"></div>
+        <div class="pills2"><div>برنامه‌ها ۳</div><div class="on">اندازه‌ها ۴</div></div>
+        <div class="bmi empty"><div class="top"><span class="k">BMI</span><span class="v" style="color:var(--faint)">—</span><span class="pbtn" style="font-size:13px;padding:7px 16px">افزودن قد</span></div>
+          <div class="msg" style="margin-top:6px">برای محاسبه BMI قد را وارد کنید</div><div class="sub">با قد، BMI از وزن هر اندازه خودکار حساب می‌شود.</div></div>
+        <div class="chiprow" data-fill="chipsNoBmi"></div>
+        <div class="chart" data-fill="maryamChart"></div>
+        <div class="lbl">تاریخچه</div>
+        <div class="hist" data-fill="maryamHist"></div>
+      </div></div>
+      <h2>No height: no BMI at all</h2>
+      <ul>
+        <li>A dashed placeholder where the card goes, with one button to the athlete form, height field focused.</li>
+        <li>No BMI chip, and the sheet has no BMI line. When height and birth date are both missing, this is the one prompt: without height there's no number.</li>
+      </ul>
+    </div>
+
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="hdr">
+          <div class="rb">ICON_x</div>
+          <div class="t"><b>ویرایش شاگرد</b></div>
+          <span class="pbtn">ذخیره</span>
+        </div>
+        <div class="form">
+          <div class="two">
+            <div class="fl"><label>نام</label><div class="in"><span>الهام</span></div></div>
+            <div class="fl"><label>نام خانوادگی</label><div class="in"><span>موسوی</span></div></div>
+          </div>
+          <div class="fl"><label>موبایل</label><div class="in"><span class="ph">۰۹۱۲ ۸۸۱ ۴۰۲۷</span></div></div>
+          <div class="fl"><label>نوع</label><div class="seg"><div class="on">خصوصی</div><div>عمومی</div></div></div>
+          <div class="fl"><label>سطح <i>· اختیاری</i></label><div class="seg"><div>مبتدی</div><div class="on">متوسط</div><div>حرفه‌ای</div></div></div>
+          <div class="fl"><label>هدف <i>· اختیاری</i></label><div class="in"><span>افزایش قدرت</span></div></div>
+          <div class="two">
+            <div class="fl"><label>قد <i>· اختیاری</i></label><div class="in"><span>۱۶۵</span><span style="color:var(--dim);font-size:13px">سانتی‌متر</span></div></div>
+            <div class="fl"><label>تاریخ تولد <i>· اختیاری</i></label><div class="in on"><span>۱۲ اسفند ۱۳۷۵</span>ICON_calendar</div></div>
+          </div>
+          <div class="fl" style="margin-top:-6px"><div class="help">قد و تاریخ تولد برای وضعیت BMI لازم است. سن خودکار حساب می‌شود.</div></div>
+          <div class="fl"><label>آسیب‌دیدگی <i>· اختیاری</i></label><div class="in area ph0"><span>مثلاً درد زانو، دیسک کمر…</span></div></div>
+        </div>
+      </div></div>
+      <h2>Athlete form: birth date next to height</h2>
+      <ul>
+        <li>Birth date beside height, both optional, picked with the same Jalali calendar as the measurement date. The help line says why they're there.</li>
+        <li>Stored as a date; the age is worked out from it, so the coach sets it once and never updates it. The profile chip shows the age («۲۹ سال»), not the date.</li>
+        <li>No gender field: every athlete is treated as female for now.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="bmi.js"></script>
+<script>
+  const ELHAM_CM = 165;
+  const ELHAM = [
+    { date: "۱۰ مرداد ۱۴۰۵", short: "۱۰ مرداد", weight: 62.4, waist: 72, hip: 98 },
+    { date: "۸ شهریور ۱۴۰۵", short: "۸ شهریور", weight: 61.5, waist: 71, hip: 97 },
+    { date: "۶ مهر ۱۴۰۵", short: "۶ مهر", weight: 61, waist: 70.5, hip: 96.5 },
+  ];
+  const HANI_CM = 158;
+  const HANI = [
+    { date: "۱۲ مرداد ۱۴۰۵", short: "۱۲ مرداد", weight: 50.6, waist: 64, thigh: 50 },
+    { date: "۱۰ شهریور ۱۴۰۵", short: "۱۰ شهریور", weight: 51.3, waist: 64, thigh: 51 },
+    { date: "۱۴ مهر ۱۴۰۵", short: "۱۴ مهر", weight: 52, waist: 64.5, thigh: 51.5 },
+  ];
+  const MARYAM = [
+    { date: "۴ تیر ۱۴۰۵", short: "۴ تیر", weight: 66, waist: 76 },
+    { date: "۲ مرداد ۱۴۰۵", short: "۲ مرداد", weight: 65.2, waist: 75 },
+    { date: "۳۰ مرداد ۱۴۰۵", short: "۳۰ مرداد", weight: 64.8, waist: 74.5 },
+    { date: "۲۷ شهریور ۱۴۰۵", short: "۲۷ شهریور", weight: 64.1, waist: 74 },
+  ];
+
+  const trend = (values, rows, unit) => {
+    const change = values.at(-1) - values[0];
+    return `<div class="cv"><b>${one(values.at(-1))}</b><span>${unit}</span><span class="delta">${one(Math.abs(change))} ${change < 0 ? "کمتر" : "بیشتر"} از ${rows[0].short}</span></div>`
+      + lineChart(values, rows.map((c) => c.short), { pad: unit === "BMI" ? 0.3 : 0.6 });
+  };
+
+  fill({
+    elhamHead: () => head("الهام موسوی", "۰۹۱۲ ۸۸۱ ۴۰۲۷", '<span class="pk">خصوصی</span><span>متوسط</span><span>قد ۱۶۵</span><span class="miss">+ تاریخ تولد</span><span>هدف: افزایش قدرت</span>'),
+    haniHead: () => head("هانیه مرادی", "۰۹۳۶ ۲۰۴ ۷۷۱۵", '<span class="pk">خصوصی</span><span>مبتدی</span><span>قد ۱۵۸</span><span>۱۶ سال</span><span>هدف: فرم‌دهی بدن</span>'),
+    maryamHead: () => head("مریم صادقی", "۰۹۱۰ ۶۲۳ ۹۰۵۱", '<span class="pk">خصوصی</span><span>مبتدی</span><span class="miss">+ قد</span><span>۴۱ سال</span><span>هدف: کاهش وزن</span>'),
+    elhamCard: () => card({ kg: ELHAM.at(-1).weight, cm: ELHAM_CM, date: ELHAM.at(-1).short, noAge: true }),
+    haniCard: () => card({ kg: HANI.at(-1).weight, cm: HANI_CM, date: HANI.at(-1).short, gray: true }),
+    chipsBmi: () => chipRow("bmi"),
+    chipsNoBmi: () => chipRow("weight", false),
+    elhamChart: () => trend(ELHAM.map((c) => bmiOf(c.weight, ELHAM_CM)), ELHAM, "BMI"),
+    haniChart: () => trend(HANI.map((c) => bmiOf(c.weight, HANI_CM)), HANI, "BMI"),
+    maryamChart: () => trend(MARYAM.map((c) => c.weight), MARYAM, "کیلو"),
+    elhamHist: () => history(ELHAM),
+    haniHist: () => history(HANI),
+    maryamHist: () => history(MARYAM),
+  });
+  fillIcons();
+</script>
+</body>
+</html>

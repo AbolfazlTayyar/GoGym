@@ -1,0 +1,87 @@
+/* The BMI boards' parts on top of blush.css: the profile header, the BMI card, its range bar and the range colors. */
+.screen {
+  --okBg: #E3F4EA; --ok: #1F7A4D; --okBar: #8ED0AA;
+  --warnBg: var(--lemon); --warn: var(--amber); --warnBar: #F1CF6B;
+  --highBg: #FBE6DE; --high: #A2482F; --highBar: #E39C83;
+  --offBar: #EFE6E9;
+}
+.info { margin: 0 18px; background: #fff; border-radius: 22px; padding: 12px 14px; box-shadow: var(--soft); flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: var(--cream); }
+.chips .pk { background: var(--blush2); color: var(--pinkText); }
+.chips .miss { background: none; border: 1.5px dashed var(--petal); color: var(--pinkText); padding: 2.5px 10px; }
+
+.lbl { font-size: 12.5px; font-weight: 700; color: var(--dim); padding: 12px 26px 6px; flex: none; }
+.hist { margin: 0 14px; background: #fff; border-radius: 22px; padding: 0 14px; box-shadow: var(--soft); flex: 1; min-height: 0; overflow: hidden; }
+.hr { display: flex; align-items: center; gap: 10px; height: 54px; border-bottom: 1px solid var(--line); }
+.hr .nm { flex: 1; min-width: 0; }
+.hr b { font-size: 14.5px; font-weight: 700; display: block; }
+.hr span { font-size: 12px; color: var(--dim); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chiprow { overflow: hidden; }
+
+.chart { margin: 0 14px; background: #fff; border-radius: 22px; padding: 12px 14px 6px; box-shadow: var(--soft); flex: none; }
+.cv { display: flex; align-items: baseline; gap: 6px; }
+.cv b { font-size: 26px; font-weight: 800; }
+.cv span { font-size: 13px; color: var(--dim); font-weight: 600; }
+.cv .delta { margin-right: auto; background: var(--blush); color: var(--pinkText); font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
+.chart text { font: 600 10.5px "Vazirmatn", sans-serif; fill: var(--dim); }
+.chart text.band { font-size: 9.5px; font-weight: 700; }
+
+/* The card. */
+.bmi { margin: 12px 18px 10px; background: #fff; border-radius: 22px; padding: 12px 14px 10px; box-shadow: var(--soft); flex: none; }
+.bmi .top { display: flex; align-items: center; gap: 8px; }
+.bmi .k { font: 700 13px "Inter", sans-serif; color: var(--dim); letter-spacing: 0.02em; }
+.ib { width: 22px; height: 22px; border-radius: 50%; background: var(--blush); color: var(--pinkText); display: flex; align-items: center; justify-content: center; font: 800 13px "Inter", serif; font-style: italic; }
+.bmi .v { font-size: 26px; font-weight: 800; line-height: 1.2; margin-right: auto; }
+.st { font-size: 12.5px; font-weight: 800; padding: 3px 11px; border-radius: 999px; white-space: nowrap; }
+.st.ok { background: var(--okBg); color: var(--ok); }
+.st.warn { background: var(--warnBg); color: var(--warn); }
+.st.high { background: var(--highBg); color: var(--high); }
+.bmi .foot { font-size: 12px; color: var(--dim); margin-top: 6px; }
+.bmi .foot b { color: var(--ink); font-weight: 700; }
+.bmi .ask { display: flex; align-items: center; gap: 8px; margin-top: 8px; background: var(--blush); border-radius: 14px; padding: 7px 10px; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.bmi .ask .go2 { margin-right: auto; color: var(--pinkText); font-weight: 800; white-space: nowrap; }
+.bmi .note { margin-top: 8px; font-size: 12px; color: var(--dim); display: flex; gap: 6px; align-items: center; }
+.bmi.empty { border: 1.5px dashed var(--petal); box-shadow: none; background: rgba(255,255,255,0.6); }
+.bmi.empty .msg { font-size: 13.5px; font-weight: 700; }
+.bmi.empty .sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
+
+/* Range bar, 15–35 on the scale, low on the left like any number line, even in RTL. */
+.bar { position: relative; direction: ltr; margin: 14px 2px 18px; }
+.segs { display: flex; gap: 3px; height: 10px; }
+.segs div { border-radius: 999px; }
+.mark { position: absolute; top: -5px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 3.5px solid #fff; box-shadow: 0 2px 6px rgba(43,26,32,0.35); transform: translateX(-50%); }
+.tick { position: absolute; top: 13px; font-size: 10.5px; font-weight: 600; color: var(--faint); transform: translateX(-50%); }
+
+/* Read-only line in the measurement sheet. */
+.calc { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 9px 12px; border-radius: 16px; background: var(--cream); }
+.calc .k { font: 700 12.5px "Inter", sans-serif; color: var(--dim); }
+.calc b { font-size: 17px; font-weight: 800; }
+.calc .auto { margin-right: auto; font-size: 11px; color: #8A7666; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+
+/* Sheets. */
+.mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.mf { background: #fff; border-radius: 16px; padding: 6px 12px; box-shadow: var(--soft); border: 1.5px solid transparent; }
+.mf.on { border-color: var(--pink); }
+.mf label { font-size: 12px; font-weight: 700; color: var(--dim); display: flex; justify-content: space-between; }
+.mf .v { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; height: 30px; }
+.mf .v.empty { color: var(--faint); }
+.mf .prev { font-size: 11px; color: var(--dim); }
+.ranges { background: #fff; border-radius: 20px; padding: 4px 14px; box-shadow: var(--soft); }
+.rg { display: flex; align-items: center; gap: 10px; height: 46px; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 700; }
+.rg:last-child { border: 0; }
+.rg i { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.rg span { margin-right: auto; font-size: 12.5px; color: var(--dim); font-weight: 600; }
+.rg.me { background: var(--blush); margin: 0 -14px; padding: 0 14px; }
+.rg em { font-style: normal; font-size: 11px; font-weight: 800; color: var(--pinkText); }
+.para { font-size: 13px; line-height: 1.75; color: var(--ink); margin: 4px 2px 12px; }
+.warnbox { display: flex; gap: 8px; margin-top: 12px; background: var(--cream); border-radius: 16px; padding: 10px 12px; font-size: 12.5px; line-height: 1.7; color: #6E5A4A; }
+.warnbox svg { margin-top: 3px; color: #8A7666; }
+
+.form { padding: 2px 18px 0; display: flex; flex-direction: column; gap: 11px; flex: none; }
+.two { display: flex; gap: 10px; }
+.two > .fl { flex: 1; min-width: 0; }
+.fl .seg { margin-top: 5px; box-shadow: var(--soft); }
+.fl .seg div { padding: 9px 0; font-size: 14px; }
+.fl .in.on { border: 1.5px solid var(--pink); }
+.fl .help { font-size: 11.5px; color: var(--dim); padding: 4px 8px 0; }
