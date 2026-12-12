@@ -8,15 +8,12 @@ import { ChevLIcon } from "../components/icons";
 import { SwipeRow } from "../components/SwipeRow";
 import { TrendChart } from "../components/TrendChart";
 import { formatJalali } from "../lib/jalali";
-import { bmi, bmiRanges, isAdultOn } from "../lib/bmi";
+import { bmi } from "../lib/bmi";
 import { formatValue, metrics, series, type Metric } from "../lib/measurements";
 import s from "./ProfilePage.module.css";
 
 const metricParam = "metric";
 const bmiChip = "bmi";
-
-const bandFill = { ok: "var(--okBand)", warn: "var(--warnBand)", high: "var(--highBand)" };
-const bmiBands = bmiRanges.map((r) => ({ from: r.from, to: r.to, fill: bandFill[r.tone] }));
 
 type MeasurementsTabProps = {
   athlete: Athlete;
@@ -63,7 +60,13 @@ export function MeasurementsTab({ athlete, measurements, onOpen, onDelete }: Mea
         }
       />
       {showBmi ? (
-        <BmiTrend athlete={athlete} heightCm={height} measurements={measurements} />
+        <TrendChart
+          data={series(measurements, "weight").map((d) => ({
+            date: d.date,
+            value: bmi(d.value, height),
+          }))}
+          unit="BMI"
+        />
       ) : (
         <TrendChart data={series(measurements, metric.key)} unit={metric.unit} />
       )}
@@ -103,23 +106,4 @@ export function MeasurementsTab({ athlete, measurements, onOpen, onDelete }: Mea
       </div>
     </>
   );
-}
-
-// Bands follow her age at the latest check-in: an adult now gets them across the whole chart.
-function BmiTrend({
-  athlete,
-  heightCm,
-  measurements,
-}: {
-  athlete: Athlete;
-  heightCm: number;
-  measurements: Measurement[];
-}) {
-  const data = series(measurements, "weight").map((d) => ({
-    date: d.date,
-    value: bmi(d.value, heightCm),
-  }));
-  const latest = data.at(-1);
-  const adult = latest !== undefined && isAdultOn(athlete.birth_date, latest.date);
-  return <TrendChart data={data} unit="BMI" bands={adult ? bmiBands : undefined} />;
 }
