@@ -47,8 +47,8 @@ export function TrendChart({ data, unit, bands }: TrendChartProps) {
       <svg viewBox={`0 0 ${chart.width} ${chart.height}`} role="img" aria-label="نمودار تغییرات">
         <defs>
           <linearGradient id="trend-area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#FF0057" stopOpacity="0.22" />
-            <stop offset="1" stopColor="#FF0057" stopOpacity="0" />
+            <stop offset="0" stopColor="var(--accent)" stopOpacity="0.22" />
+            <stop offset="1" stopColor="var(--accent)" stopOpacity="0" />
           </linearGradient>
         </defs>
         {bands?.map((b) => {
@@ -79,7 +79,7 @@ export function TrendChart({ data, unit, bands }: TrendChartProps) {
           );
         })}
         {grid.map((gy) => (
-          <line key={gy} x1="0" x2={chart.width} y1={gy} y2={gy} stroke="#F7E8EC" />
+          <line key={gy} x1="0" x2={chart.width} y1={gy} y2={gy} stroke="var(--line)" />
         ))}
         {ps.length > 1 && (
           <>
@@ -87,7 +87,13 @@ export function TrendChart({ data, unit, bands }: TrendChartProps) {
               d={`${line} L${ps.at(-1)!.x} ${base} L${ps[0].x} ${base} Z`}
               fill="url(#trend-area)"
             />
-            <path d={line} fill="none" stroke="#FF0057" strokeWidth="2.5" strokeLinejoin="round" />
+            <path
+              d={line}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2.5"
+              strokeLinejoin="round"
+            />
           </>
         )}
         {ps.map((p, i) => {
@@ -98,8 +104,8 @@ export function TrendChart({ data, unit, bands }: TrendChartProps) {
               cx={p.x}
               cy={p.y}
               r={newest ? 5.5 : 3.5}
-              fill={newest ? "#FF0057" : "#fff"}
-              stroke="#FF0057"
+              fill={newest ? "var(--accent)" : "#fff"}
+              stroke="var(--accent)"
               strokeWidth="2"
             />
           );

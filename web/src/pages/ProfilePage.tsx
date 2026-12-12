@@ -96,7 +96,7 @@ export function ProfilePage() {
             </a>
           }
         />
-        <RoundButton label="ویرایش شاگرد" pink to={paths.editAthlete(a.id)}>
+        <RoundButton label="ویرایش شاگرد" accent to={paths.editAthlete(a.id)}>
           <EditIcon />
         </RoundButton>
       </Header>

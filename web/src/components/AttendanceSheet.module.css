@@ -26,7 +26,7 @@
 .n {
   width: 22px;
   font: 800 13px var(--vazir);
-  color: var(--pinkText);
+  color: var(--accentText);
 }
 
 .date {
@@ -51,5 +51,5 @@
 
 .done {
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
 }

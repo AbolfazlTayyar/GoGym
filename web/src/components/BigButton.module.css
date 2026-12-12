@@ -1,4 +1,4 @@
-/* The boards' full-width pink action (.big) and the bar that pins it to the bottom (.bottom). */
+/* The boards' full-width accent action (.big) and the bar that pins it to the bottom (.bottom). */
 .bottom {
   margin-top: auto;
   padding: 12px 18px calc(22px + env(safe-area-inset-bottom));
@@ -8,7 +8,7 @@
 .big {
   display: block;
   width: 100%;
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
   text-align: center;
   font-size: 16px;
@@ -25,8 +25,8 @@
 /* The movement sheet's delete (.del): white with a rose outline. */
 .outline {
   background: #fff;
-  color: var(--rose);
-  border: 1.5px solid var(--petal);
+  color: var(--accent2);
+  border: 1.5px solid var(--tintLine);
   box-shadow: none;
   padding: 13.5px 0;
 }

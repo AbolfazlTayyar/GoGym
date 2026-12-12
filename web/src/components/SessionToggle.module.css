@@ -17,7 +17,7 @@
   outline: none;
   box-shadow:
     var(--soft),
-    0 0 0 1.5px var(--pink);
+    0 0 0 1.5px var(--accent);
 }
 
 .text {
@@ -42,7 +42,7 @@
   width: 46px;
   height: 28px;
   border-radius: 999px;
-  background: var(--petal);
+  background: var(--tintLine);
   transition: background 0.15s;
 }
 
@@ -55,12 +55,12 @@
   height: 22px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 3px rgba(43, 26, 32, 0.2);
+  box-shadow: 0 1px 3px rgb(var(--inkRgb) / 0.2);
   transition: inset-inline-start 0.15s;
 }
 
 .track.on {
-  background: var(--pink);
+  background: var(--accent);
 }
 
 .track.on::after {
@@ -72,5 +72,5 @@
   padding-inline-start: 6px;
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
 }

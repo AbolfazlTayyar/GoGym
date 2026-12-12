@@ -57,8 +57,8 @@
 
 .nm em {
   font-style: normal;
-  color: var(--pinkText);
-  background: var(--blush2);
+  color: var(--accentText);
+  background: var(--tint2);
   border-radius: 4px;
 }
 
@@ -90,8 +90,8 @@
   position: relative;
   height: 38px;
   border-radius: 12px;
-  background: var(--blush);
-  color: var(--pinkText);
+  background: var(--tint);
+  color: var(--accentText);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,7 +106,7 @@
 }
 
 .letter:active {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
   box-shadow: var(--glow);
 }
@@ -119,8 +119,8 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
-  border: 1.5px dashed var(--petal);
-  color: var(--pinkText);
+  border: 1.5px dashed var(--tintLine);
+  color: var(--accentText);
   font: 700 13px var(--vazir);
 }
 
@@ -134,8 +134,8 @@
   height: 22px;
   padding: 0 9px;
   border-radius: 999px;
-  background: var(--blush);
-  color: var(--pinkText);
+  background: var(--tint);
+  color: var(--accentText);
   font: 800 11.5px var(--vazir);
   line-height: 1;
   white-space: nowrap;
@@ -149,16 +149,16 @@ button.chip::after {
 }
 
 button.chip:active {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
 }
 
 .nm .today {
   background: none;
-  box-shadow: inset 0 0 0 1.5px var(--petal);
+  box-shadow: inset 0 0 0 1.5px var(--tintLine);
 }
 
 .nm .done {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
 }

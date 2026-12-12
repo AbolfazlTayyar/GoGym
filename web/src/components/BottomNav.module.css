@@ -8,7 +8,7 @@
   padding: 0 6px;
   gap: 6px;
   flex: none;
-  box-shadow: 0 10px 30px rgba(214, 0, 74, 0.12);
+  box-shadow: var(--navShadow);
 }
 
 .item {
@@ -25,6 +25,6 @@
 }
 
 .on {
-  background: var(--blush);
-  color: var(--pinkText);
+  background: var(--tint);
+  color: var(--accentText);
 }

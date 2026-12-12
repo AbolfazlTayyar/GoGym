@@ -9,7 +9,7 @@ export function Header({ children }: { children: ReactNode }) {
 type HeaderTitleProps = {
   title: ReactNode;
   subtitle?: ReactNode;
-  // The small pink line above a top-level page's large title.
+  // The small accent line above a top-level page's large title.
   kicker?: ReactNode;
 };
 
@@ -36,14 +36,14 @@ export function KickerButton({ children, onClick }: { children: ReactNode; onCli
 type RoundButtonProps = {
   label: string;
   children: ReactNode;
-  pink?: boolean;
+  accent?: boolean;
   to?: string;
   onClick?: () => void;
   disabled?: boolean;
 };
 
-export function RoundButton({ label, children, pink, to, onClick, disabled }: RoundButtonProps) {
-  const className = pink ? `${s.rb} ${s.pink}` : s.rb;
+export function RoundButton({ label, children, accent, to, onClick, disabled }: RoundButtonProps) {
+  const className = accent ? `${s.rb} ${s.accent}` : s.rb;
   if (to !== undefined) {
     return (
       <Link to={to} className={className} aria-label={label}>

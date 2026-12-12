@@ -16,11 +16,11 @@
 }
 
 .mf:focus-within {
-  border-color: var(--pink);
+  border-color: var(--accent);
 }
 
 .mf.invalid {
-  border-color: var(--rose);
+  border-color: var(--accent2);
 }
 
 .mf .label {
@@ -56,7 +56,7 @@
   display: block;
   font-size: 11px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
 }
 
 .hint {
@@ -67,7 +67,7 @@
 }
 
 .hint.bad {
-  color: var(--pinkText);
+  color: var(--accentText);
   font-weight: 700;
 }
 
@@ -85,8 +85,8 @@
   align-items: center;
   gap: 6px;
   background: #fff;
-  color: var(--rose);
-  border: 1.5px solid var(--petal);
+  color: var(--accent2);
+  border: 1.5px solid var(--tintLine);
   font-size: 15px;
   font-weight: 800;
   padding: 0 22px;
@@ -117,6 +117,6 @@
 .auto {
   margin-inline-start: auto;
   font-size: 11px;
-  color: #8a7666;
+  color: var(--muted);
   font-weight: 600;
 }

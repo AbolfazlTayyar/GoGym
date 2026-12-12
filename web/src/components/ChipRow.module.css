@@ -1,4 +1,4 @@
-/* blush.css .chiprow: a row of choices as chips, the chosen one pink. */
+/* blush.css .chiprow: a row of choices as chips, the chosen one accent. */
 .chiprow {
   display: flex;
   gap: 6px;
@@ -30,7 +30,7 @@
 }
 
 .chiprow .on {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
   box-shadow: var(--glow);
 }
@@ -46,10 +46,10 @@
 .chiprow .new {
   background: none;
   box-shadow: none;
-  border: 1.5px dashed color-mix(in srgb, var(--rose) 60%, transparent);
-  color: var(--pinkText);
+  border: 1.5px dashed color-mix(in srgb, var(--accent2) 60%, transparent);
+  color: var(--accentText);
 }
 
 .inline .new {
-  border-color: var(--petal);
+  border-color: var(--tintLine);
 }

@@ -1,4 +1,4 @@
-/* blush.css .seg: a white pill of equal choices, the chosen one pink. */
+/* blush.css .seg: a white pill of equal choices, the chosen one accent. */
 .seg {
   display: flex;
   margin-top: 10px;
@@ -25,7 +25,7 @@
 }
 
 .seg .on {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
 }
 

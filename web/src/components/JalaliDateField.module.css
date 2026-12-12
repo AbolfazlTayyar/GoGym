@@ -14,7 +14,7 @@
   width: 96px;
   height: 38px;
   border: 0;
-  border-bottom: 1.5px dashed var(--petal);
+  border-bottom: 1.5px dashed var(--tintLine);
   background: none;
   color: var(--ink);
   font: 800 19px var(--vazir);
@@ -23,7 +23,7 @@
 }
 
 .yearInput:focus {
-  border-bottom: 1.5px solid var(--pink);
+  border-bottom: 1.5px solid var(--accent);
 }
 
 .placeholder {
@@ -36,7 +36,7 @@
   width: 100%;
   height: 44px;
   margin-top: 12px;
-  color: var(--pinkText);
+  color: var(--accentText);
   font-size: 14px;
   font-weight: 700;
 }
@@ -47,8 +47,8 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: var(--blush2);
-  color: var(--pinkText);
+  background: var(--tint2);
+  color: var(--accentText);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -100,15 +100,15 @@
 .days button {
   height: 44px;
   border-radius: 12px;
-  background: var(--blush);
-  color: var(--pinkText);
+  background: var(--tint);
+  color: var(--accentText);
   font-size: 15px;
   font-weight: 800;
 }
 
 .months .on,
 .days .on {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
   box-shadow: var(--glow);
 }

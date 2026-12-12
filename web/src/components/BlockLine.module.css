@@ -27,8 +27,8 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--blush2);
-  color: var(--pinkText);
+  background: var(--tint2);
+  color: var(--accentText);
   font-size: 13px;
   font-weight: 800;
   display: flex;
@@ -42,9 +42,9 @@
   min-width: 0;
 }
 
-/* A superset reads as one unit: one number, a pink edge, a "+" before every movement after the first. */
+/* A superset reads as one unit: one number, a accent edge, a "+" before every movement after the first. */
 .ss {
-  border-inline-start: 2.5px solid var(--petal);
+  border-inline-start: 2.5px solid var(--tintLine);
   padding-inline-start: 10px;
 }
 
@@ -57,12 +57,12 @@
 .rx {
   font-size: 13px;
   font-weight: 600;
-  color: var(--pinkText);
+  color: var(--accentText);
 }
 
 .plus {
   font-style: normal;
-  color: var(--rose);
+  color: var(--accent2);
   font-weight: 800;
   margin-inline-end: 4px;
 }
@@ -71,8 +71,8 @@
 .tag {
   font-size: 10.5px;
   font-weight: 700;
-  color: var(--rose);
-  background: var(--blush);
+  color: var(--accent2);
+  background: var(--tint);
   padding: 1px 8px;
   border-radius: 999px;
   margin-inline-start: 6px;

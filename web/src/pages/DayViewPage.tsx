@@ -129,7 +129,7 @@ export function DayViewPage() {
         >
           <LinkIcon />
         </RoundButton>
-        <RoundButton label="ویرایش برنامه" pink to={paths.builder(planId, day?.label)}>
+        <RoundButton label="ویرایش برنامه" accent to={paths.builder(planId, day?.label)}>
           <EditIcon />
         </RoundButton>
       </Header>

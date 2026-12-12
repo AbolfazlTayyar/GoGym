@@ -26,7 +26,7 @@
 }
 
 .dialog::backdrop {
-  background: rgba(43, 26, 32, 0.38);
+  background: rgb(var(--inkRgb) / 0.38);
   /* A slow start, so the page dims along with the rising panel instead of all at once. */
   animation: fade-in 0.45s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -38,11 +38,11 @@
   margin-inline: auto;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: #fff8f9;
+  background: var(--pageEnd);
   color: var(--ink);
   border-radius: 30px 30px 0 0;
   padding: 8px 18px calc(22px + env(safe-area-inset-bottom));
-  box-shadow: 0 -10px 30px rgba(43, 26, 32, 0.15);
+  box-shadow: 0 -10px 30px rgb(var(--inkRgb) / 0.15);
   animation: up 0.4s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
@@ -65,7 +65,7 @@
   width: 40px;
   height: 5px;
   border-radius: 3px;
-  background: var(--petal);
+  background: var(--tintLine);
   margin: 0 auto 10px;
 }
 

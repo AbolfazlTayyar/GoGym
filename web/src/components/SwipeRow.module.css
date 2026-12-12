@@ -41,13 +41,13 @@
 }
 
 .del {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
 }
 
 .edit {
-  background: var(--blush2);
-  color: var(--pinkText);
+  background: var(--tint2);
+  color: var(--accentText);
 }
 
 .act:focus-visible {

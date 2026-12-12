@@ -244,7 +244,7 @@ function Weight({
   );
 }
 
-// blush.css .ctl: + on the right (pink), the value, − on the left, as the board draws it in RTL.
+// blush.css .ctl: + on the right (accent), the value, − on the left, as the board draws it in RTL.
 function Stepper({
   value,
   label,

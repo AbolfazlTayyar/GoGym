@@ -1,0 +1,27 @@
+/* The blush pink palette exactly as it was before docs/adr/0044 (commit ad01ea2), under today's role names. Not imported. */
+/* To go back: import this after tokens.css in main.tsx, then set favicon.svg's fill to #FF0057 and */
+/* index.html's theme-color to #FFCBD5, which can't read these variables. */
+:root {
+  --accent: #ff0057;
+  --accentText: #d6004a;
+  --accent2: #ec5e93;
+  --tint: #ffeff2;
+  --tint2: #ffe6ef;
+  --tintLine: #ffd3db;
+  --cream: #f7f3ef;
+  --ink: #2b1a20;
+  --dim: #8c7980;
+  --faint: #bfaeb4;
+  --line: #f7e8ec;
+  --glow: 0 8px 20px rgba(255, 0, 87, 0.28);
+  --soft: 0 6px 18px rgba(214, 0, 74, 0.07);
+  --navShadow: 0 10px 30px rgba(214, 0, 74, 0.12);
+  --selectedShadow: 0 10px 26px rgba(255, 0, 87, 0.16);
+  --muted: #8a7666;
+  --inkRgb: 43 26 32;
+
+  --page:
+    radial-gradient(circle at 10% 3%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 110px),
+    linear-gradient(180deg, #ffcbd5 0, #ffd3db 120px, #fff1f4 300px, #fff8f9 420px);
+  --pageEnd: #fff8f9;
+}

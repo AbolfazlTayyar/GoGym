@@ -42,7 +42,7 @@
 .in:focus-within {
   box-shadow:
     var(--soft),
-    0 0 0 1.5px var(--pink);
+    0 0 0 1.5px var(--accent);
 }
 
 /* The input inside an .in pill, so a pill can also hold a unit or a button. */
@@ -88,13 +88,13 @@
 }
 
 .in svg {
-  color: var(--pinkText);
+  color: var(--accentText);
 }
 
 .invalid {
   box-shadow:
     var(--soft),
-    0 0 0 1.5px var(--rose);
+    0 0 0 1.5px var(--accent2);
 }
 
 .error {
@@ -103,5 +103,5 @@
   padding-inline-start: 6px;
   font-size: 12px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
 }

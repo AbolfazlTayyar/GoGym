@@ -14,7 +14,7 @@ type ConfirmSheetProps = {
   error?: string | null;
 };
 
-// Asks before something that can't be undone; the pink button does it, the outline one backs out.
+// Asks before something that can't be undone; the accent button does it, the outline one backs out.
 export function ConfirmSheet({
   open,
   onClose,

@@ -15,7 +15,7 @@
 .hi {
   font-size: 13px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
   display: flex;
   align-items: center;
   gap: 4px;
@@ -80,15 +80,15 @@
   opacity: 0.6;
 }
 
-.rb.pink {
-  background: var(--pink);
+.rb.accent {
+  background: var(--accent);
   color: #fff;
   box-shadow: var(--glow);
 }
 
 .pbtn {
   position: relative;
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
   font-size: 14px;
   font-weight: 700;

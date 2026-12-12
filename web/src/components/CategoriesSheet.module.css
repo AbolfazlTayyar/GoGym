@@ -39,7 +39,7 @@
   gap: 4px;
   font-size: 11px;
   font-weight: 700;
-  color: #8a7666;
+  color: var(--muted);
   background: var(--cream);
   padding: 3px 9px;
   border-radius: 999px;
@@ -52,7 +52,7 @@
   margin: -4px 0 10px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
   padding: 6px 0;
 }
 
@@ -78,8 +78,8 @@
   align-items: center;
   gap: 6px;
   background: #fff;
-  color: var(--rose);
-  border: 1.5px solid var(--petal);
+  color: var(--accent2);
+  border: 1.5px solid var(--tintLine);
   font-size: 15px;
   font-weight: 800;
   padding: 0 22px;
@@ -91,5 +91,5 @@
   text-align: center;
   font-size: 13px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
 }

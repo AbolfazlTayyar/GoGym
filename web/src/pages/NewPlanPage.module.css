@@ -26,11 +26,11 @@
 }
 
 .ch.on {
-  border-color: var(--pink);
-  box-shadow: 0 10px 26px rgba(255, 0, 87, 0.16);
+  border-color: var(--accent);
+  box-shadow: var(--selectedShadow);
 }
 
-/* Closing the picker sheet hands focus back to a card as focus-visible, and the pink ring reads as a second selection. */
+/* Closing the picker sheet hands focus back to a card as focus-visible, and the accent ring reads as a second selection. */
 .ch:focus-visible {
   outline: none;
 }
@@ -39,13 +39,13 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  border: 2px solid var(--petal);
+  border: 2px solid var(--tintLine);
   flex: none;
   margin-top: 2px;
 }
 
 .radio.on {
-  border: 7px solid var(--pink);
+  border: 7px solid var(--accent);
 }
 
 .ct {
@@ -72,7 +72,7 @@
 .error {
   font-size: 12px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
   padding-inline-start: 6px;
 }
 

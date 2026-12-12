@@ -30,7 +30,7 @@
 .who span {
   font-size: 12.5px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
 }
 
 .who b {
@@ -46,8 +46,8 @@
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  background: var(--blush);
-  color: var(--pinkText);
+  background: var(--tint);
+  color: var(--accentText);
   font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
@@ -71,7 +71,7 @@
 .planNote {
   padding: 10px 14px;
   border-radius: 16px;
-  background: var(--blush);
+  background: var(--tint);
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.6;
@@ -125,13 +125,13 @@
   align-items: center;
   padding: 8px 4px;
   border-radius: 16px;
-  background: var(--blush);
+  background: var(--tint);
 }
 
 .metrics dt {
   font-size: 12px;
   font-weight: 700;
-  color: var(--pinkText);
+  color: var(--accentText);
 }
 
 .metrics dd {

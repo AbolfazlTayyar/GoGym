@@ -1,20 +1,20 @@
-/* The concept 8 palette from docs/design/src/blush.css, under the board's names so the two stay comparable. */
-/* Small pink text uses --pinkText: #FF0057 on white is under 4.5:1 (docs/adr/0029). */
+/* Ocean steel palette (docs/adr/0044), named by role. The old pink one is in theme-blush.css and restores exactly. */
+/* Small accent text uses --accentText: it keeps 4.5:1 on white where --accent might not. */
 :root {
-  --pink: #ff0057;
-  --pinkText: #d6004a;
-  --rose: #ec5e93;
-  --blush: #ffeff2;
-  --blush2: #ffe6ef;
-  --petal: #ffd3db;
-  --cream: #f7f3ef;
+  --accent: #0077b6;
+  --accentText: #005f92;
+  --accent2: #00a6d6;
+  --tint: #eaf0f5;
+  --tint2: #d6e0ea;
+  --tintLine: #9fb3c8;
+  --cream: #f1f3f5;
   --lemon: #fffcc1;
   --amber: #94600a;
-  --ink: #2b1a20;
-  --dim: #8c7980;
-  --faint: #bfaeb4;
-  --line: #f7e8ec;
-  /* BMI ranges (docs/design/src/bmi.css): soft, and the top one a clay that can't pass for the brand pink. */
+  --ink: #0f1b2a;
+  --dim: #5f7185;
+  --faint: #a0aebd;
+  --line: #e0e7ee;
+  /* BMI ranges (docs/design/src/bmi.css): soft, and the top one a clay that can't pass for the brand color. */
   --ok: #1f7a4d;
   --okBg: #e3f4ea;
   --okBar: #8ed0aa;
@@ -25,13 +25,18 @@
   --highBg: #fbe6de;
   --highBar: #e39c83;
   --highBand: #fcebe4;
-  --glow: 0 8px 20px rgba(255, 0, 87, 0.28);
-  --soft: 0 6px 18px rgba(214, 0, 74, 0.07);
+  --glow: 0 8px 20px rgba(0, 119, 182, 0.28);
+  --soft: 0 6px 18px rgba(0, 119, 182, 0.07);
+  --navShadow: 0 10px 30px rgba(0, 119, 182, 0.12);
+  --selectedShadow: 0 10px 26px rgba(0, 119, 182, 0.16);
+  /* Muted text on the cream strips, and the ink's rgb for shadows and the sheet backdrop. */
+  --muted: #5b6c7b;
+  --inkRgb: 15 27 42;
 
   --page:
     radial-gradient(circle at 10% 3%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 110px),
-    linear-gradient(180deg, #ffcbd5 0, #ffd3db 120px, #fff1f4 300px, #fff8f9 420px);
-  --pageEnd: #fff8f9;
+    linear-gradient(180deg, #b4c6d8 0, #c0d0e0 120px, #e6edf4 300px, #f6f8fb 420px);
+  --pageEnd: #f6f8fb;
 
   --vazir: "Vazirmatn Variable", sans-serif;
   --inter: "Inter Variable", sans-serif;

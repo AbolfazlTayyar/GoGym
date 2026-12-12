@@ -214,7 +214,7 @@ export function HomePage() {
           }
           title="شاگردهای من"
         />
-        <RoundButton label="شاگرد جدید" pink to={paths.newAthlete(type)}>
+        <RoundButton label="شاگرد جدید" accent to={paths.newAthlete(type)}>
           <PlusIcon />
         </RoundButton>
       </Header>

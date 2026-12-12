@@ -27,8 +27,8 @@
 
 .cv .delta {
   margin-inline-start: auto;
-  background: var(--blush);
-  color: var(--pinkText);
+  background: var(--tint);
+  color: var(--accentText);
   font-size: 12px;
   font-weight: 800;
   padding: 3px 10px;

@@ -1,4 +1,4 @@
-/* No board has a toast: a pink pill in the board's button style, above the bottom of the screen. */
+/* No board has a toast: a accent pill in the board's button style, above the bottom of the screen. */
 .region {
   position: fixed;
   inset-inline: 16px;
@@ -12,7 +12,7 @@
   max-width: 448px;
   padding: 12px 20px;
   border-radius: 999px;
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
   font-size: 14px;
   font-weight: 700;

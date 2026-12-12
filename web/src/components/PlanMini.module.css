@@ -8,7 +8,7 @@
 .mini > * {
   flex: 1;
   min-width: 0;
-  background: var(--blush);
+  background: var(--tint);
   border-radius: 12px;
   padding: 5px 0;
   text-align: center;
@@ -16,7 +16,7 @@
 
 .mini b {
   font: 800 14px var(--inter);
-  color: var(--pinkText);
+  color: var(--accentText);
   display: block;
 }
 
@@ -30,5 +30,5 @@ a.day {
 }
 
 a.day:active {
-  background: var(--petal);
+  background: var(--tintLine);
 }

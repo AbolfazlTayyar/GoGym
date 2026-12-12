@@ -13,7 +13,7 @@
 }
 
 .ph svg {
-  color: var(--pinkText);
+  color: var(--accentText);
 }
 
 .info {
@@ -44,13 +44,13 @@
   font-weight: 700;
   padding: 2.5px 10px;
   border-radius: 999px;
-  border: 1.5px dashed var(--petal);
-  color: var(--pinkText);
+  border: 1.5px dashed var(--tintLine);
+  color: var(--accentText);
 }
 
 .chips .pk {
-  background: var(--blush2);
-  color: var(--pinkText);
+  background: var(--tint2);
+  color: var(--accentText);
 }
 
 .inj {
@@ -86,8 +86,8 @@
 }
 
 .pc.cur {
-  border-color: var(--pink);
-  box-shadow: 0 10px 26px rgba(255, 0, 87, 0.16);
+  border-color: var(--accent);
+  box-shadow: var(--selectedShadow);
 }
 
 .top {
@@ -114,13 +114,13 @@
 }
 
 .now {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
 }
 
 .soon {
   background: var(--cream);
-  color: #8a7666;
+  color: var(--muted);
 }
 
 .lbl {
@@ -187,8 +187,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--blush);
-  color: var(--pinkText);
+  background: var(--tint);
+  color: var(--accentText);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -209,6 +209,6 @@
 
 /* The current plan's 12 sessions are used: the athlete owes the next payment. */
 .done {
-  background: var(--blush2);
-  color: var(--pinkText);
+  background: var(--tint2);
+  color: var(--accentText);
 }

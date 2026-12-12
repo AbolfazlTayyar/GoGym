@@ -136,7 +136,7 @@ export function MovementsPage() {
           kicker={`${toPersianDigits(own)} حرکت شما · ${toPersianDigits(all.length - own)} پیش‌فرض`}
           title="حرکات"
         />
-        <RoundButton label="حرکت جدید" pink onClick={() => open(null)}>
+        <RoundButton label="حرکت جدید" accent onClick={() => open(null)}>
           <PlusIcon />
         </RoundButton>
       </Header>

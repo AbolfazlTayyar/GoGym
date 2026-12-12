@@ -1,4 +1,4 @@
-/* blush.css .pills2: a white pill holding two or more choices, the chosen one pink. */
+/* blush.css .pills2: a white pill holding two or more choices, the chosen one accent. */
 .pills2 {
   display: flex;
   margin: 12px 18px;
@@ -27,7 +27,7 @@
 }
 
 .pills2 .on {
-  background: var(--pink);
+  background: var(--accent);
   color: #fff;
   box-shadow: var(--glow);
 }
