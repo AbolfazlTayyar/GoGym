@@ -1,10 +1,10 @@
 # GoGym — Frontend tasks (v1)
 
-The React app in `web/`, from scaffolding to every v1 screen and serving it from Caddy. Why this stack is in [ADR 0030](../adr/0030-react-spa-same-origin.md). The screens are the three concept 8 boards in [design/](../design/README.md), and the task format is explained in [README.md](README.md).
+The React app in `web/`, from scaffolding to every v1 screen and serving it from Caddy. Why this stack is in [ADR 0030](../adr/0030-react-spa-same-origin.md). The screens are the three concept 8 boards in [design/boards/](../design/boards/), and the task format is explained in [README.md](README.md).
 
 Several screens need a backend task from Phase 2 of [backend.md](backend.md) first; each task's status line names it.
 
-> **The boards are the spec for how the app looks.** The app looks like [concept-8-1](../design/concept-8-1-home-and-plans.png), [concept-8-2](../design/concept-8-2-athlete.png) and [concept-8-3](../design/concept-8-3-search-movements-sign-in.png). Each board is HTML in [design/src/](../design/src/): its `concept-8-*.html`, the shared `blush.css`, and the SVG icons in `data.js`. Screens are built by porting that markup, CSS and those icons, not by drawing them again from the PNG. Every screen's checkpoint is a side-by-side check at 390×840, the boards' screen size: same layout, colors, fonts, spacing and icons. The only differences allowed are listed below.
+> **The boards are the spec for how the app looks.** The app looks like [home-and-plans](../design/boards/home-and-plans.png), [athlete](../design/boards/athlete.png) and [search-movements-sign-in](../design/boards/search-movements-sign-in.png). Each board is HTML in [design/boards/src/](../design/boards/src/), with the shared `blush.css` and the SVG icons in `data.js` in [design/src/](../design/src/). Screens are built by porting that markup, CSS and those icons, not by drawing them again from the PNG. Every screen's checkpoint is a side-by-side check at 390×840, the boards' screen size: same layout, colors, fonts, spacing and icons. The only differences allowed are listed below.
 
 **Where the app differs from the boards, on purpose:**
 
@@ -100,7 +100,7 @@ Port the concept 8 look into the app and build the frame every screen sits in.
   the page on focus. Use 100dvh, not 100vh, and pad fixed bars with
   env(safe-area-inset-bottom) so they clear the home indicator once installed.
 - The frame: a header (title, subtitle, round buttons), a scrolling content area, and the
-  bottom bar with شاگردها and حرکات (docs/design/README.md, "How they connect"). Both
+  bottom bar with شاگردها and حرکات, the only two top-level pages. Both
   routes exist and show an empty state for now.
 - Plain CSS: the global token and base files, plus a CSS module per component. No
   Tailwind and no component library; the design is custom and they would fight it.
@@ -226,14 +226,14 @@ Asia/Tehran; a date's weekday, counted from Saturday.
 
 ✅ **Done**
 
-**Description:** The one screen before home: mobile and password ([concept-8-3](../design/concept-8-3-search-movements-sign-in.png), fourth phone). There's no signup, since coach accounts are made with `coachctl`. The coach stays signed in, and signing out is the one item in a small sheet behind the home greeting.
+**Description:** The one screen before home: mobile and password ([search-movements-sign-in](../design/boards/search-movements-sign-in.png), fourth phone). There's no signup, since coach accounts are made with `coachctl`. The coach stays signed in, and signing out is the one item in a small sheet behind the home greeting.
 
 **Prompt:**
 ```
 Build sign-in and sign-out, and the bottom sheet later screens reuse. Sign-in matches
-the fourth phone of docs/design/concept-8-3-search-movements-sign-in.png: port its markup
-and styles from docs/design/src/concept-8-3-search-movements-sign-in.html and blush.css.
-The sheet copies the measurement sheet on concept-8-2's third phone.
+the fourth phone of docs/design/boards/search-movements-sign-in.png: port its markup
+and styles from docs/design/boards/src/search-movements-sign-in.html and blush.css.
+The sheet copies the measurement sheet on athlete's third phone.
 
 - /login: the logo, mobile and password with the eye toggle, and the pink ورود button.
   The mobile field is type="tel" inputmode="numeric" and goes through toLatinDigits.
@@ -252,7 +252,7 @@ The sheet copies the measurement sheet on concept-8-2's third phone.
   <dialog> may be enough; if you pick a library, check it's still maintained and say why.
 ```
 
-**Checkpoint:** Side by side with concept-8-3's fourth phone at 390×840, sign-in matches it. On a phone: a wrong password shows the Persian invalid-credentials message, and a mobile typed in Persian digits signs in. Close the browser and reopen it: you're still signed in and land on home without seeing `/login`. Sign out from the greeting sheet, and then opening a deep link like `/movements` goes to `/login` and back to `/movements` after signing in. The Android back button closes the sheet instead of leaving the page.
+**Checkpoint:** Side by side with search-movements-sign-in's fourth phone at 390×840, sign-in matches it. On a phone: a wrong password shows the Persian invalid-credentials message, and a mobile typed in Persian digits signs in. Close the browser and reopen it: you're still signed in and land on home without seeing `/login`. Sign out from the greeting sheet, and then opening a deep link like `/movements` goes to `/login` and back to `/movements` after signing in. The Android back button closes the sheet instead of leaving the page.
 
 **In short:** the coach signs in once and stays signed in, and the app never touches the token.
 
@@ -266,13 +266,13 @@ Ordered so the plan builder can be tried with a real plan on a phone as early as
 
 ✅ **Done**
 
-**Description:** The screen the app opens on, and the most-used one: every private athlete with their current plan's day letters, so the day an athlete names is one tap away ([concept-8-1](../design/concept-8-1-home-and-plans.png), first phone). Typing in search finds private and public athletes together ([concept-8-3](../design/concept-8-3-search-movements-sign-in.png), first phone).
+**Description:** The screen the app opens on, and the most-used one: every private athlete with their current plan's day letters, so the day an athlete names is one tap away ([home-and-plans](../design/boards/home-and-plans.png), first phone). Typing in search finds private and public athletes together ([search-movements-sign-in](../design/boards/search-movements-sign-in.png), first phone).
 
 **Prompt:**
 ```
-Build home to match the first phone of docs/design/concept-8-1-home-and-plans.png, and
-search to match the first phone of concept-8-3-search-movements-sign-in.png. Port the
-markup and styles from those boards' HTML in docs/design/src/ and blush.css. Home takes
+Build home to match the first phone of docs/design/boards/home-and-plans.png, and
+search to match the first phone of search-movements-sign-in.png. Port the
+markup and styles from those boards' HTML in docs/design/boards/src/ and docs/design/src/blush.css. Home takes
 two requests: GET /api/v1/athletes?limit=100 (the default is 20 and
 the coach has 20-30 athletes; 100 is the max, docs/adr/0014) and GET /api/v1/plans/current,
 matched by athlete_id. Never one request per athlete.
@@ -299,7 +299,7 @@ row with no plan shows the pill, and a row with a four-day plan leaves the fifth
 empty.
 ```
 
-**Checkpoint:** Side by side at 390×840, home matches concept-8-1's first phone and search matches concept-8-3's first. On a phone with real data, the athlete list and every row's day letters arrive in two requests (devtools network tab). Tapping a letter opens that day, and back returns to home at the same scroll position. Searching for a fragment of a public athlete's name finds them under عمومی while the switch is hidden.
+**Checkpoint:** Side by side at 390×840, home matches home-and-plans's first phone and search matches search-movements-sign-in's first. On a phone with real data, the athlete list and every row's day letters arrive in two requests (devtools network tab). Tapping a letter opens that day, and back returns to home at the same scroll position. Searching for a fragment of a public athlete's name finds them under عمومی while the switch is hidden.
 
 **In short:** opening the app and tapping a letter shows the day an athlete is on.
 
@@ -309,13 +309,13 @@ empty.
 
 ✅ **Done**
 
-**Description:** One form for a new athlete and for editing one ([concept-8-2](../design/concept-8-2-athlete.png), fourth phone). Name, surname and mobile are required. Everything else is optional, and type and level are buttons, so the only typing is names, phone, goal, height and injuries.
+**Description:** One form for a new athlete and for editing one ([athlete](../design/boards/athlete.png), fourth phone). Name, surname and mobile are required. Everything else is optional, and type and level are buttons, so the only typing is names, phone, goal, height and injuries.
 
 **Prompt:**
 ```
 Build the athlete form, one component for new and edit, to match the fourth phone of
-docs/design/concept-8-2-athlete.png. Port the markup and styles from
-docs/design/src/concept-8-2-athlete.html and blush.css.
+docs/design/boards/athlete.png. Port the markup and styles from
+docs/design/boards/src/athlete.html and blush.css.
 
 - /athletes/new?type=private|public and /athletes/:id/edit. First name, last name and
   mobile are required. Type is two buttons, level three (the API's beginner, intermediate,
@@ -332,7 +332,7 @@ Component tests: a 400 with fields.phone shows the message under mobile; Persian
 mobile and height are sent as Latin.
 ```
 
-**Checkpoint:** Side by side with concept-8-2's fourth phone at 390×840, the form matches it. On a phone, add an athlete using only the Persian keyboard, and they appear on home under the right tab. Edit them to public and they move to the عمومی tab. Delete them and they're gone from both.
+**Checkpoint:** Side by side with athlete's fourth phone at 390×840, the form matches it. On a phone, add an athlete using only the Persian keyboard, and they appear on home under the right tab. Edit them to public and they move to the عمومی tab. Delete them and they're gone from both.
 
 **In short:** the coach can add, fix and remove athletes from the phone.
 
@@ -342,12 +342,12 @@ mobile and height are sent as Latin.
 
 ✅ **Done**
 
-**Description:** One day of a plan as one white sheet: numbered lines, the prescription under each in the coach's own wording, supersets as one line with a pink edge ([concept-8-1](../design/concept-8-1-home-and-plans.png), second phone). The coach reads it mid-session, and public athletes get it as a screenshot, so one day must fit one screen.
+**Description:** One day of a plan as one white sheet: numbered lines, the prescription under each in the coach's own wording, supersets as one line with a pink edge ([home-and-plans](../design/boards/home-and-plans.png), second phone). The coach reads it mid-session, and public athletes get it as a screenshot, so one day must fit one screen.
 
 **Prompt:**
 ```
-Build the day view to match the second phone of docs/design/concept-8-1-home-and-plans.png.
-Port the markup and styles from docs/design/src/concept-8-1-home-and-plans.html and
+Build the day view to match the second phone of docs/design/boards/home-and-plans.png.
+Port the markup and styles from docs/design/boards/src/home-and-plans.html and
 blush.css.
 
 - /plans/:planId?day=<label>, opening on the first day when day is missing or unknown.
@@ -361,14 +361,13 @@ blush.css.
   "۴۵ ثانیه × ۳ ست", whole minutes as دقیقه), with load after it when set. A block with
   several movements is one numbered line with each movement on its own row joined by "+",
   the سوپرست tag and the pink edge (spec.md: a superset reads as one unit).
-- Warm-up and cool-down strips: not yet. Their rule is undecided (docs/design/README.md,
-  "Gaps"), so every block is numbered for now.
+- Warm-up and cool-down strips: not yet. Their rule is undecided, so every block is numbered for now.
 - A 404 (a deleted plan or athlete) shows a not-found state with a way home.
 
 Unit test the prescription text: reps, seconds, minutes, load, and a three-movement block.
 ```
 
-**Checkpoint:** Enter the board's day B (the same movements and prescriptions) and compare it with concept-8-1's second phone side by side at 390×840: it matches apart from the warm-up and cool-down strips. A nine-line day, the coach's longest, fits a 390×844 screen without scrolling, and a screenshot of it reads clearly with the superset visibly grouped. If it doesn't fit, say what would have to give. Switching days and pressing back once returns to home.
+**Checkpoint:** Enter the board's day B (the same movements and prescriptions) and compare it with home-and-plans's second phone side by side at 390×840: it matches apart from the warm-up and cool-down strips. A nine-line day, the coach's longest, fits a 390×844 screen without scrolling, and a screenshot of it reads clearly with the superset visibly grouped. If it doesn't fit, say what would have to give. Switching days and pressing back once returns to home.
 
 **In short:** any day of any plan reads like the coach's notebook and fits one screenshot.
 
@@ -378,13 +377,13 @@ Unit test the prescription text: reps, seconds, minutes, load, and a three-movem
 
 ✅ **Done**
 
-**Description:** Most plans are close to one the coach already wrote, so a new plan starts by choosing where it starts from: this athlete's last plan (suggested), another athlete's plan, or nothing ([concept-8-1](../design/concept-8-1-home-and-plans.png), third phone).
+**Description:** Most plans are close to one the coach already wrote, so a new plan starts by choosing where it starts from: this athlete's last plan (suggested), another athlete's plan, or nothing ([home-and-plans](../design/boards/home-and-plans.png), third phone).
 
 **Prompt:**
 ```
 Build the new-plan screen to match the third phone of
-docs/design/concept-8-1-home-and-plans.png. Port the markup and styles from
-docs/design/src/concept-8-1-home-and-plans.html and blush.css.
+docs/design/boards/home-and-plans.png. Port the markup and styles from
+docs/design/boards/src/home-and-plans.html and blush.css.
 
 - /athletes/:id/plans/new, opened from the profile's "+ برنامه جدید" and home's no-plan
   button. Three choices:
@@ -402,7 +401,7 @@ docs/design/src/concept-8-1-home-and-plans.html and blush.css.
 - Invalidate the athlete's plan list and home's current plans.
 ```
 
-**Checkpoint:** Side by side with concept-8-1's third phone at 390×840, the screen matches it. Copy an athlete's current plan, and the builder opens with the same days and lines. Changing a line there leaves the source plan unchanged in its day view. Copy a plan from a different athlete. Start an empty plan and the builder opens on an empty day A. In each case, back from the builder goes to where the coach came from, not to this screen.
+**Checkpoint:** Side by side with home-and-plans's third phone at 390×840, the screen matches it. Copy an athlete's current plan, and the builder opens with the same days and lines. Changing a line there leaves the source plan unchanged in its day view. Copy a plan from a different athlete. Start an empty plan and the builder opens on an empty day A. In each case, back from the builder goes to where the coach came from, not to this screen.
 
 **In short:** next month's plan starts as this month's, a tap away.
 
@@ -412,12 +411,12 @@ docs/design/src/concept-8-1-home-and-plans.html and blush.css.
 
 ✅ **Done**
 
-**Description:** The day view's sheet, editable, saved in one request ([concept-8-1](../design/concept-8-1-home-and-plans.png), fourth phone). This screen decides the coach's first day with the app: 20–30 notebook plans typed in back to back, each in under 15 minutes, on a phone ([stakeholder-brief.md](../stakeholder-brief.md) §3–5).
+**Description:** The day view's sheet, editable, saved in one request ([home-and-plans](../design/boards/home-and-plans.png), fourth phone). This screen decides the coach's first day with the app: 20–30 notebook plans typed in back to back, each in under 15 minutes, on a phone ([stakeholder-brief.md](../stakeholder-brief.md) §3–5).
 
 **Prompt:**
 ```
-Build the builder to match the fourth phone of docs/design/concept-8-1-home-and-plans.png.
-Port the markup and styles from docs/design/src/concept-8-1-home-and-plans.html and
+Build the builder to match the fourth phone of docs/design/boards/home-and-plans.png.
+Port the markup and styles from docs/design/boards/src/home-and-plans.html and
 blush.css, and the presets from PRESETS in data.js. The day being edited is a draft held in the browser: a reducer over
 plain block and movement objects, with a pure function for every edit (add a line, set
 reps or seconds, set sets, make or break a superset, move up or down, delete). ذخیره sends
@@ -432,7 +431,7 @@ the whole draft with PUT /api/v1/days/:id/blocks, then replaces it with the resp
 - Lines look like the day view. Tapping one opens it in place: type تکرار or ثانیه (reps or
   duration_seconds), +/- steppers for that and for sets, preset chips from the coach's
   plans (۱۲ × ۳, ۱۵ × ۳, ۲۰ × ۳, ۱۵ × ۴, ۳۰ ثانیه × ۳), "+ سوپرست" (the next movement joins
-  this block), بالا / پایین, and delete. Rest is hidden (docs/design/README.md). The board's
+  this block), بالا / پایین, and delete. Rest is hidden: her plans never prescribe it. The board's
   هرپا / هرسمت options wait for per-side reps (the deferred Plan prescription detail task
   in backend.md); leave them out.
 - The search box pinned at the bottom: typing searches GET /movements?q=, and picking a
@@ -450,7 +449,7 @@ a superset, a new line copying the previous one, and turning the draft into the 
 body.
 ```
 
-**Checkpoint:** Side by side with concept-8-1's fourth phone at 390×840, with a line open, the builder matches it apart from the هرپا / هرسمت options. On a phone, type in one real day from the coach's notebook (a nine-line day with a superset) and time it. Report the time. The goal is about 20–30 seconds a line, so under 5 minutes for the day. Save, and the day view shows exactly what was typed. Break the connection and save: the draft is still there with an error, and saving again once back online works. Leave with unsaved changes and the app asks first.
+**Checkpoint:** Side by side with home-and-plans's fourth phone at 390×840, with a line open, the builder matches it apart from the هرپا / هرسمت options. On a phone, type in one real day from the coach's notebook (a nine-line day with a superset) and time it. Report the time. The goal is about 20–30 seconds a line, so under 5 minutes for the day. Save, and the day view shows exactly what was typed. Break the connection and save: the draft is still there with an error, and saving again once back online works. Leave with unsaved changes and the app asks first.
 
 **In short:** a whole day is written with taps, not typing, and saved in one go.
 
@@ -460,13 +459,13 @@ body.
 
 ✅ **Done**
 
-**Description:** Everything about one athlete except the plan itself: who they are, what to check before writing a plan (level, height, goal, injuries), and every plan they've had ([concept-8-2](../design/concept-8-2-athlete.png), first phone).
+**Description:** Everything about one athlete except the plan itself: who they are, what to check before writing a plan (level, height, goal, injuries), and every plan they've had ([athlete](../design/boards/athlete.png), first phone).
 
 **Prompt:**
 ```
 Build the athlete profile and its plans tab to match the first phone of
-docs/design/concept-8-2-athlete.png. Port the markup and styles from
-docs/design/src/concept-8-2-athlete.html and blush.css.
+docs/design/boards/athlete.png. Port the markup and styles from
+docs/design/boards/src/athlete.html and blush.css.
 
 - /athletes/:id. Header: the name, the phone as a tel: link, the pencil (athlete form) and
   back. A card with type, level, height and goal chips, and the injuries in the yellow
@@ -484,7 +483,7 @@ docs/design/src/concept-8-2-athlete.html and blush.css.
 - "+ برنامه جدید" pinned at the bottom opens the new-plan screen.
 ```
 
-**Checkpoint:** Side by side with concept-8-2's first phone at 390×840, the profile matches it apart from the older plans' added sizes. For an athlete with an upcoming, a current and two older plans, each appears in its place with the right tag. A letter on the current plan opens that day. The phone number dials when tapped on a phone. Back from a day view returns to the plans tab.
+**Checkpoint:** Side by side with athlete's first phone at 390×840, the profile matches it apart from the older plans' added sizes. For an athlete with an upcoming, a current and two older plans, each appears in its place with the right tag. A letter on the current plan opens that day. The phone number dials when tapped on a phone. Back from a day view returns to the plans tab.
 
 **In short:** one screen shows who an athlete is and every plan they've had.
 
@@ -494,13 +493,13 @@ docs/design/src/concept-8-2-athlete.html and blush.css.
 
 ✅ **Done**
 
-**Description:** One measurement at a time as a trend line, the history newest first, and a sheet to log or fix a check-in, which shows each field's last value while the coach types ([concept-8-2](../design/concept-8-2-athlete.png), second and third phones).
+**Description:** One measurement at a time as a trend line, the history newest first, and a sheet to log or fix a check-in, which shows each field's last value while the coach types ([athlete](../design/boards/athlete.png), second and third phones).
 
 **Prompt:**
 ```
 Build the measurements tab, its chart and the measurement sheet to match the second and
-third phones of docs/design/concept-8-2-athlete.png. Port the markup and styles from
-docs/design/src/concept-8-2-athlete.html and blush.css, the chart's SVG included.
+third phones of docs/design/boards/athlete.png. Port the markup and styles from
+docs/design/boards/src/athlete.html and blush.css, the chart's SVG included.
 
 - GET /api/v1/athletes/:id/measurements. Chips for وزن, سینه, کمر, بازو, ران, باسن
   (weight, chest, waist, arm, thigh, hip), weight first. For the chosen one: the latest
@@ -523,7 +522,7 @@ Unit tests for the chart's scaling (one point, all values equal, a falling line)
 finding each field's last value.
 ```
 
-**Checkpoint:** Side by side with concept-8-2's second and third phones at 390×840, the tab and the sheet match them. Log a check-in with only weight and waist, typed in Persian digits with "٫". Both charts get a new point, and the other four don't. Edit and then delete a check-in, and the chart follows. An athlete with one check-in shows a single point, not an error.
+**Checkpoint:** Side by side with athlete's second and third phones at 390×840, the tab and the sheet match them. Log a check-in with only weight and waist, typed in Persian digits with "٫". Both charts get a new point, and the other four don't. Edit and then delete a check-in, and the chart follows. An athlete with one check-in shows a single point, not an error.
 
 **In short:** an athlete's progress is a glance, and logging a check-in takes seconds.
 
@@ -533,13 +532,13 @@ finding each field's last value.
 
 ✅ **Done**
 
-**Description:** The coach's movements and the built-in ones in one alphabetical list, with search and category chips. Built-in movements are read-only ([concept-8-3](../design/concept-8-3-search-movements-sign-in.png), second and third phones). Most movements are created from the builder's search, so this screen is mainly for tidying up.
+**Description:** The coach's movements and the built-in ones in one alphabetical list, with search and category chips. Built-in movements are read-only ([search-movements-sign-in](../design/boards/search-movements-sign-in.png), second and third phones). Most movements are created from the builder's search, so this screen is mainly for tidying up.
 
 **Prompt:**
 ```
 Build the movement library and the movement sheet to match the second and third phones
-of docs/design/concept-8-3-search-movements-sign-in.png. Port the markup and styles from
-docs/design/src/concept-8-3-search-movements-sign-in.html and blush.css.
+of docs/design/boards/search-movements-sign-in.png. Port the markup and styles from
+docs/design/boards/src/search-movements-sign-in.html and blush.css.
 
 - /movements (bottom bar). Header: حرکات and "<n> حرکت شما · <m> پیش‌فرض". GET /movements
   returns the coach's own and the universal ones together, ordered by name. A search box
@@ -557,7 +556,7 @@ docs/design/src/concept-8-3-search-movements-sign-in.html and blush.css.
   query, so it sees the change too.
 ```
 
-**Checkpoint:** Side by side with concept-8-3's second and third phones at 390×840, the list and the sheet match them. A built-in movement opens with no save or delete button. Add a movement with a new category, and its chip appears. Rename it, and the builder's search finds the new name. Delete one that a plan uses, and that plan's day view still shows it.
+**Checkpoint:** Side by side with search-movements-sign-in's second and third phones at 390×840, the list and the sheet match them. A built-in movement opens with no save or delete button. Add a movement with a new category, and its chip appears. Rename it, and the builder's search finds the new name. Delete one that a plan uses, and that plan's day view still shows it.
 
 **In short:** the coach can tidy their exercise list without touching the built-in one.
 
@@ -780,7 +779,7 @@ the prescription text tests.
 
 ⏸ **Deferred** — start when the rule for telling a warm-up or cool-down block apart is decided.
 
-**Description:** Every board shows the opening and closing cardio as cream strips outside the numbering. The rule for spotting them is open ([design/README.md](../design/README.md), "Gaps"): the same bike movement opens and closes a day, so category alone can't tell a warm-up from a cool-down. Position, or a `kind` on `block`, are the candidates. If it's a column, it's a backend task first.
+**Description:** Every board shows the opening and closing cardio as cream strips outside the numbering. The rule for spotting them is open: the same bike movement opens and closes a day, so category alone can't tell a warm-up from a cool-down. Position, or a `kind` on `block`, are the candidates. If it's a column, it's a backend task first.
 
 **Prompt:**
 ```

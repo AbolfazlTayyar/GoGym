@@ -912,18 +912,18 @@ that isn't allowed doesn't get credentialed CORS headers.
 
 ✅ **Done**
 
-**Description:** The profile lists every plan an athlete has had ([concept-8-2-athlete.png](../design/concept-8-2-athlete.png)). `GET /athletes/:id/plans` returns each plan's title, start date and `is_current`, but nothing about its size. So the design shows day letters and a movement count only for the current plan, whose detail it loads anyway, and older plans show just a date. Adding the day labels and a block count to each summary lets every row say "۵ روز · ۴۱ حرکت", and gives the next task the shape it returns.
+**Description:** The profile lists every plan an athlete has had ([athlete.png](../design/boards/athlete.png)). `GET /athletes/:id/plans` returns each plan's title, start date and `is_current`, but nothing about its size. So the design shows day letters and a movement count only for the current plan, whose detail it loads anyway, and older plans show just a date. Adding the day labels and a block count to each summary lets every row say "۵ روز · ۴۱ حرکت", and gives the next task the shape it returns.
 
 **Prompt:**
 ```
 Extend the plan summary returned by GET /api/v1/athletes/:id/plans with what the
-profile's plan list shows (docs/design/concept-8-2-athlete.png):
+profile's plan list shows (docs/design/boards/athlete.png):
 
 - day_labels: the plan's day labels in order_index order, e.g. ["A","B","C","D","E"].
   An empty plan has [], never null.
 - block_count: the number of blocks across all its days. The coach numbers blocks, not
   movements: a superset is one numbered line. Warm-up and cool-down blocks count too
-  until docs/design/README.md's warm-up rule is decided; say so in the swagger
+  until the warm-up rule is decided; say so in the swagger
   description.
 - Load both for all of the athlete's plans in a fixed number of queries (e.g. one for
   the day labels, one grouped count of blocks), not one per plan.
@@ -953,7 +953,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/api/v1/athletes/$ID/p
 
 ✅ **Done** — see [ADR 0032](../adr/0032-current-plans-endpoint.md)
 
-**Description:** Each row on the home screen carries its athlete's current plan: the title under the name, and the day letters as buttons, so a day is one tap from opening the app ([concept-8-1-home-and-plans.png](../design/concept-8-1-home-and-plans.png), [ADR 0029](../adr/0029-blush-theme-day-buttons-home.md)). `GET /athletes` returns no plan. Per athlete, the client would need the plan list and then the plan detail: 40–60 requests for one screen. The athlete module can't add the plan itself, because `internal/plan` already imports `internal/athlete` and the reverse is an import cycle.
+**Description:** Each row on the home screen carries its athlete's current plan: the title under the name, and the day letters as buttons, so a day is one tap from opening the app ([home-and-plans.png](../design/boards/home-and-plans.png), [ADR 0029](../adr/0029-blush-theme-day-buttons-home.md)). `GET /athletes` returns no plan. Per athlete, the client would need the plan list and then the plan detail: 40–60 requests for one screen. The athlete module can't add the plan itself, because `internal/plan` already imports `internal/athlete` and the reverse is an import cycle.
 
 **Prompt:**
 ```
@@ -1002,7 +1002,7 @@ $ curl -s -H "Authorization: Bearer $TOKEN" localhost:8080/api/v1/plans/current
 
 ✅ **Done**
 
-**Description:** The profile's pencil opens the athlete form filled in ([concept-8-2-athlete.png](../design/concept-8-2-athlete.png)), and moving an athlete between private and public is an edit too. `internal/athlete` only has create, list and get. Athletes already have a `deleted_at` column ([ADR 0008](../adr/0008-soft-delete.md)), but no endpoint sets it.
+**Description:** The profile's pencil opens the athlete form filled in ([athlete.png](../design/boards/athlete.png)), and moving an athlete between private and public is an edit too. `internal/athlete` only has create, list and get. Athletes already have a `deleted_at` column ([ADR 0008](../adr/0008-soft-delete.md)), but no endpoint sets it.
 
 **Prompt:**
 ```
@@ -1037,7 +1037,7 @@ a delete the athlete, their plans and their measurements are 404s; both endpoint
 
 ✅ **Done**
 
-**Description:** A plan's title, note and start date are fixed once created, and a plan made by mistake can't be removed. The builder's header shows the title, and the new-plan form pre-fills a title and date the coach may want to fix later ([concept-8-1-home-and-plans.png](../design/concept-8-1-home-and-plans.png)). `internal/plan` only has create, list and get for plans.
+**Description:** A plan's title, note and start date are fixed once created, and a plan made by mistake can't be removed. The builder's header shows the title, and the new-plan form pre-fills a title and date the coach may want to fix later ([home-and-plans.png](../design/boards/home-and-plans.png)). `internal/plan` only has create, list and get for plans.
 
 **Prompt:**
 ```
@@ -1083,7 +1083,7 @@ $ curl -s -X DELETE -H "Authorization: Bearer $TOKEN" localhost:8080/api/v1/plan
 
 ✅ **Done** — see [ADR 0033](../adr/0033-save-day-replaces-blocks.md)
 
-**Description:** The builder edits a whole day and saves it with one "ذخیره" button ([concept-8-1-home-and-plans.png](../design/concept-8-1-home-and-plans.png)). In between, the coach changes sets and reps, deletes lines, moves them up and down, and turns a line into a superset. The API can only add: `POST /days/:id/blocks` and `POST /blocks/:id/movements`, with no edit, delete or reorder. Separate endpoints for each would mean about ten of them, and a save sending one request per change. Replacing the day's blocks in one request is one endpoint and one transaction. It also matches what [er-diagram.md](../er-diagram.md) already says about day, block and block_movement: the builder deletes and recreates them, so they carry no `updated_at`.
+**Description:** The builder edits a whole day and saves it with one "ذخیره" button ([home-and-plans.png](../design/boards/home-and-plans.png)). In between, the coach changes sets and reps, deletes lines, moves them up and down, and turns a line into a superset. The API can only add: `POST /days/:id/blocks` and `POST /blocks/:id/movements`, with no edit, delete or reorder. Separate endpoints for each would mean about ten of them, and a save sending one request per change. Replacing the day's blocks in one request is one endpoint and one transaction. It also matches what [er-diagram.md](../er-diagram.md) already says about day, block and block_movement: the builder deletes and recreates them, so they carry no `updated_at`.
 
 **Prompt:**
 ```
@@ -1155,7 +1155,7 @@ $ curl -s -X PUT ... /days/$DAY_ID/blocks -d '[{"sets":3,"movements":[{"movement
 
 ✅ **Done**
 
-**Description:** Most of her plans start from one she has already written, and rewriting them from scratch is one of the two slow parts of plan writing ([stakeholder-brief.md](../stakeholder-brief.md) §3). The new-plan screen offers three starts: a copy of this athlete's last plan (the suggested one), a copy of another athlete's plan, or an empty plan ([concept-8-1-home-and-plans.png](../design/concept-8-1-home-and-plans.png)). All three create a plan, so the copy is an optional field on `POST /plans`, not a second endpoint.
+**Description:** Most of her plans start from one she has already written, and rewriting them from scratch is one of the two slow parts of plan writing ([stakeholder-brief.md](../stakeholder-brief.md) §3). The new-plan screen offers three starts: a copy of this athlete's last plan (the suggested one), a copy of another athlete's plan, or an empty plan ([home-and-plans.png](../design/boards/home-and-plans.png)). All three create a plan, so the copy is an optional field on `POST /plans`, not a second endpoint.
 
 **Prompt:**
 ```
@@ -1179,7 +1179,7 @@ Let POST /api/v1/plans create a plan as a copy of an existing one.
 - The response stays what POST /plans returns today; the builder loads GET /plans/:id
   next.
 - Remember where a copy came from. The builder's header says "کپی از <source title>"
-  (docs/design/concept-8-1-home-and-plans.png, fourth phone), and which plan a copy came
+  (docs/design/boards/home-and-plans.png, fourth phone), and which plan a copy came
   from can't be worked out later. Add a migration with a nullable plan.source_plan_id
   UUID REFERENCES plan(id) ON DELETE SET NULL, set only on a copy. GET /plans/:id
   returns source_plan_id and source_plan_title, both null for a plan that isn't a copy

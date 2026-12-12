@@ -41,7 +41,7 @@ const presetLabel = (p: (typeof presets)[number]) =>
 
 // A line opened in place: everything is a tap (type, +/-, presets, superset, move, delete), and a weight can
 // also be typed, since 40 kg is too many taps.
-// Rest is hidden: her plans never prescribe it (docs/design/README.md).
+// Rest is hidden: her plans never prescribe it.
 export function OpenLine(props: OpenLineProps) {
   const { ref, index, block, isFirst, isLast, joining, dispatch, onClose, onJoin, error } = props;
   const superset = block.movements.length > 1;

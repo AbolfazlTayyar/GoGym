@@ -29,7 +29,7 @@
   color: #fff;
 }
 
-/* As a form field (concept-8-2's athlete form): under its label, taller, with the field shadow. */
+/* As a form field (athlete's athlete form): under its label, taller, with the field shadow. */
 .field {
   margin-top: 5px;
   box-shadow: var(--soft);

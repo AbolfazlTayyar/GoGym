@@ -7,7 +7,7 @@
 ## Context and Problem Statement
 
 The frontend needs one design direction before its screens are built.
-[design/archive/](../design/archive/README.md) holds seven concepts drawn from the [stakeholder brief](../stakeholder-brief.md) and two of the
+[design/boards/](../design/boards/) holds seven concepts drawn from the [stakeholder brief](../stakeholder-brief.md) and two of the
 coach's real plans. [spec.md](../spec.md) asked for a dark/neutral, high-contrast theme for gym
 lighting. The brief left the theme open.
 

@@ -1,4 +1,4 @@
-// The measurement chart's geometry, from the board's SVG (docs/design/src/concept-8-2-athlete.html).
+// The measurement chart's geometry, from the board's SVG (docs/design/boards/src/athlete.html).
 
 // Time runs right to left, like the text and the board. The design README asks to check this with the
 // coach; flipping it is this one constant.

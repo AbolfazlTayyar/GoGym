@@ -5,7 +5,7 @@ import { DumbbellIcon, UsersIcon } from "./icons";
 const itemClass = ({ isActive }: { isActive: boolean }) =>
   isActive ? `${s.item} ${s.on}` : s.item;
 
-// The app's only two top-level pages (docs/design/README.md, "How they connect").
+// The app's only two top-level pages.
 export function BottomNav() {
   return (
     <nav className={s.nav}>
