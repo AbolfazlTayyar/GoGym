@@ -41,6 +41,12 @@ What the home takes from concept 2, adapted to the blush look:
 - **Letters keep their columns.** A four-day plan leaves E's place empty. A row with no plan gets the
   yellow "بدون برنامه" pill and a "برنامه جدید" button where the letters go.
 
+## Palettes
+
+Five colorways of concept 8 · 1 in [palettes/](palettes/), from [src/palettes.css](src/palettes.css), for choosing a
+palette. The app uses Ocean steel ([ADR 0044](../adr/0044-ocean-steel-palette.md)); the concept 8
+boards above still show the original blush pink.
+
 ## What her plans showed
 
 Two consecutive monthly plans for the same athlete, made in Canva:

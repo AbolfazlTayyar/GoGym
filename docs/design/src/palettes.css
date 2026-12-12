@@ -1,0 +1,49 @@
+/* Palette variants of board 8.1: each overrides blush.css's variables, nothing else. Consultation boards, not app styling. */
+.sw { display: flex; gap: 10px; margin-top: 16px; align-items: center; }
+.sw i { width: 64px; height: 64px; border-radius: 14px; border: 1px solid rgba(0,0,0,0.08); display: flex; align-items: flex-end; padding: 5px 6px; font: 600 10px 'Inter', sans-serif; font-style: normal; }
+.sw span { font: 600 13px 'Inter', sans-serif; color: #55565B; margin-left: 8px; }
+.p-ocean .screen {
+  --pink: #0077B6; --pinkText: #005F92; --rose: #00A6D6; --blush: #E6F5FB; --blush2: #CAF0F8; --petal: #90E0EF; --cream: #F1F4F6;
+  --ink: #0B1F33; --dim: #607A8F; --faint: #A3B8C7; --line: #DDEEF5;
+  --glow: 0 8px 20px rgba(0,119,182,0.28); --soft: 0 6px 18px rgba(0,119,182,0.07);
+  background: radial-gradient(circle at 10% 3%, rgba(255,255,255,0.75), rgba(255,255,255,0) 110px), linear-gradient(180deg, #A8DDF0 0, #B8E4F3 120px, #E4F5FB 300px, #F6FBFD 420px);
+}
+.p-ocean .nav { box-shadow: 0 10px 30px rgba(0,119,182,0.12); }
+.p-ocean .ch.on { box-shadow: 0 10px 26px rgba(0,119,182,0.16); }
+.p-ocean .cardio { color: #667785; }
+.p-terracotta .screen {
+  --pink: #E76F51; --pinkText: #BC4527; --rose: #F4A261; --blush: #FDF0EA; --blush2: #FBE3D8; --petal: #F6C9B5; --cream: #F6F1EA;
+  --ink: #2A2220; --dim: #8C7A72; --faint: #BFB0A8; --line: #F4E6DE;
+  --glow: 0 8px 20px rgba(231,111,81,0.28); --soft: 0 6px 18px rgba(231,111,81,0.07);
+  background: radial-gradient(circle at 10% 3%, rgba(255,255,255,0.75), rgba(255,255,255,0) 110px), linear-gradient(180deg, #F8CDBB 0, #FAD6C6 120px, #FEF1EA 300px, #FFF9F6 420px);
+}
+.p-terracotta .nav { box-shadow: 0 10px 30px rgba(231,111,81,0.12); }
+.p-terracotta .ch.on { box-shadow: 0 10px 26px rgba(231,111,81,0.16); }
+.p-terracotta .cardio { color: #8A7666; }
+.p-graphite .screen {
+  --pink: #1F2937; --pinkText: #1F2937; --rose: #6B7280; --blush: #F1F2F4; --blush2: #E5E7EB; --petal: #CDD1D8; --cream: #F4F4F2;
+  --ink: #111827; --dim: #6B7280; --faint: #A4A9B2; --line: #E8EAED;
+  --glow: 0 8px 20px rgba(31,41,55,0.28); --soft: 0 6px 18px rgba(31,41,55,0.07);
+  background: radial-gradient(circle at 10% 3%, rgba(255,255,255,0.75), rgba(255,255,255,0) 110px), linear-gradient(180deg, #D9DCE1 0, #E2E4E8 120px, #F2F3F5 300px, #FAFAFB 420px);
+}
+.p-graphite .nav { box-shadow: 0 10px 30px rgba(31,41,55,0.12); }
+.p-graphite .ch.on { box-shadow: 0 10px 26px rgba(31,41,55,0.16); }
+.p-graphite .cardio { color: #767A82; }
+.p-navy .screen {
+  --pink: #3D5A80; --pinkText: #3D5A80; --rose: #6B8CB5; --blush: #EAF0F7; --blush2: #DCE6F1; --petal: #B9CCE0; --cream: #F3F0EB;
+  --ink: #1E2A3A; --dim: #6B7A8F; --faint: #A9B4C3; --line: #E4EAF1;
+  --glow: 0 8px 20px rgba(61,90,128,0.28); --soft: 0 6px 18px rgba(61,90,128,0.07);
+  background: radial-gradient(circle at 10% 3%, rgba(255,255,255,0.75), rgba(255,255,255,0) 110px), linear-gradient(180deg, #C3D3E6 0, #CCDAEA 120px, #E9F0F7 300px, #F7FAFC 420px);
+}
+.p-navy .nav { box-shadow: 0 10px 30px rgba(61,90,128,0.12); }
+.p-navy .ch.on { box-shadow: 0 10px 26px rgba(61,90,128,0.16); }
+.p-navy .cardio { color: #7A7468; }
+.p-steel .screen {
+  --pink: #0077B6; --pinkText: #005F92; --rose: #00A6D6; --blush: #EAF0F5; --blush2: #D6E0EA; --petal: #9FB3C8; --cream: #F1F3F5;
+  --ink: #0F1B2A; --dim: #5F7185; --faint: #A0AEBD; --line: #E0E7EE;
+  --glow: 0 8px 20px rgba(0,119,182,0.28); --soft: 0 6px 18px rgba(0,119,182,0.07);
+  background: radial-gradient(circle at 10% 3%, rgba(255,255,255,0.75), rgba(255,255,255,0) 110px), linear-gradient(180deg, #B4C6D8 0, #C0D0E0 120px, #E6EDF4 300px, #F6F8FB 420px);
+}
+.p-steel .nav { box-shadow: 0 10px 30px rgba(0,119,182,0.12); }
+.p-steel .ch.on { box-shadow: 0 10px 26px rgba(0,119,182,0.16); }
+.p-steel .cardio { color: #667785; }
