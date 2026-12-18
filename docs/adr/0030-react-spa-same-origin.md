@@ -17,7 +17,7 @@ Offline use, SEO and more coaches aren't needed yet, but may be soon.
 - Mobile first: the coach does everything on a phone, building whole plans included
   ([stakeholder brief](../stakeholder-brief.md) §2).
 - The builder edits a whole day in the browser before one save: steppers, presets, supersets,
-  reordering and movement search ([home-and-plans](../design/boards/home-and-plans.png)).
+  reordering and movement search ([home-and-plans](../design/boards/app-screens/home-and-plans.png)).
 - The `/api/v1` JSON API, with its envelope and Swagger docs, already exists.
 - Persian RTL, Jalali dates and Persian digits, and one measurement chart.
 - A PWA on one phone, online only today. Reading plans offline may be wanted later.

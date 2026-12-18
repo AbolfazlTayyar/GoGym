@@ -4,7 +4,7 @@ The React app in `web/`, from scaffolding to every v1 screen and serving it from
 
 Several screens need a backend task from Phase 2 of [backend.md](backend.md) first; each task's status line names it.
 
-> **The boards are the spec for how the app looks.** The app looks like [home-and-plans](../design/boards/home-and-plans.png), [athlete](../design/boards/athlete.png) and [search-movements-sign-in](../design/boards/search-movements-sign-in.png). Each board is HTML in [design/boards/src/](../design/boards/src/), with the shared `blush.css` and the SVG icons in `data.js` in [design/src/](../design/src/). Screens are built by porting that markup, CSS and those icons, not by drawing them again from the PNG. Every screen's checkpoint is a side-by-side check at 390×840, the boards' screen size: same layout, colors, fonts, spacing and icons. The only differences allowed are listed below.
+> **The boards are the spec for how the app looks.** The app looks like [home-and-plans](../design/boards/app-screens/home-and-plans.png), [athlete](../design/boards/app-screens/athlete.png) and [search-movements-sign-in](../design/boards/app-screens/search-movements-sign-in.png). Each board is HTML in [design/boards/app-screens/src/](../design/boards/app-screens/src/), with the shared `blush.css` and the SVG icons in `data.js` in [design/src/](../design/src/). Screens are built by porting that markup, CSS and those icons, not by drawing them again from the PNG. Every screen's checkpoint is a side-by-side check at 390×840, the boards' screen size: same layout, colors, fonts, spacing and icons. The only differences allowed are listed below.
 
 **Where the app differs from the boards, on purpose:**
 
@@ -226,13 +226,13 @@ Asia/Tehran; a date's weekday, counted from Saturday.
 
 ✅ **Done**
 
-**Description:** The one screen before home: mobile and password ([search-movements-sign-in](../design/boards/search-movements-sign-in.png), fourth phone). There's no signup, since coach accounts are made with `coachctl`. The coach stays signed in, and signing out is the one item in a small sheet behind the home greeting.
+**Description:** The one screen before home: mobile and password ([search-movements-sign-in](../design/boards/app-screens/search-movements-sign-in.png), fourth phone). There's no signup, since coach accounts are made with `coachctl`. The coach stays signed in, and signing out is the one item in a small sheet behind the home greeting.
 
 **Prompt:**
 ```
 Build sign-in and sign-out, and the bottom sheet later screens reuse. Sign-in matches
-the fourth phone of docs/design/boards/search-movements-sign-in.png: port its markup
-and styles from docs/design/boards/src/search-movements-sign-in.html and blush.css.
+the fourth phone of docs/design/boards/app-screens/search-movements-sign-in.png: port its markup
+and styles from docs/design/boards/app-screens/src/search-movements-sign-in.html and blush.css.
 The sheet copies the measurement sheet on athlete's third phone.
 
 - /login: the logo, mobile and password with the eye toggle, and the pink ورود button.
@@ -266,13 +266,13 @@ Ordered so the plan builder can be tried with a real plan on a phone as early as
 
 ✅ **Done**
 
-**Description:** The screen the app opens on, and the most-used one: every private athlete with their current plan's day letters, so the day an athlete names is one tap away ([home-and-plans](../design/boards/home-and-plans.png), first phone). Typing in search finds private and public athletes together ([search-movements-sign-in](../design/boards/search-movements-sign-in.png), first phone).
+**Description:** The screen the app opens on, and the most-used one: every private athlete with their current plan's day letters, so the day an athlete names is one tap away ([home-and-plans](../design/boards/app-screens/home-and-plans.png), first phone). Typing in search finds private and public athletes together ([search-movements-sign-in](../design/boards/app-screens/search-movements-sign-in.png), first phone).
 
 **Prompt:**
 ```
-Build home to match the first phone of docs/design/boards/home-and-plans.png, and
+Build home to match the first phone of docs/design/boards/app-screens/home-and-plans.png, and
 search to match the first phone of search-movements-sign-in.png. Port the
-markup and styles from those boards' HTML in docs/design/boards/src/ and docs/design/src/blush.css. Home takes
+markup and styles from those boards' HTML in docs/design/boards/app-screens/src/ and docs/design/src/blush.css. Home takes
 two requests: GET /api/v1/athletes?limit=100 (the default is 20 and
 the coach has 20-30 athletes; 100 is the max, docs/adr/0014) and GET /api/v1/plans/current,
 matched by athlete_id. Never one request per athlete.
@@ -309,13 +309,13 @@ empty.
 
 ✅ **Done**
 
-**Description:** One form for a new athlete and for editing one ([athlete](../design/boards/athlete.png), fourth phone). Name, surname and mobile are required. Everything else is optional, and type and level are buttons, so the only typing is names, phone, goal, height and injuries.
+**Description:** One form for a new athlete and for editing one ([athlete](../design/boards/app-screens/athlete.png), fourth phone). Name, surname and mobile are required. Everything else is optional, and type and level are buttons, so the only typing is names, phone, goal, height and injuries.
 
 **Prompt:**
 ```
 Build the athlete form, one component for new and edit, to match the fourth phone of
-docs/design/boards/athlete.png. Port the markup and styles from
-docs/design/boards/src/athlete.html and blush.css.
+docs/design/boards/app-screens/athlete.png. Port the markup and styles from
+docs/design/boards/app-screens/src/athlete.html and blush.css.
 
 - /athletes/new?type=private|public and /athletes/:id/edit. First name, last name and
   mobile are required. Type is two buttons, level three (the API's beginner, intermediate,
@@ -342,12 +342,12 @@ mobile and height are sent as Latin.
 
 ✅ **Done**
 
-**Description:** One day of a plan as one white sheet: numbered lines, the prescription under each in the coach's own wording, supersets as one line with a pink edge ([home-and-plans](../design/boards/home-and-plans.png), second phone). The coach reads it mid-session, and public athletes get it as a screenshot, so one day must fit one screen.
+**Description:** One day of a plan as one white sheet: numbered lines, the prescription under each in the coach's own wording, supersets as one line with a pink edge ([home-and-plans](../design/boards/app-screens/home-and-plans.png), second phone). The coach reads it mid-session, and public athletes get it as a screenshot, so one day must fit one screen.
 
 **Prompt:**
 ```
-Build the day view to match the second phone of docs/design/boards/home-and-plans.png.
-Port the markup and styles from docs/design/boards/src/home-and-plans.html and
+Build the day view to match the second phone of docs/design/boards/app-screens/home-and-plans.png.
+Port the markup and styles from docs/design/boards/app-screens/src/home-and-plans.html and
 blush.css.
 
 - /plans/:planId?day=<label>, opening on the first day when day is missing or unknown.
@@ -377,13 +377,13 @@ Unit test the prescription text: reps, seconds, minutes, load, and a three-movem
 
 ✅ **Done**
 
-**Description:** Most plans are close to one the coach already wrote, so a new plan starts by choosing where it starts from: this athlete's last plan (suggested), another athlete's plan, or nothing ([home-and-plans](../design/boards/home-and-plans.png), third phone).
+**Description:** Most plans are close to one the coach already wrote, so a new plan starts by choosing where it starts from: this athlete's last plan (suggested), another athlete's plan, or nothing ([home-and-plans](../design/boards/app-screens/home-and-plans.png), third phone).
 
 **Prompt:**
 ```
 Build the new-plan screen to match the third phone of
-docs/design/boards/home-and-plans.png. Port the markup and styles from
-docs/design/boards/src/home-and-plans.html and blush.css.
+docs/design/boards/app-screens/home-and-plans.png. Port the markup and styles from
+docs/design/boards/app-screens/src/home-and-plans.html and blush.css.
 
 - /athletes/:id/plans/new, opened from the profile's "+ برنامه جدید" and home's no-plan
   button. Three choices:
@@ -411,12 +411,12 @@ docs/design/boards/src/home-and-plans.html and blush.css.
 
 ✅ **Done**
 
-**Description:** The day view's sheet, editable, saved in one request ([home-and-plans](../design/boards/home-and-plans.png), fourth phone). This screen decides the coach's first day with the app: 20–30 notebook plans typed in back to back, each in under 15 minutes, on a phone ([stakeholder-brief.md](../stakeholder-brief.md) §3–5).
+**Description:** The day view's sheet, editable, saved in one request ([home-and-plans](../design/boards/app-screens/home-and-plans.png), fourth phone). This screen decides the coach's first day with the app: 20–30 notebook plans typed in back to back, each in under 15 minutes, on a phone ([stakeholder-brief.md](../stakeholder-brief.md) §3–5).
 
 **Prompt:**
 ```
-Build the builder to match the fourth phone of docs/design/boards/home-and-plans.png.
-Port the markup and styles from docs/design/boards/src/home-and-plans.html and
+Build the builder to match the fourth phone of docs/design/boards/app-screens/home-and-plans.png.
+Port the markup and styles from docs/design/boards/app-screens/src/home-and-plans.html and
 blush.css, and the presets from PRESETS in data.js. The day being edited is a draft held in the browser: a reducer over
 plain block and movement objects, with a pure function for every edit (add a line, set
 reps or seconds, set sets, make or break a superset, move up or down, delete). ذخیره sends
@@ -459,13 +459,13 @@ body.
 
 ✅ **Done**
 
-**Description:** Everything about one athlete except the plan itself: who they are, what to check before writing a plan (level, height, goal, injuries), and every plan they've had ([athlete](../design/boards/athlete.png), first phone).
+**Description:** Everything about one athlete except the plan itself: who they are, what to check before writing a plan (level, height, goal, injuries), and every plan they've had ([athlete](../design/boards/app-screens/athlete.png), first phone).
 
 **Prompt:**
 ```
 Build the athlete profile and its plans tab to match the first phone of
-docs/design/boards/athlete.png. Port the markup and styles from
-docs/design/boards/src/athlete.html and blush.css.
+docs/design/boards/app-screens/athlete.png. Port the markup and styles from
+docs/design/boards/app-screens/src/athlete.html and blush.css.
 
 - /athletes/:id. Header: the name, the phone as a tel: link, the pencil (athlete form) and
   back. A card with type, level, height and goal chips, and the injuries in the yellow
@@ -493,13 +493,13 @@ docs/design/boards/src/athlete.html and blush.css.
 
 ✅ **Done**
 
-**Description:** One measurement at a time as a trend line, the history newest first, and a sheet to log or fix a check-in, which shows each field's last value while the coach types ([athlete](../design/boards/athlete.png), second and third phones).
+**Description:** One measurement at a time as a trend line, the history newest first, and a sheet to log or fix a check-in, which shows each field's last value while the coach types ([athlete](../design/boards/app-screens/athlete.png), second and third phones).
 
 **Prompt:**
 ```
 Build the measurements tab, its chart and the measurement sheet to match the second and
-third phones of docs/design/boards/athlete.png. Port the markup and styles from
-docs/design/boards/src/athlete.html and blush.css, the chart's SVG included.
+third phones of docs/design/boards/app-screens/athlete.png. Port the markup and styles from
+docs/design/boards/app-screens/src/athlete.html and blush.css, the chart's SVG included.
 
 - GET /api/v1/athletes/:id/measurements. Chips for وزن, سینه, کمر, بازو, ران, باسن
   (weight, chest, waist, arm, thigh, hip), weight first. For the chosen one: the latest
@@ -532,13 +532,13 @@ finding each field's last value.
 
 ✅ **Done**
 
-**Description:** The coach's movements and the built-in ones in one alphabetical list, with search and category chips. Built-in movements are read-only ([search-movements-sign-in](../design/boards/search-movements-sign-in.png), second and third phones). Most movements are created from the builder's search, so this screen is mainly for tidying up.
+**Description:** The coach's movements and the built-in ones in one alphabetical list, with search and category chips. Built-in movements are read-only ([search-movements-sign-in](../design/boards/app-screens/search-movements-sign-in.png), second and third phones). Most movements are created from the builder's search, so this screen is mainly for tidying up.
 
 **Prompt:**
 ```
 Build the movement library and the movement sheet to match the second and third phones
-of docs/design/boards/search-movements-sign-in.png. Port the markup and styles from
-docs/design/boards/src/search-movements-sign-in.html and blush.css.
+of docs/design/boards/app-screens/search-movements-sign-in.png. Port the markup and styles from
+docs/design/boards/app-screens/src/search-movements-sign-in.html and blush.css.
 
 - /movements (bottom bar). Header: حرکات and "<n> حرکت شما · <m> پیش‌فرض". GET /movements
   returns the coach's own and the universal ones together, ordered by name. A search box
