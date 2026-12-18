@@ -231,7 +231,11 @@ export function HomePage() {
       )}
       {body}
       {visit.toast}
-      <SignOutSheet open={account.open} onClose={account.close} />
+      <SignOutSheet
+        open={account.open}
+        onClose={account.close}
+        onPasswordChanged={() => visit.show("رمز عبور تغییر کرد.")}
+      />
       {deleting && (
         <DeleteAthleteSheet
           key={deleting.id}
@@ -274,6 +278,7 @@ function useVisitTap() {
 
   return {
     toast,
+    show,
     pending: add.isPending || undo.isPending,
     tap: (planId: string) => add.mutate({ planId, date: todayISO() }),
   };

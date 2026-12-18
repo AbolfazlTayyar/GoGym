@@ -144,5 +144,7 @@ can't pick its own bucket — see [0024](adr/0024-trusted-proxies-explicit.md).
 
 There is no signup endpoint. Coach accounts are created, and passwords reset, with
 `cmd/coachctl`, which goes through the same `coach.Service` and is built into the image
-(`docker compose exec api coachctl ...`). It reads the password from stdin. Self-service
+(`docker compose exec api coachctl ...`). It reads the password from stdin. A signed-in coach
+changes their own password with `PUT /api/v1/coaches/me/password`, rate-limited per coach; it
+leaves other sessions signed in, and a forgotten password still needs `coachctl`. Self-service
 signup returns when a second coach needs it — see [0025](adr/0025-coach-accounts-by-cli.md).

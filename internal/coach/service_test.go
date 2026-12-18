@@ -2,9 +2,11 @@ package coach
 
 import (
 	"context"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -33,6 +35,16 @@ func TestCreate_RejectsInvalidInput(t *testing.T) {
 func TestResetPassword_RejectsShortPassword(t *testing.T) {
 	err := newValidationTestService().ResetPassword(context.Background(), "09372144430", "short")
 	assert.ErrorIs(t, err, ErrPasswordTooShort)
+}
+
+func TestChangePassword_RejectsBadNewPassword(t *testing.T) {
+	svc := newValidationTestService()
+
+	err := svc.ChangePassword(context.Background(), uuid.New(), "old-password", "short")
+	assert.ErrorIs(t, err, ErrPasswordTooShort)
+
+	err = svc.ChangePassword(context.Background(), uuid.New(), "old-password", strings.Repeat("a", maxPasswordBytes+1))
+	assert.ErrorIs(t, err, ErrPasswordTooLong)
 }
 
 func TestNewPasswordHash_CountsCharactersNotBytes(t *testing.T) {

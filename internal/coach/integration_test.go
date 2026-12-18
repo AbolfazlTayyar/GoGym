@@ -327,3 +327,35 @@ func TestAuthRateLimit_Envelope(t *testing.T) {
 
 	decodeError(t, rec, http.StatusTooManyRequests, httpx.CodeRateLimited)
 }
+
+func TestChangePassword(t *testing.T) {
+	router, svc := newTestRouter(t)
+
+	const phone, oldPassword, newPassword = "09372144430", "old-password", "new-password"
+	_, err := svc.Create(context.Background(), coach.CreateInput{FirstName: "Ada", LastName: "Lovelace", Phone: phone, Password: oldPassword})
+	require.NoError(t, err)
+
+	token, err := svc.Login(context.Background(), phone, oldPassword)
+	require.NoError(t, err)
+
+	change := func(current string) *httptest.ResponseRecorder {
+		body := `{"current_password":"` + current + `","new_password":"` + newPassword + `"}`
+		req := httptest.NewRequest(http.MethodPut, "/api/v1/coaches/me/password", bytes.NewReader([]byte(body)))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Authorization", "Bearer "+token)
+		rec := httptest.NewRecorder()
+		router.ServeHTTP(rec, req)
+		return rec
+	}
+
+	errBody := decodeError(t, change("wrong-password"), http.StatusBadRequest, httpx.CodeValidationFailed)
+	assert.Equal(t, map[string]string{"current_password": "is incorrect"}, errBody.Fields)
+
+	rec := change(oldPassword)
+	require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
+
+	_, err = svc.Login(context.Background(), phone, oldPassword)
+	assert.ErrorIs(t, err, coach.ErrInvalidCredentials)
+	_, err = svc.Login(context.Background(), phone, newPassword)
+	assert.NoError(t, err)
+}

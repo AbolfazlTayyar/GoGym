@@ -9,4 +9,5 @@ func RegisterRoutes(v1 *gin.RouterGroup, protected *gin.RouterGroup, h *Handler)
 	auth.POST("/logout", h.Logout)
 
 	protected.GET("/coaches/me", h.Me)
+	protected.PUT("/coaches/me/password", h.ChangePassword)
 }

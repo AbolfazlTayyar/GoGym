@@ -7,6 +7,12 @@ import type { Coach } from "./types";
 export const login = (phone: string, password: string) =>
   api.post<null>(loginPath, { phone, password });
 
+export const changePassword = (currentPassword: string, newPassword: string) =>
+  api.put<null>("/coaches/me/password", {
+    current_password: currentPassword,
+    new_password: newPassword,
+  });
+
 export const logout = () => api.post<null>("/auth/logout");
 
 export const getMe = () => api.get<Coach>("/coaches/me");

@@ -13,12 +13,17 @@ import (
 
 const minPasswordLength = 8
 
+// maxPasswordBytes is bcrypt's input limit.
+const maxPasswordBytes = 72
+
 // ErrInvalidCredentials covers both an unknown phone and a wrong password, so callers can't leak which.
 var ErrInvalidCredentials = errors.New("coach: invalid credentials")
 
 var (
 	ErrInvalidPhone     = errors.New("coach: phone " + validate.MsgIranMobile)
 	ErrPasswordTooShort = fmt.Errorf("coach: password must be at least %d characters", minPasswordLength)
+	ErrPasswordTooLong  = fmt.Errorf("coach: password must be at most %d bytes", maxPasswordBytes)
+	ErrWrongPassword    = errors.New("coach: current password is wrong")
 )
 
 type CreateInput struct {
@@ -77,6 +82,25 @@ func (s *Service) ResetPassword(ctx context.Context, phone, password string) err
 	return s.repo.UpdatePasswordHash(ctx, phone, hash)
 }
 
+// ChangePassword leaves other sessions signed in, like ResetPassword.
+func (s *Service) ChangePassword(ctx context.Context, id uuid.UUID, current, password string) error {
+	hash, err := newPasswordHash(password)
+	if err != nil {
+		return err
+	}
+
+	c, err := s.repo.FindByID(ctx, id)
+	if err != nil {
+		return err
+	}
+
+	if !verifyPassword(c.PasswordHash, current) {
+		return ErrWrongPassword
+	}
+
+	return s.repo.UpdatePasswordHashByID(ctx, id, hash)
+}
+
 func (s *Service) Login(ctx context.Context, phone, password string) (string, error) {
 	c, err := s.repo.FindByPhone(ctx, phone)
 	if err != nil {
@@ -113,6 +137,9 @@ func newPasswordHash(password string) (string, error) {
 	// Counts characters, not bytes, so the rule reads the same for a Persian password.
 	if utf8.RuneCountInString(password) < minPasswordLength {
 		return "", ErrPasswordTooShort
+	}
+	if len(password) > maxPasswordBytes {
+		return "", ErrPasswordTooLong
 	}
 	return hashPassword(password)
 }

@@ -7,7 +7,8 @@ import { ApiError, fieldErrors } from "../api/client";
 import { queryKeys } from "../api/keys";
 import { nextParam, safeNext } from "../api/session";
 import { BigButton } from "../components/BigButton";
-import { DumbbellIcon, EyeIcon, EyeOffIcon } from "../components/icons";
+import { DumbbellIcon } from "../components/icons";
+import { PasswordField } from "../components/PasswordField";
 import { Screen } from "../components/Screen";
 import { TextField } from "../components/TextField";
 import { limitPhoneInput, toLatinDigits } from "../lib/digits";
@@ -59,7 +60,6 @@ function LoginForm() {
   const queryClient = useQueryClient();
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   // Caught here so the message can name the field, which the API's "is required" can't.
   const [emptyErrors, setEmptyErrors] = useState<Record<string, string>>({});
 
@@ -104,25 +104,12 @@ function LoginForm() {
             onChange={(e) => setPhone(limitPhoneInput(e.target.value))}
             error={errors.phone}
           />
-          <TextField
+          <PasswordField
             label="رمز عبور"
-            type={showPassword ? "text" : "password"}
             autoComplete="current-password"
-            ltr
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             error={errors.password}
-            trailing={
-              <button
-                type="button"
-                className={s.eye}
-                aria-label={showPassword ? "پنهان کردن رمز" : "نمایش رمز"}
-                aria-pressed={showPassword}
-                onClick={() => setShowPassword(!showPassword)}
-              >
-                {showPassword ? <EyeOffIcon /> : <EyeIcon />}
-              </button>
-            }
           />
         </div>
         {formError && (

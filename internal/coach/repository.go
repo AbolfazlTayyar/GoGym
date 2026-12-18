@@ -64,3 +64,14 @@ func (r *Repository) UpdatePasswordHash(ctx context.Context, phone, hash string)
 	}
 	return nil
 }
+
+func (r *Repository) UpdatePasswordHashByID(ctx context.Context, id uuid.UUID, hash string) error {
+	result := r.db.WithContext(ctx).Model(&Coach{}).Where("id = ?", id).Update("password_hash", hash)
+	if result.Error != nil {
+		return fmt.Errorf("coach: failed to update password: %w", result.Error)
+	}
+	if result.RowsAffected == 0 {
+		return ErrNotFound
+	}
+	return nil
+}

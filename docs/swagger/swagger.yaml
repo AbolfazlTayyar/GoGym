@@ -225,6 +225,18 @@ definitions:
         example: 42
         type: integer
     type: object
+  internal_coach.changePasswordRequest:
+    properties:
+      current_password:
+        example: correct-horse-battery-staple
+        type: string
+      new_password:
+        example: a-new-passphrase
+        type: string
+    required:
+    - current_password
+    - new_password
+    type: object
   internal_coach.coachResponse:
     properties:
       first_name:
@@ -1369,6 +1381,53 @@ paths:
       security:
       - BearerAuth: []
       summary: Get the authenticated coach
+      tags:
+      - auth
+  /api/v1/coaches/me/password:
+    put:
+      consumes:
+      - application/json
+      description: Checks current_password, then stores new_password (at least 8 characters,
+        at most 72 bytes). A wrong current password is a 400 on that field, not a
+        401, which clients read as an expired session. Sessions already signed in
+        stay valid until their tokens expire.
+      parameters:
+      - description: Current and new password
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/internal_coach.changePasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_AbolfazlTayyar_gogym_internal_platform_httpx.NoContentEnvelope'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_AbolfazlTayyar_gogym_internal_platform_httpx.ValidationErrorEnvelope'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_AbolfazlTayyar_gogym_internal_platform_httpx.UnauthorizedEnvelope'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/github_com_AbolfazlTayyar_gogym_internal_platform_httpx.NotFoundEnvelope'
+        "429":
+          description: Too Many Requests
+          schema:
+            $ref: '#/definitions/github_com_AbolfazlTayyar_gogym_internal_platform_httpx.RateLimitedEnvelope'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_AbolfazlTayyar_gogym_internal_platform_httpx.InternalErrorEnvelope'
+      security:
+      - BearerAuth: []
+      summary: Change the coach's password
       tags:
       - auth
   /api/v1/days/{id}:

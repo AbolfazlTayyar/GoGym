@@ -6,9 +6,18 @@ import { guideState } from "../guide/state";
 import { toPersianDigits } from "../lib/digits";
 import { BigButton } from "./BigButton";
 import { BottomSheet } from "./BottomSheet";
+import { ChangePasswordSheet } from "./ChangePasswordSheet";
 import s from "./SignOutSheet.module.css";
+import { useSheet } from "./useSheet";
 
-export function SignOutSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+type SignOutSheetProps = {
+  open: boolean;
+  onClose: () => void;
+  onPasswordChanged: () => void;
+};
+
+export function SignOutSheet({ open, onClose, onPasswordChanged }: SignOutSheetProps) {
+  const password = useSheet("change-password");
   const coach = useCoach();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
@@ -31,22 +40,40 @@ export function SignOutSheet({ open, onClose }: { open: boolean; onClose: () => 
 
   const name = coach.data ? `${coach.data.first_name} ${coach.data.last_name}` : "حساب";
 
+  // The password sheet and this one under it: two history entries. Both close, so the toast shows.
+  const passwordChanged = () => {
+    navigate(-2);
+    onPasswordChanged();
+  };
+
   return (
-    <BottomSheet open={open} onClose={onClose} title={name}>
-      {coach.data && <p className={s.phone}>{toPersianDigits(coach.data.phone)}</p>}
-      <div className={s.guide}>
-        <BigButton outline onClick={showGuide}>
-          راهنمای برنامه
+    <>
+      <BottomSheet open={open} onClose={onClose} title={name}>
+        {coach.data && <p className={s.phone}>{toPersianDigits(coach.data.phone)}</p>}
+        <div className={s.item}>
+          <BigButton outline onClick={showGuide}>
+            راهنمای برنامه
+          </BigButton>
+        </div>
+        <div className={s.item}>
+          <BigButton outline onClick={password.show}>
+            تغییر رمز عبور
+          </BigButton>
+        </div>
+        <BigButton outline onClick={() => signOut.mutate()} disabled={signOut.isPending}>
+          خروج از حساب
         </BigButton>
-      </div>
-      <BigButton outline onClick={() => signOut.mutate()} disabled={signOut.isPending}>
-        خروج از حساب
-      </BigButton>
-      {signOut.isError && (
-        <p className={s.error} role="alert">
-          {signOut.error.message}
-        </p>
-      )}
-    </BottomSheet>
+        {signOut.isError && (
+          <p className={s.error} role="alert">
+            {signOut.error.message}
+          </p>
+        )}
+      </BottomSheet>
+      <ChangePasswordSheet
+        open={password.open}
+        onClose={password.close}
+        onChanged={passwordChanged}
+      />
+    </>
   );
 }

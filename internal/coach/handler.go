@@ -2,6 +2,7 @@ package coach
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
 	"time"
 
@@ -33,6 +34,18 @@ type loginRequest struct {
 	Password string `json:"password" binding:"required" example:"correct-horse-battery-staple"`
 }
 
+type changePasswordRequest struct {
+	CurrentPassword string `json:"current_password" binding:"required" example:"correct-horse-battery-staple"`
+	NewPassword     string `json:"new_password" binding:"required" example:"a-new-passphrase"`
+}
+
+// Matched word for word by web/src/api/fields.ts.
+const (
+	msgPasswordWrong    = "is incorrect"
+	msgPasswordTooShort = "must be at least %d characters"
+	msgPasswordTooLong  = "is too long"
+)
+
 const (
 	authRateLimitMax    = 10
 	authRateLimitWindow = time.Minute
@@ -48,16 +61,19 @@ type Handler struct {
 	svc          *Service
 	ipLimiter    *ratelimit.Limiter
 	phoneLimiter *ratelimit.Limiter
+	// passwordLimiter is keyed by coach id, so an open session can't be used to guess the current password.
+	passwordLimiter *ratelimit.Limiter
 	// secureCookie is off only in development, which is plain http (a phone on the LAN can't use https).
 	secureCookie bool
 }
 
 func NewHandler(svc *Service, secureCookie bool) *Handler {
 	return &Handler{
-		svc:          svc,
-		ipLimiter:    ratelimit.New(authRateLimitMax, authRateLimitWindow),
-		phoneLimiter: ratelimit.New(authRateLimitMax, authRateLimitWindow),
-		secureCookie: secureCookie,
+		svc:             svc,
+		ipLimiter:       ratelimit.New(authRateLimitMax, authRateLimitWindow),
+		phoneLimiter:    ratelimit.New(authRateLimitMax, authRateLimitWindow),
+		passwordLimiter: ratelimit.New(authRateLimitMax, authRateLimitWindow),
+		secureCookie:    secureCookie,
 	}
 }
 
@@ -171,4 +187,59 @@ func (h *Handler) Me(c *gin.Context) {
 	}
 
 	httpx.OK(c, newCoachResponse(found))
+}
+
+// ChangePassword replaces the authenticated coach's password.
+//
+// @Summary		Change the coach's password
+// @Description	Checks current_password, then stores new_password (at least 8 characters, at most 72 bytes). A wrong current password is a 400 on that field, not a 401, which clients read as an expired session. Sessions already signed in stay valid until their tokens expire.
+// @Tags			auth
+// @Accept			json
+// @Produce		json
+// @Security		BearerAuth
+// @Param			request	body		changePasswordRequest	true	"Current and new password"
+// @Success		200		{object}	httpx.NoContentEnvelope
+// @Failure		400		{object}	httpx.ValidationErrorEnvelope
+// @Failure		401		{object}	httpx.UnauthorizedEnvelope
+// @Failure		404		{object}	httpx.NotFoundEnvelope
+// @Failure		429		{object}	httpx.RateLimitedEnvelope
+// @Failure		500		{object}	httpx.InternalErrorEnvelope
+// @Router			/api/v1/coaches/me/password [put]
+func (h *Handler) ChangePassword(c *gin.Context) {
+	coachID, ok := tenant.CoachIDFromContext(c)
+	if !ok {
+		httpx.Error(c, http.StatusUnauthorized, httpx.CodeUnauthorized, httpx.MsgUnauthorized)
+		return
+	}
+
+	var req changePasswordRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		httpx.ErrorFields(c, http.StatusBadRequest, httpx.CodeValidationFailed, httpx.MsgInvalidRequest, httpx.ValidationFields(err))
+		return
+	}
+
+	if !h.passwordLimiter.Allow(coachID.String()) {
+		httpx.Error(c, http.StatusTooManyRequests, httpx.CodeRateLimited, httpx.MsgTooManyRequests)
+		return
+	}
+
+	err := h.svc.ChangePassword(c.Request.Context(), coachID, req.CurrentPassword, req.NewPassword)
+	switch {
+	case err == nil:
+		httpx.NoContent(c)
+	case errors.Is(err, ErrWrongPassword):
+		passwordFieldError(c, "current_password", msgPasswordWrong)
+	case errors.Is(err, ErrPasswordTooShort):
+		passwordFieldError(c, "new_password", fmt.Sprintf(msgPasswordTooShort, minPasswordLength))
+	case errors.Is(err, ErrPasswordTooLong):
+		passwordFieldError(c, "new_password", msgPasswordTooLong)
+	case errors.Is(err, ErrNotFound):
+		httpx.Error(c, http.StatusNotFound, httpx.CodeNotFound, httpx.MsgNotFound)
+	default:
+		httpx.InternalError(c, err)
+	}
+}
+
+func passwordFieldError(c *gin.Context, field, message string) {
+	httpx.ErrorFields(c, http.StatusBadRequest, httpx.CodeValidationFailed, httpx.MsgInvalidRequest, map[string]string{field: message})
 }

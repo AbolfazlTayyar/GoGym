@@ -21,6 +21,8 @@ const rules: [RegExp, (m: RegExpMatchArray) => string][] = [
   ],
   [/^must be an integer$/, () => "باید عدد صحیح باشد."],
   [/^not found$/, () => msgNotFound],
+  [/^is incorrect$/, () => "درست نیست."],
+  [/^is too long$/, () => "خیلی طولانی است."],
   [/^is already used/, () => "تکراری است."],
   [/^is already recorded$/, () => "این روز قبلاً ثبت شده است."],
   [/^all (\d+) sessions are recorded$/, (m) => `هر ${toPersianDigits(m[1])} جلسه ثبت شده است.`],

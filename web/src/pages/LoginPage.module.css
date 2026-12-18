@@ -48,13 +48,6 @@
   gap: 12px;
 }
 
-.eye {
-  position: relative;
-  display: flex;
-  margin-inline-end: -8px;
-  padding: 13px 8px;
-}
-
 .formError {
   margin-top: 14px;
   text-align: center;
