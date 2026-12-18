@@ -10,6 +10,8 @@ If a task or prompt seems to call for more machinery than this load needs, say s
 
 The React app in `web/` follows [web/CLAUDE.md](web/CLAUDE.md), which loads when working under `web/`.
 
+The first-login guide (hints and tour, `web/src/guide/`) is described in [docs/onboarding-guide.md](docs/onboarding-guide.md), including how to add a hint for a new feature.
+
 ## Commit conventions
 
 Conventional Commits: `<type>: <short summary>`, imperative mood, no trailing period. One logical change per commit — don't bundle unrelated files.
