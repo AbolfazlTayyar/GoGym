@@ -197,7 +197,11 @@ function NewPlanForm({ athlete, latest }: { athlete: Athlete; latest: PlanSummar
             onChange={setStartDate}
             error={errors.start_date}
           />
-          <SessionToggle on={tracked} onChange={(on) => setChosen({ sourceId, on })} />
+          <SessionToggle
+            on={tracked}
+            onChange={(on) => setChosen({ sourceId, on })}
+            hint="attendance"
+          />
           <TextAreaField
             label="یادداشت"
             optional

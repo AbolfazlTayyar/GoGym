@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First-login guide — hints as the coach works</title>
+<link rel="stylesheet" href="../../../src/board.css">
+<link rel="stylesheet" href="../../../src/blush.css">
+<link rel="stylesheet" href="../../../palettes/src/palettes.css">
+<style>
+  body { width: 1406px; }
+  .row + .row { margin-top: 44px; }
+  .bars { display: flex; gap: 5px; padding: 6px 18px 0; flex: none; }
+  .bars i { flex: 1; height: 4px; border-radius: 9px; background: rgba(255,255,255,0.8); overflow: hidden; }
+  .bars i.done, .bars i.now::after { background: var(--pink); }
+  .bars i.now::after { content: ""; display: block; width: 55%; height: 100%; }
+  .skip { display: block; text-align: left; font-size: 13px; font-weight: 700; color: var(--dim); padding: 10px 22px 0; flex: none; }
+  .story { padding: 14px 24px 18px; flex: none; }
+  .story .head { font-size: 23px; font-weight: 800; line-height: 1.5; }
+  .story .sub { font-size: 14px; color: var(--dim); line-height: 1.8; margin-top: 4px; }
+  .demo { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; padding-top: 30px; }
+  .big .finger { left: 34%; }
+  .card { margin: 0 18px; background: #fff; border-radius: 24px; padding: 4px 14px; box-shadow: var(--soft); flex: none; }
+  .card .ath:last-child, .card .mvr:last-child { border: 0; }
+  .at { position: relative; }
+  .finger { position: absolute; top: 55%; left: 50%; width: 38px; height: 38px; border-radius: 50%; background: rgba(15,27,42,0.28); border: 3px solid #fff; z-index: 3; }
+  .ring { position: absolute; inset: -8px; border-radius: 999px; border: 2px solid var(--pink); opacity: .4; }
+  .arrow { display: flex; justify-content: center; color: var(--pink); margin: 12px 0; flex: none; }
+  .arrow svg { width: 26px; height: 26px; }
+  .demo .fields { padding: 0 18px; }
+  .demo .sheet { margin-bottom: 0; flex: none; padding-bottom: 8px; }
+  .demo .field { margin: 10px 18px 0; }
+  .demo .sug { padding: 12px 18px 0; }
+  .toast { align-self: center; background: var(--pink); color: #fff; font-size: 14px; font-weight: 700; padding: 11px 22px; border-radius: 999px; box-shadow: var(--glow); }
+  .mvr { display: flex; align-items: center; gap: 10px; height: 60px; border-bottom: 1px solid var(--line); background: #fff; }
+  .mvr .nm { flex: 1; min-width: 0; }
+  .mvr b { font-size: 15px; font-weight: 700; display: block; }
+  .mvr .nm span { font-size: 12px; color: var(--dim); }
+  .uni { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #667785; background: var(--cream); padding: 3px 9px; border-radius: 999px; }
+  .swipe { position: relative; border-bottom: 1px solid var(--line); }
+  .swipe .mvr { position: relative; border: 0; transform: translateX(-146px); }
+  .acts { position: absolute; top: 3px; bottom: 3px; right: 0; display: flex; gap: 8px; }
+  .acts div { width: 64px; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12px; font-weight: 800; }
+  .acts .d { background: var(--pink); color: #fff; }
+  .acts .e { background: var(--blush2); color: var(--pinkText); }
+  .card.clip { overflow: hidden; }
+  .drag { position: absolute; top: 14px; left: 14px; display: flex; align-items: center; z-index: 3; }
+  .drag .finger { position: static; }
+  .drag s { width: 40px; height: 10px; border-radius: 9px; background: linear-gradient(90deg, rgba(15,27,42,0.22), transparent); }
+  .chipv { position: relative; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--blush); color: var(--pinkText); font-size: 11.5px; font-weight: 800; margin-left: 6px; }
+  .chart { margin-top: 12px; padding: 14px 16px 10px; }
+  .chart b { font-size: 26px; font-weight: 800; }
+  .chart span { font-size: 12.5px; color: var(--dim); }
+  .chart svg { width: 100%; height: 110px; color: var(--pink); }
+  .end { padding: 0 18px 20px; flex: none; text-align: center; }
+  .end p { font-size: 12.5px; color: var(--dim); margin-bottom: 10px; }
+  .coach { font-size: 13px; color: var(--dim); margin: -4px 0 14px; }
+  .outline { background: #fff; border: 1.5px solid var(--petal); color: var(--pinkText); box-shadow: none; }
+  .bs .big { margin-top: 10px; }
+  .demo { display: none; }
+  .hole { position: relative; z-index: 2; box-shadow: 0 0 0 5px rgba(255,255,255,0.95), 0 0 0 9px rgba(0,166,214,0.55) !important; }
+  .shade { position: absolute; inset: 0; background: rgba(15,27,42,0.62); z-index: 1; }
+  .bubble { position: absolute; z-index: 3; left: 18px; right: 18px; background: #fff; border-radius: 22px; padding: 14px 18px; box-shadow: 0 14px 40px rgba(15,27,42,0.35); }
+  .bubble::before { content: ""; position: absolute; left: var(--x); border: 10px solid transparent; }
+  .bubble.below::before { top: -10px; border-top: 0; border-bottom-color: #fff; }
+  .bubble.above::before { bottom: -10px; border-bottom: 0; border-top-color: #fff; }
+  .bubble b { display: block; font-size: 16px; font-weight: 800; }
+  .bubble p { font-size: 13px; color: var(--dim); line-height: 1.8; }
+  .bubble .foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--dim); }
+  .empty { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; }
+  .gap { flex: 1; }
+  .swipe.hole { background: #fff; border-radius: 16px; border: 0; overflow: hidden; }
+  .roster .mvr:last-child { border: 0; }
+  body { width: 1860px; }
+  .hdr .hi.hole { display: inline-flex; background: #fff; border-radius: 999px; padding: 2px 10px; }
+  .adder.hole { background: #fff; margin: 0 10px 12px; padding: 10px; border-radius: 26px; }
+  .adder .sug { padding: 0; }
+  .sug .create { background: #fff; color: var(--pinkText); border: 1.5px dashed var(--petal); box-shadow: none; }
+  .brow { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+  .brow .field { flex: 1; margin: 0; }
+  body { width: 1406px; }
+  .shade { background: rgba(15,27,42,0.42); }
+  .bubble .foot span:first-child:last-child { margin-inline-start: auto; }
+  .gap { flex: 1; }
+  .pc { margin: 12px 14px 0; background: #fff; border-radius: 20px; padding: 12px 16px; flex: none; }
+  .pc b { font-size: 15.5px; } .pc > span { display: block; font-size: 12px; color: var(--dim); }
+  .pc .dl { width: auto; margin-top: 8px; }
+  .ath.hole { background: #fff; border-radius: 14px; border: 0; }
+  .links .ss.hole { border-radius: 12px; }
+  .np .choices { padding: 0 18px; }
+  .toggle { display: flex; align-items: center; gap: 12px; margin: 12px 18px 0; padding: 12px 16px; background: #fff; border-radius: 22px; flex: none; }
+  .toggle .t { flex: 1; } .toggle b { display: block; font-size: 15px; } .toggle .t span { font-size: 12px; color: var(--dim); }
+  .toggle i { width: 46px; height: 28px; border-radius: 99px; background: var(--petal); position: relative; flex: none; }
+  .toggle i::after { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #fff; top: 3px; right: 3px; }
+  .pbtn.hole, .big.hole { z-index: 2; position: relative; }
+  .prof { margin: 0 14px; background: #fff; border-radius: 24px; padding: 14px; flex: none; font-size: 13px; color: var(--dim); }
+  .pills2 .lit.hole { background: #fff; color: var(--pinkText); }
+  .none { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+  .none svg { width: 44px; height: 44px; color: var(--pink); }
+  .none .big { align-self: stretch; }
+  .af { padding: 4px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .af .two { display: flex; gap: 10px; } .af .two .fl { flex: 1; min-width: 0; }
+  .must { display: flex; flex-direction: column; gap: 10px; }
+  .must.hole { border-radius: 26px; padding: 8px; margin: -8px; background: var(--cream); }
+  .kind > label { display: block; position: static; height: auto; font-size: 12.5px; color: var(--dim); font-weight: 700; padding-right: 6px; }
+  .kind .pills2 { margin: 5px 0 0; }
+  em.chipv { font-style: normal; }
+  em.chipv.hole { background: #fff; }
+  .bubble .foot .no { padding: 7px 16px; background: var(--cream); border-radius: 999px; }
+  .snd { position: absolute; top: 10px; left: 12px; width: 32px; height: 32px; border-radius: 50%; background: var(--cream); color: #667785; display: flex; align-items: center; justify-content: center; }
+  .snd svg { width: 17px; height: 17px; }
+</style>
+</head>
+<body class="p-steel">
+<div class="board">
+  <h1>Hints as the coach works</h1>
+  <p class="pitch">The whole first run, from an empty home to the first recorded session. Each hint waits for the coach to do the real thing on their own data, then the next one appears. Numbers 1–9 are the usual order; they aren't shown in the app. A step already done is skipped: a coach with athletes doesn't see 1, and one who already has plans doesn't see 1–5 or 7.</p>
+  <div class="tags"><span class="tag">Light dim: the screen stays usable</span><span class="tag">«فعلاً نه» stops all hints</span><span class="tag">«باشه» on information tips only</span><span class="tag">No example data</span><span class="tag">Speaker button mutes the chime</span></div>
+<div class="row">
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+<div class="hdr"><div class="t"><span class="hi ">ICON_spark سلام مربی</span><h3>شاگردهای من</h3></div><div class="rb pink hole">ICON_plus</div></div>
+      <div class="search">ICON_search<span>جستجوی نام شاگرد…</span></div><div class="pills2"><div class="on">خصوصی ۰</div><div>عمومی ۰</div></div><div class="roster"><div class="none">ICON_users<b>هنوز شاگردی ندارید</b><div class="big">+ شاگرد خصوصی جدید</div></div></div><div class="nav"><div class="on">ICON_users شاگردها</div><div>ICON_dumbbell حرکات</div></div>
+        <div class="bubble below" style="top:128px;--x:14px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>اولین شاگردتون 👋</b><p>از دکمه + اضافه‌اش کنین.</p>
+          <div class="foot"><span class="no">فعلاً نه</span></div>
+        </div>
+      </div></div>
+      <h2>1 — Home with no athletes</h2>
+      <ul><li>Action: waits until the new athlete form opens.</li></ul>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+<div class="hdr"><div class="rb">ICON_back</div><div class="t"><b>سارا کریمی</b><span class="s">۰۹۱۲ ۳۴۵ ۶۷۸۹</span></div><div class="rb pink">ICON_edit</div></div><div class="prof"><span class="chipv">خصوصی</span> + قد · + تاریخ تولد</div><div class="pills2"><div class="on">برنامه‌ها ۰</div><div class=" ">اندازه‌ها ۰</div></div><div class="empty"><b>هنوز برنامه‌ای ندارد</b></div><div class="bottom"><div class="big hole">+ برنامه جدید</div></div>
+        <div class="bubble above" style="bottom:92px;--x:160px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>نوبت برنامه‌ست 📋</b><p>از این دکمه براش برنامه بچینین.</p>
+          <div class="foot"><span class="no">فعلاً نه</span></div>
+        </div>
+      </div></div>
+      <h2>2 — Profile of the new athlete</h2>
+      <ul><li>Saving lands here.</li><li>Action: waits until the new plan form opens.</li></ul>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+        <div class="hdr"><div class="rb">ICON_back</div><div class="t"><b>برنامه مهر</b><span class="s">سارا کریمی</span></div></div>
+      <div class="days"><div class="on">A</div><div class="add">ICON_plus</div></div>
+      <div class="sheet"><div class="dh"><b>روز A</b></div><p style="text-align:center;color:var(--dim);font-size:13px;padding:20px 0">حرکت را پایین جستجو کنید.</p></div>
+      <div class="adder"><div class="brow"><div class="field hole">ICON_search<span style="color:var(--faint)">جستجو یا افزودن حرکت…</span></div><div class="pbtn ">ذخیره</div></div></div>
+        <div class="bubble above" style="bottom:88px;--x:270px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>اولین حرکت ✍️</b><p>اسمش رو بنویسین؛ از لیست بردارین یا «+ افزودن» بزنین.</p>
+          <div class="foot"><span class="no">فعلاً نه</span></div>
+        </div>
+      </div></div>
+      <h2>3 — Empty day A</h2>
+      <ul><li>Action: waits until a movement is on the day.</li></ul>
+    </div>
+</div><div class="row">
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+        <div class="hdr"><div class="rb">ICON_back</div><div class="t"><b>برنامه مهر</b><span class="s">سارا کریمی</span></div></div>
+      <div class="days"><div class="on">A</div><div class="add">ICON_plus</div></div>
+      <div class="sheet"><div class="dh"><b>روز A</b></div><div class="open"><div class="oh"><span class="num">۱</span><b>اسکوات</b></div><div class="seg"><div class="on">تکرار</div><div>ثانیه</div></div><div class="nums"><div><label>تکرار</label><div class="ctl"><i class="p">+</i><b>۱۲</b><i>−</i></div></div><div><label>وزنه (کیلو)</label><div class="ctl"><i class="p">+</i><b>—</b><i>−</i></div></div></div><div class="nums"><div><label>ست</label><div class="ctl"><i class="p">+</i><b>۳</b><i>−</i></div></div></div><div class="links"><span class="ss hole">+ سوپرست</span></div></div></div>
+      <div class="adder"><div class="brow"><div class="field ">ICON_search<span style="color:var(--faint)">جستجو یا افزودن حرکت…</span></div><div class="pbtn ">ذخیره</div></div></div>
+        <div class="bubble below" style="top:545px;--x:295px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>دو حرکت پشت هم؟ 🔁</b><p>برای سوپرست، «+ سوپرست» رو بزنین و حرکت دوم رو انتخاب کنین.</p>
+          <div class="foot"><span class="no">فعلاً نه</span><span class="pbtn">باشه</span></div>
+        </div>
+      </div></div>
+      <h2>4 — First movement, open (tip)</h2>
+      <ul><li>Tapping <bdi dir="rtl">«+ سوپرست»</bdi> closes it too.</li></ul>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+        <div class="hdr"><div class="rb">ICON_back</div><div class="t"><b>برنامه مهر</b><span class="s">سارا کریمی</span></div></div>
+      <div class="days"><div class="on">A</div><div class="add">ICON_plus</div></div>
+      <div class="sheet"><div class="dh"><b>روز A</b></div><div class="mv"><span class="num">۱</span><div><div class="nm">اسکوات</div><div class="rx">۱۲ تکرار × ۳ ست</div></div></div></div>
+      <div class="adder"><div class="brow"><div class="field ">ICON_search<span style="color:var(--faint)">جستجو یا افزودن حرکت…</span></div><div class="pbtn hole">ذخیره</div></div></div>
+        <div class="bubble above" style="bottom:88px;--x:24px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>ذخیره یادتون نره 💾</b><p>تعداد و ست‌ها که درست شد، بزنین.</p>
+          <div class="foot"><span class="no">فعلاً نه</span></div>
+        </div>
+      </div></div>
+      <h2>5 — Unsaved day</h2>
+      <ul><li>Action: waits for a successful save.</li></ul>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+<div class="hdr"><div class="rb">ICON_back</div><div class="t"><b>سارا کریمی</b><span class="s">۰۹۱۲ ۳۴۵ ۶۷۸۹</span></div><div class="rb pink">ICON_edit</div></div><div class="prof"><span class="chipv">خصوصی</span> + قد · + تاریخ تولد</div><div class="pills2"><div class="on">برنامه‌ها ۱</div><div>اندازه‌ها ۰</div></div><div class="pc hole"><div><b>برنامه مهر</b><em class="chipv">فعلی</em></div><span>شروع ۱ مهر ۱۴۰۵ · ۱ روز · ۱ حرکت</span><div class="dl"><div>A</div></div></div><div class="gap"></div><div class="bottom"><div class="big ">+ برنامه جدید</div></div>
+        <div class="bubble below" style="top:392px;--x:160px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>اشتباه شد؟ 🙂</b><p>ردیف برنامه رو به سمت چپ بکشین تا ویرایش و حذف بیاد. توی لیست شاگردها و حرکت‌ها هم همین‌طوره.</p>
+          <div class="foot"><span class="no">فعلاً نه</span><span class="pbtn">باشه</span></div>
+        </div>
+      </div></div>
+      <h2>6 — Profile, back from the builder (tip)</h2>
+      <ul><li>Shown first on the plans page.</li><li>Swiping the row closes it too.</li></ul>
+    </div>
+</div><div class="row">
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+        <div class="hdr"><div class="t"><span class="hi ">ICON_spark سلام مربی</span><h3>شاگردهای من</h3></div><div class="rb pink ">ICON_plus</div></div>
+      <div class="search">ICON_search<span>جستجوی نام شاگرد…</span></div>
+      <div class="pills2"><div class="on">خصوصی ۱</div><div>عمومی ۰</div></div><div class="roster"><div class="ath "><div class="nm"><b>سارا کریمی</b><span>برنامه مهر</span></div><div class="dl"><div class="tap hole">A</div></div></div></div><div class="nav"><div class="on">ICON_users شاگردها</div><div>ICON_dumbbell حرکات</div></div>
+        <div class="bubble below" style="top:296px;--x:146px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>برنامه آماده‌ست! 🎉</b><p>روی A بزنین و ببینینش.</p>
+          <div class="foot"><span class="no">فعلاً نه</span></div>
+        </div>
+      </div></div>
+      <h2>7 — Home</h2>
+      <ul><li>Action: waits until the day is opened.</li></ul>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+        <div class="hdr"><div class="rb">ICON_back</div><div class="t"><b>سارا کریمی</b><span class="s">برنامه مهر</span></div><div class="rb">ICON_user</div><div class="rb hole">ICON_link</div><div class="rb pink">ICON_edit</div></div>
+      <div class="days"><div class="on">A</div></div>
+      <div class="sheet"><div class="dh"><b>روز A</b><span>۱ حرکت</span></div><div class="mv"><span class="num">۱</span><div><div class="nm">اسکوات</div><div class="rx">۱۲ تکرار × ۳ ست</div></div></div></div>
+        <div class="bubble below" style="top:100px;--x:52px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>برنامه رو برای شاگردتون بفرستین 🔗</b><p>از این دکمه لینکش کپی می‌شه؛ تو واتساپ یا تلگرام براش بفرستین.</p>
+          <div class="foot"><span class="no">فعلاً نه</span><span class="pbtn">باشه</span></div>
+        </div>
+      </div></div>
+      <h2>8 — First day view (tip)</h2>
+      <ul><li>Information only: nothing has to be sent.</li></ul>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+<div class="hdr"><div class="t"><span class="hi ">ICON_spark سلام مربی</span><h3>شاگردهای من</h3></div><div class="rb pink ">ICON_plus</div></div>
+      <div class="search">ICON_search<span>جستجوی نام شاگرد…</span></div><div class="pills2"><div class="on">خصوصی ۱</div><div>عمومی ۰</div></div><div class="roster"><div class="ath"><div class="nm"><b>سارا کریمی</b><span><em class="chipv hole">+ ۰ از ۱۲</em>برنامه مهر</span></div><div class="dl"><div>A</div></div></div></div><div class="nav"><div class="on">ICON_users شاگردها</div><div>ICON_dumbbell حرکات</div></div>
+        <div class="bubble below" style="top:302px;--x:250px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>امروز تمرین داشت؟ ✅</b><p>اینجا بزنین تا این جلسه ثبت بشه.</p>
+          <div class="foot"><span class="no">فعلاً نه</span><span class="pbtn">باشه</span></div>
+        </div>
+      </div></div>
+      <h2>9 — Back on home (tip)</h2>
+      <ul><li>Only if a plan counts sessions; skipped otherwise.</li><li>Information only, so no visit is recorded by mistake.</li><li>Last hint.</li></ul>
+    </div>
+</div><div class="row">
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+        <div class="hdr"><div class="t"><span class="hi hole">ICON_spark سلام مربی</span><h3>شاگردهای من</h3></div><div class="rb pink ">ICON_plus</div></div>
+      <div class="search">ICON_search<span>جستجوی نام شاگرد…</span></div>
+      <div class="pills2"><div class="on">خصوصی ۱</div><div>عمومی ۰</div></div><div class="roster"><div class="ath"><div class="nm"><b>سارا کریمی</b><span>برنامه مهر</span></div><div class="dl"><div>A</div></div></div></div><div class="nav"><div class="on">ICON_users شاگردها</div><div>ICON_dumbbell حرکات</div></div>
+        <div class="bubble below" style="top:88px;--x:290px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13'/></svg></i><b>راهنما رو دوباره می‌خواین؟ 💡</b><p>روی «سلام مربی» بزنین، بعد «راهنمای برنامه».</p>
+          <div class="foot"><span></span><span class="pbtn">باشه</span></div>
+        </div>
+      </div></div>
+      <h2>After «فعلاً نه»</h2>
+      <ul><li>Shown once when the coach turns the hints off, on home.</li></ul>
+    </div>
+    <div class="col">
+      <div class="phone"><div class="screen" dir="rtl">
+        <div class="status"><span>9:41</span><span>●●● 100%</span></div>
+        <div class="shade"></div>
+        <div class="hdr"><div class="t"><span class="hi hole">ICON_spark سلام مربی</span><h3>شاگردهای من</h3></div><div class="rb pink ">ICON_plus</div></div>
+      <div class="search">ICON_search<span>جستجوی نام شاگرد…</span></div>
+      <div class="pills2"><div class="on">خصوصی ۱</div><div>عمومی ۰</div></div><div class="roster"><div class="ath"><div class="nm"><b>سارا کریمی</b><span>برنامه مهر</span></div><div class="dl"><div>A</div></div></div></div><div class="nav"><div class="on">ICON_users شاگردها</div><div>ICON_dumbbell حرکات</div></div>
+        <div class="bubble below" style="top:88px;--x:290px">
+          <i class="snd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d='m16 9 6 6M22 9l-6 6'/></svg></i><b>راهنما رو دوباره می‌خواین؟ 💡</b><p>روی «سلام مربی» بزنین، بعد «راهنمای برنامه».</p>
+          <div class="foot"><span></span><span class="pbtn">باشه</span></div>
+        </div>
+      </div></div>
+      <h2>Sound turned off</h2>
+      <ul><li>A tap on the speaker mutes hints and tour; another brings the chime back.</li><li>Remembered on this phone.</li></ul>
+    </div>
+</div>
+<script src="../../../src/data.js"></script>
+<script>
+fill({ peek: () => `<div class="dh"><b>روز B</b><span>۹ حرکت</span></div>` + DAY_A.items.slice(1, 9).map((it, i) =>
+  `<div class="mv"><span class="num">${fa(i + 1)}</span><div><div class="nm">${it.parts[0].n}</div><div class="rx">${rx(it)}</div></div></div>`).join("") });
+fillIcons();
+</script>
+</body>
+</html>

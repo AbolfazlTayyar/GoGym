@@ -9,15 +9,17 @@ type SessionToggleProps = {
   onChange: (on: boolean) => void;
   // Shown under the switch, e.g. what turning it off deletes.
   warning?: string | null;
+  hint?: string;
 };
 
 // Turns on visit counting for a plan whose athlete pays per 12 sessions.
-export function SessionToggle({ on, onChange, warning }: SessionToggleProps) {
+export function SessionToggle({ on, onChange, warning, hint }: SessionToggleProps) {
   return (
     <div>
       <button
         type="button"
         role="switch"
+        data-hint={hint}
         aria-checked={on}
         className={s.row}
         onClick={() => onChange(!on)}

@@ -115,7 +115,13 @@ export function OpenLine(props: OpenLineProps) {
         ))}
       </div>
       <div className={s.links}>
-        <button type="button" className={joining ? s.joining : undefined} onClick={onJoin}>
+        <button
+          type="button"
+          className={joining ? s.joining : undefined}
+          aria-pressed={joining}
+          data-hint="superset"
+          onClick={onJoin}
+        >
           + سوپرست
         </button>
         {superset && (

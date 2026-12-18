@@ -6,6 +6,17 @@
   gap: 11px;
 }
 
+/* Name and mobile, which the guide lights together. */
+.must {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  /* Room inside the guide's ring, taken back by the margin so the form doesn't move. */
+  padding: 8px 8px 6px;
+  margin: -8px -8px -6px;
+  border-radius: 28px;
+}
+
 .two {
   display: flex;
   gap: 10px;

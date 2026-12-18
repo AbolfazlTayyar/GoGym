@@ -49,3 +49,4 @@ One file per decision, [MADR](https://adr.github.io/madr/)-style. Process rules 
 | [0042](0042-plan-share-links-never-expire.md) | A plan's share link never expires and never changes | 2026-12-05 | accepted |
 | [0043](0043-bmi-derived-on-client.md) | BMI is derived on the client, with adult ranges and range-relative words | 2026-12-05 | accepted |
 | [0044](0044-ocean-steel-palette.md) | Ocean steel replaces the blush pink palette | 2026-12-12 | accepted |
+| [0045](0045-onboarding-guide.md) | Hints follow the coach's work; the tour shows example data | 2026-12-18 | accepted |

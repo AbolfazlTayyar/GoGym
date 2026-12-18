@@ -1,7 +1,9 @@
-import { Outlet } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import { useCoach } from "../api/auth";
 import { ApiError } from "../api/client";
 import { ErrorCode } from "../api/codes";
+import { Hints } from "../guide/Hints";
+import { isGuideState } from "../guide/state";
 import { Splash } from "../pages/LoginPage";
 import { BigButton } from "./BigButton";
 import { EmptyState } from "./EmptyState";
@@ -12,8 +14,17 @@ import { Screen } from "./Screen";
 // coach to /login and remembers this page.
 export function RequireAuth() {
   const coach = useCoach();
+  const location = useLocation();
 
-  if (coach.isSuccess) return <Outlet />;
+  if (coach.isSuccess) {
+    return (
+      <>
+        <Outlet />
+        {/* Not under the tour, whose example screens carry the same controls. */}
+        {!isGuideState(location.state) && <Hints coachId={coach.data.id} />}
+      </>
+    );
+  }
   if (coach.isPending) return <Splash />;
   if (coach.error instanceof ApiError && coach.error.code === ErrorCode.unauthorized) {
     return <Splash />;

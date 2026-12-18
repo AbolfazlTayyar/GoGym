@@ -140,6 +140,8 @@ function AthleteForm({ athlete, initial }: { athlete?: Athlete; initial: FormSta
 
   const errors = { ...fieldErrors(save.error), ...localErrors };
 
+  const named = [form.firstName, form.lastName, form.phone].every((v) => v.trim() !== "");
+
   const onSubmit = (e?: FormEvent) => {
     e?.preventDefault();
     const local: Record<string, string> = {};
@@ -167,33 +169,41 @@ function AthleteForm({ athlete, initial }: { athlete?: Athlete; initial: FormSta
         </PillButton>
       </Header>
       <ScreenContent>
-        <form className={s.form} onSubmit={onSubmit} onKeyDown={focusNextOnEnter} noValidate>
-          <div className={s.two}>
+        <form
+          className={s.form}
+          onSubmit={onSubmit}
+          onKeyDown={focusNextOnEnter}
+          noValidate
+          data-hint={athlete ? undefined : "athlete-form"}
+        >
+          <div className={s.must} data-hint={athlete || named ? undefined : "athlete-fields"}>
+            <div className={s.two}>
+              <TextField
+                label="نام"
+                value={form.firstName}
+                onChange={(e) => set("firstName", e.target.value)}
+                error={errors.first_name}
+                autoComplete="off"
+              />
+              <TextField
+                label="نام خانوادگی"
+                value={form.lastName}
+                onChange={(e) => set("lastName", e.target.value)}
+                error={errors.last_name}
+                autoComplete="off"
+              />
+            </div>
             <TextField
-              label="نام"
-              value={form.firstName}
-              onChange={(e) => set("firstName", e.target.value)}
-              error={errors.first_name}
-              autoComplete="off"
-            />
-            <TextField
-              label="نام خانوادگی"
-              value={form.lastName}
-              onChange={(e) => set("lastName", e.target.value)}
-              error={errors.last_name}
+              label="موبایل"
+              type="tel"
+              inputMode="numeric"
+              ltr
+              value={form.phone}
+              onChange={(e) => set("phone", limitPhoneInput(e.target.value))}
+              error={errors.phone}
               autoComplete="off"
             />
           </div>
-          <TextField
-            label="موبایل"
-            type="tel"
-            inputMode="numeric"
-            ltr
-            value={form.phone}
-            onChange={(e) => set("phone", limitPhoneInput(e.target.value))}
-            error={errors.phone}
-            autoComplete="off"
-          />
           <div className={f.fl}>
             <span className={f.label}>نوع</span>
             <Segmented

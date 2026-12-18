@@ -1,4 +1,11 @@
-import { useRef, useState, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import { EditIcon, TrashIcon } from "./icons";
 import s from "./SwipeRow.module.css";
 
@@ -38,6 +45,11 @@ export function SwipeRow({
   const [width, setWidth] = useState(0);
   const [drag, setDrag] = useState<number | null>(null);
   const offset = drag ?? (open ? width : 0);
+
+  // A row that is open without a swipe (the guide's) hasn't been measured yet.
+  useLayoutEffect(() => {
+    if (open && width === 0) setWidth(actionsRef.current?.offsetWidth ?? 0);
+  }, [open, width]);
 
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || actionsRef.current?.contains(e.target as Node)) return;
@@ -89,6 +101,7 @@ export function SwipeRow({
   return (
     <div
       className={className ? `${s.row} ${className}` : s.row}
+      data-open={open || undefined}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

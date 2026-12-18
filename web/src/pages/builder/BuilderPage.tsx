@@ -16,6 +16,7 @@ import { Header, HeaderTitle, PillButton, RoundButton } from "../../components/H
 import { BackIcon, PlusIcon, TrashIcon } from "../../components/icons";
 import { Screen } from "../../components/Screen";
 import { useSheet } from "../../components/useSheet";
+import { useExampleState } from "../../guide/state";
 import { lineParam, paths } from "../../lib/paths";
 import { useGoBack } from "../../lib/useGoBack";
 import { useVisualViewportStyle } from "../../lib/useVisualViewport";
@@ -95,6 +96,7 @@ function BuilderScreen({ plan, athlete, day }: BuilderScreenProps) {
   const [params, setParams] = useSearchParams();
   const goBack = useGoBack(paths.dayView(plan.id, day?.label));
   const viewport = useVisualViewportStyle();
+  const example = useExampleState();
   const deleteDaySheet = useSheet("delete-day");
 
   const [baseline, setBaseline] = useState(day);
@@ -364,8 +366,14 @@ function BuilderScreen({ plan, athlete, day }: BuilderScreenProps) {
           joining={joinKey !== null}
           onPick={onPick}
           hints={hints}
+          initialText={example.exampleSearch}
+          hint={draft.length === 0 ? "first-movement" : undefined}
           action={
-            <PillButton onClick={() => save.mutate()} disabled={save.isPending}>
+            <PillButton
+              onClick={() => save.mutate()}
+              disabled={save.isPending}
+              hint={savedNotice ? "saved" : dirty && draft.length > 0 ? "save" : undefined}
+            >
               {savedNotice ? "ذخیره شد ✓" : "ذخیره"}
             </PillButton>
           }

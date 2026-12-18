@@ -13,6 +13,7 @@ import { DeleteMovementSheet, MovementSheet } from "../components/MovementSheet"
 import { SearchBox } from "../components/SearchBox";
 import { SwipeRow } from "../components/SwipeRow";
 import { useSheet } from "../components/useSheet";
+import { useExampleState } from "../guide/state";
 import { toPersianDigits } from "../lib/digits";
 import { useDebouncedValue } from "../lib/useDebouncedValue";
 import { useScrollMemory } from "../lib/useScrollMemory";
@@ -32,7 +33,8 @@ export function MovementsPage() {
   // Not MovementSheet's own "delete-movement", or its delete button would open this sheet as well.
   const deleteSheet = useSheet("delete-swiped-movement");
   const [deleting, setDeleting] = useState<Movement | null>(null);
-  const [swipedId, setSwipedId] = useState<string | null>(null);
+  const example = useExampleState();
+  const [swipedId, setSwipedId] = useState<string | null>(example.exampleSwipedId ?? null);
   const listRef = useRef<HTMLDivElement>(null);
 
   // The same query the builder's search uses.

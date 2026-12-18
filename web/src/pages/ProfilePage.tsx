@@ -131,7 +131,9 @@ export function ProfilePage() {
       </ScreenContent>
       <BottomBar>
         {tab === "plans" ? (
-          <BigButton to={paths.newPlan(a.id)}>+ برنامه جدید</BigButton>
+          <BigButton to={paths.newPlan(a.id)} hint="new-plan">
+            + برنامه جدید
+          </BigButton>
         ) : (
           <BigButton onClick={() => openMeasurement(null)}>+ ثبت اندازه</BigButton>
         )}
@@ -244,7 +246,7 @@ function PlansTab({ plans }: { plans: PlanSummary[] | undefined }) {
       <div className={s.plist}>
         {upcoming.map((p) => (
           <SwipeRow key={p.id} {...swipe(p)}>
-            <Link to={paths.dayView(p.id)} className={s.pc}>
+            <Link to={paths.dayView(p.id)} className={s.pc} data-hint="plan-row">
               <div className={s.top}>
                 <b>{p.title}</b>
                 <span className={`${s.badge} ${s.soon}`}>بعدی</span>
@@ -255,7 +257,7 @@ function PlansTab({ plans }: { plans: PlanSummary[] | undefined }) {
         ))}
         {current && (
           <SwipeRow {...swipe(current)}>
-            <div className={`${s.pc} ${s.cur}`}>
+            <div className={`${s.pc} ${s.cur}`} data-hint="plan-row">
               <Link to={paths.dayView(current.id)}>
                 <div className={s.top}>
                   <b>{current.title}</b>

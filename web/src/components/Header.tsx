@@ -27,7 +27,7 @@ export function HeaderTitle({ title, subtitle, kicker }: HeaderTitleProps) {
 // A kicker the coach can tap, such as the greeting that opens the sign-out sheet.
 export function KickerButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
   return (
-    <button type="button" className={s.kickerButton} onClick={onClick}>
+    <button type="button" className={s.kickerButton} data-guide="greeting" onClick={onClick}>
       {children}
     </button>
   );
@@ -68,11 +68,12 @@ type PillButtonProps = {
   children: ReactNode;
   onClick?: () => void;
   disabled?: boolean;
+  hint?: string;
 };
 
-export function PillButton({ children, onClick, disabled }: PillButtonProps) {
+export function PillButton({ children, onClick, disabled, hint }: PillButtonProps) {
   return (
-    <button type="button" className={s.pbtn} onClick={onClick} disabled={disabled}>
+    <button type="button" className={s.pbtn} onClick={onClick} disabled={disabled} data-hint={hint}>
       {children}
     </button>
   );

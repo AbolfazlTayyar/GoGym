@@ -26,7 +26,7 @@ export function AthleteRow({ athlete, plan, columns, highlight, sessions }: Athl
   const nameTo = plan ? paths.dayView(plan.id) : paths.profile(athlete.id);
 
   return (
-    <div className={s.ath}>
+    <div className={s.ath} data-hint={plan ? "planned-row" : undefined}>
       {/* The link stretches over the whole name column, so the sessions button can sit inside it. */}
       <div className={s.nm}>
         <Link to={nameTo} className={s.stretch}>
@@ -80,6 +80,7 @@ function Sessions({ count, onVisit, pending }: SessionsProps) {
     <button
       type="button"
       className={s.chip}
+      data-hint="session"
       onClick={onVisit}
       disabled={pending}
       aria-label={`ثبت حضور امروز، ${text} جلسه`}

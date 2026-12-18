@@ -20,13 +20,23 @@ type AdderProps = {
   hints: Map<string, string>;
   // Sits beside the search, so the coach's thumb finds it where it already is.
   action: ReactNode;
+  initialText?: string;
+  hint?: string;
 };
 
 // The search pinned under the day. A pick adds a line; a name that isn't
 // in the library yet is added to it first.
-export function Adder({ inputRef, joining, onPick, hints, action }: AdderProps) {
+export function Adder({
+  inputRef,
+  joining,
+  onPick,
+  hints,
+  action,
+  initialText = "",
+  hint,
+}: AdderProps) {
   const queryClient = useQueryClient();
-  const [text, setText] = useState("");
+  const [text, setText] = useState(initialText);
   const typed = text.trim();
   const q = useDebouncedValue(typed, searchDebounceMs);
 
@@ -71,7 +81,7 @@ export function Adder({ inputRef, joining, onPick, hints, action }: AdderProps) 
   };
 
   return (
-    <div className={s.adder}>
+    <div className={s.adder} data-guide="adder">
       {typed && (
         <div className={s.sug}>
           {results.slice(0, maxSuggestions).map((m) => (
@@ -95,7 +105,7 @@ export function Adder({ inputRef, joining, onPick, hints, action }: AdderProps) 
         </div>
       )}
       <div className={s.row}>
-        <label className={s.field} onTouchEnd={focusWithoutPan}>
+        <label className={s.field} onTouchEnd={focusWithoutPan} data-hint={hint}>
           <SearchIcon />
           <input
             ref={inputRef}

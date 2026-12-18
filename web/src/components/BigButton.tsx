@@ -9,6 +9,7 @@ type BigButtonProps = {
   disabled?: boolean;
   to?: string;
   outline?: boolean;
+  hint?: string;
 };
 
 export function BigButton({
@@ -18,11 +19,12 @@ export function BigButton({
   disabled,
   to,
   outline,
+  hint,
 }: BigButtonProps) {
   const className = outline ? `${s.big} ${s.outline}` : s.big;
   if (to !== undefined) {
     return (
-      <Link to={to} className={className}>
+      <Link to={to} className={className} data-hint={hint}>
         {children}
       </Link>
     );
